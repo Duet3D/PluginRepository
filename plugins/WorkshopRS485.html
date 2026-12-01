@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="RS485 / Modbus servo drives and spindles with fault actions">
+		<link rel="icon" href="https://avatars.githubusercontent.com/u/59487011">
+		<title>RS485 Devices - Duet3D Plugin Repository</title>
+		<script type="module" crossorigin="" src="/assets/app-B31lS36y.js"></script>
+		<link rel="stylesheet" crossorigin="" href="/assets/app-WpILmQF1.css">
+	<link rel="modulepreload" crossorigin="" href="/assets/PluginPage-DTdKu61F.js"><link rel="stylesheet" href="/assets/PluginPage-DqxIC8rx.css"><link rel="modulepreload" crossorigin="" href="/assets/DisclaimerAlert-Dsjackk3.js"></head>
+	<body><style id="vuetify-theme-stylesheet">@layer vuetify-utilities {
+  @layer theme-base {
+  :root {
+    color-scheme: light;
+  }
+  :root {
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--light {
+    color-scheme: light;
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--dark {
+    color-scheme: dark;
+    --v-theme-background: 18,18,18;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 33,33,33;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 204,191,214;
+    --v-theme-surface-bright-overlay-multiplier: 2;
+    --v-theme-surface-light: 66,66,66;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 200,200,200;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 0,0,0;
+    --v-theme-primary: 33,150,243;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 39,124,193;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 84,182,178;
+    --v-theme-secondary-overlay-multiplier: 2;
+    --v-theme-secondary-darken-1: 72,169,166;
+    --v-theme-secondary-darken-1-overlay-multiplier: 2;
+    --v-theme-error: 207,102,121;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 2;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 2;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 255,255,255;
+    --v-theme-on-surface: 255,255,255;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 255, 255, 255;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.7;
+    --v-disabled-opacity: 0.5;
+    --v-idle-opacity: 0.1;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.16;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 66, 66, 66;
+    --v-theme-on-kbd: 255, 255, 255;
+    --v-theme-code: 52, 52, 52;
+    --v-theme-on-code: 204, 204, 204;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: white;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 20%;
+  }
+  }
+  @layer theme-background {
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background));
+      color: rgb(var(--v-theme-on-background));
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface));
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright));
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light));
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant));
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary));
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1));
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary));
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1));
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error));
+      color: rgb(var(--v-theme-on-error));
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info));
+      color: rgb(var(--v-theme-on-info));
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success));
+      color: rgb(var(--v-theme-on-success));
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning));
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+  @layer theme-foreground {
+    .text-background {
+      color: rgb(var(--v-theme-background));
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface));
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright));
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light));
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant));
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary));
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1));
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary));
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1));
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error));
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info));
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success));
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning));
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background));
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error));
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info));
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success));
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+
+}</style>
+		<div id="app" data-server-rendered="true"><div class="v-application v-theme--light v-layout v-layout--full-height v-locale--is-ltr" style="" data-v-9fd9280d=""><div class="v-application__wrap"><!--[--><header class="v-toolbar v-toolbar--collapse-start v-toolbar--density-comfortable bg-primary v-theme--light v-locale--is-ltr v-app-bar" style="top:0px;z-index:1000;transform:translateY(0px);position:fixed;left:0px;width:calc(100% - 0px - 0px);transition:none !important;" data-v-9fd9280d=""><!----><!--[--><div class="v-toolbar__content" style="height:56px;"><div class="v-toolbar__prepend"><!--[--><i class="v-icon notranslate v-theme--light v-icon--size-default ml-2" style="" aria-hidden="true" data-v-9fd9280d=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.5,11H19V7C19,5.89 18.1,5 17,5H13V3.5A2.5,2.5 0 0,0 10.5,1A2.5,2.5 0 0,0 8,3.5V5H4A2,2 0 0,0 2,7V10.8H3.5C5,10.8 6.2,12 6.2,13.5C6.2,15 5,16.2 3.5,16.2H2V20A2,2 0 0,0 4,22H7.8V20.5C7.8,19 9,17.8 10.5,17.8C12,17.8 13.2,19 13.2,20.5V22H17A2,2 0 0,0 19,20V16H20.5A2.5,2.5 0 0,0 23,13.5A2.5,2.5 0 0,0 20.5,11Z"></path></svg></i><!--]--></div><!----><!--[--><div class="v-toolbar-title v-app-bar-title" style="" data-v-9fd9280d=""><div class="v-toolbar-title__placeholder"><!----><!--[--><a href="/" class="title-link" data-v-9fd9280d=""><span class="d-none d-md-inline" data-v-9fd9280d="">Duet3D Plugin Repository</span><span class="d-md-none" data-v-9fd9280d="">Plugins</span></a><!--]--></div></div><div class="v-input v-input--horizontal v-input--center-affix v-input--indent-details v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-text-field v-select v-select--single v-select--selected line-select mr-3" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-field v-field--active v-field--appended v-field--center-affix v-field--dirty v-field--flat v-field--prepended v-field--no-label v-field--variant-solo-filled v-theme--light v-locale--is-ltr" style="" role="combobox"><div class="v-field__overlay"></div><div class="v-field__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><div class="v-field__prepend-inner"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M6,4H18V5H21V7H18V9H21V11H18V13H21V15H18V17H21V19H18V20H6V19H3V17H6V15H3V13H6V11H3V9H6V7H3V5H6V4M11,15V18H12V15H11M13,15V18H14V15H13M15,15V18H16V15H15Z"></path></svg></i></div><div class="v-field__field" data-no-activator=""><!----><!----><!--[--><!--[--><!----><div class="v-field__input" data-no-activator=""><!--[--><!--[--><!--[--><input type="hidden" value="3.7"><!--]--><!--[--><!----><!----><!--]--><!--[--><div class="v-select__selection"><span class="v-select__selection-text">v3.7<!----></span></div><!--]--><!--]--><!--]--><input value="v3.7" size="1" role="combobox" type="text" aria-labelledby="input-v-3-label" id="input-v-3" inputmode="none" aria-expanded="false" aria-controls="menu-v-1" aria-label="Firmware version"></div><!----><!--]--><!--]--></div><!----><div class="v-field__append-inner"><!--[--><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default v-select__menu-icon" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7,10L12,15L17,10H7Z"></path></svg></i><!----><!--]--><!--]--></div><div class="v-field__outline" style=""><!----><!----></div></div><!--]--></div><!----><!----></div><div class="v-input v-input--horizontal v-input--center-affix v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-switch v-switch--inset v-switch--size-default standalone-switch mr-2" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-selection-control v-selection-control--density-compact" style=""><div class="v-selection-control__wrapper" style=""><!--[--><div class="v-switch__track" style=""><!----><!----></div><!--]--><div class="v-selection-control__input"><!--[--><!--[--><input id="switch-v-6" aria-disabled="false" type="checkbox" value="true" indeterminate="false" title="Hide plugins that need an SBC"><div class="v-switch__thumb" style=""><!----></div><!--]--><!--]--></div></div><label class="v-label v-label--clickable" style="" for="switch-v-6"><!----><!--[--><!--[--><span class="d-none d-sm-inline" data-v-9fd9280d="">Standalone mode only</span><span class="d-sm-none" data-v-9fd9280d="">Standalone</span><!--]--><!--]--></label></div><!--]--></div><!----><!----></div><!--[--><!--[--><button type="button" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="" aria-haspopup="menu" aria-expanded="false" aria-controls="v-menu-v-9" aria-owns="v-menu-v-9" aria-label="Guides" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 21.5C10.65 20.65 8.2 20 6.5 20C4.85 20 3.15 20.3 1.75 21.05C1.65 21.1 1.6 21.1 1.5 21.1C1.25 21.1 1 20.85 1 20.6V6C1.6 5.55 2.25 5.25 3 5C4.11 4.65 5.33 4.5 6.5 4.5C8.45 4.5 10.55 4.9 12 6C13.45 4.9 15.55 4.5 17.5 4.5C18.67 4.5 19.89 4.65 21 5C21.75 5.25 22.4 5.55 23 6V20.6C23 20.85 22.75 21.1 22.5 21.1C22.4 21.1 22.35 21.1 22.25 21.05C20.85 20.3 19.15 20 17.5 20C15.8 20 13.35 20.65 12 21.5M12 8V19.5C13.35 18.65 15.8 18 17.5 18C18.7 18 19.9 18.15 21 18.5V7C19.9 6.65 18.7 6.5 17.5 6.5C15.8 6.5 13.35 7.15 12 8M13 11.5C14.11 10.82 15.6 10.5 17.5 10.5C18.41 10.5 19.26 10.59 20 10.78V9.23C19.13 9.08 18.29 9 17.5 9C15.73 9 14.23 9.28 13 9.84V11.5M17.5 11.67C15.79 11.67 14.29 11.93 13 12.46V14.15C14.11 13.5 15.6 13.16 17.5 13.16C18.54 13.16 19.38 13.24 20 13.4V11.9C19.13 11.74 18.29 11.67 17.5 11.67M20 14.57C19.13 14.41 18.29 14.33 17.5 14.33C15.67 14.33 14.17 14.6 13 15.13V16.82C14.11 16.16 15.6 15.83 17.5 15.83C18.54 15.83 19.38 15.91 20 16.07V14.57Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[--><span class="d-none d-md-inline" data-v-9fd9280d="">Guides</span><!--]--><!--]--></span><!----><!----></button><!--]--><!----><!--]--><a href="https://forum.duet3d.com" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="Forum" title="Forum" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17,12V3A1,1 0 0,0 16,2H3A1,1 0 0,0 2,3V17L6,13H16A1,1 0 0,0 17,12M21,6H19V15H6V17A1,1 0 0,0 7,18H18L22,22V7A1,1 0 0,0 21,6Z"></path></svg></i></span><!----><!----></a><a href="https://github.com/Duet3D/PluginRepository" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="GitHub" title="GitHub" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><!----><!----></a><!--]--><!----></div><!--]--><!--[--><!----><!--]--></header><main class="v-main" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:56px;--v-layout-bottom:0px;transition:none !important;" data-v-9fd9280d=""><!--[--><div class="v-container v-locale--is-ltr" style="" data-v-7a8c307b=""><div class="d-flex align-center flex-wrap ga-2 mb-1" data-v-7a8c307b=""><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-text" style="" aria-label="Back" title="Back" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"></path></svg></i></span><!----><!----></button><div class="v-avatar v-theme--light v-avatar--density-default v-avatar--variant-flat" style="width:40px;height:40px;" data-v-7a8c307b=""><div class="v-responsive v-img v-img--booting" style=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div><h1 class="text-h4" data-v-7a8c307b="">RS485 Devices</h1><span class="v-chip v-chip--label v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->Third-party<!--]--></div><!----><!----></span><div class="v-spacer" style="" data-v-7a8c307b=""></div><!----></div><p class="text-medium-emphasis mb-4" data-v-7a8c307b="">RS485 / Modbus servo drives and spindles with fault actions · by <a href="/authors/jhonf441" class="" data-v-7a8c307b="">jhonf441</a></p><div class="v-alert v-theme--light text-warning v-alert--density-compact v-alert--variant-tonal mb-4" style="" role="alert" data-v-7a8c307b=""><!--[--><!----><span class="v-alert__underlay"></span><!--]--><!----><!----><div class="v-alert__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"></path></svg></i></div><div class="v-alert__content"><!----><!----><!--[--><!--[--> This plugin is made and maintained by a third party. Duet3D does not test, endorse or support it. Install it at your own risk. <!--]--><!--]--></div><!----><div class="v-alert__close"><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-x-small v-btn--variant-text" style="" aria-label="Close"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"></path></svg></i></span><!----><!----></button><!----></div></div><div class="v-row v-row--density-default" style="" data-v-7a8c307b=""><div class="v-col v-col--cols-lg-8 order--2 order-lg-1 v-col--cols-12 order-2" style="" data-v-7a8c307b=""><div class="v-btn-group v-btn-group--horizontal v-btn-group--divided v-btn-group--size-default v-theme--light v-btn-group--density-comfortable v-btn-toggle v-btn-toggle--has-color mb-4" style="" data-v-7a8c307b=""><!--[--><button type="button" class="v-btn v-btn--active v-btn--flat v-theme--light text-primary v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="overview" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,3C3.89,3 3,3.89 3,5V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.11,3 19,3H5M5,5H19V19H5V5M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Overview<!--]--><!--]--></span><!----><!----></button><button type="button" class="v-btn v-btn--flat v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="downloads" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Downloads (0)<!--]--><!--]--></span><!----><!----></button><!--]--></div><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-text readme pa-6" style="" data-v-7a8c307b=""><h1>WorkshopRS485 (RS485 devices)</h1>
+<p>&lt;!-- notice:start --&gt;</p>
+<blockquote>
+<p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopRS485/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
+</blockquote>
+<blockquote>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
+&lt;!-- notice:end --&gt;</p>
+</blockquote>
+<p>Page <code>/Plugins/RS485</code> ("RS485 devices"). Talks to equipment on an RS485 / Modbus bus: servos (the T3D servo here), spindle drives (VFD), meters. It finds adapters and devices by itself, shows torque, current and alarm codes live, keeps a history, reads and writes registers by hand, imports and exports device profiles and has a step-by-step diagnostic. It has its own backend (<code>main.py</code>, pyserial) and depends on the System service.</p>
+<p>Version documented: 2.9.x on DWC 3.6.3.</p>
+<h2>1. Requirements</h2>
+<ol>
+<li>WorkshopService running. 2. <code>pyserial==3.5</code>: DSF downloads it from PyPI (pypi.org) into the plugin's own venv when you install the plugin, so the Pi needs Internet for that step only; nothing is downloaded while the plugin runs (to install offline, stage the wheel in a local pip cache first). 3. An RS485 adapter: USB (FTDI etc., shows as <code>/dev/ttyUSB0</code>) or the RS485 port of the Duet. 4. The plugin's service user in the group <code>dialout</code> (step 2 of the checklist verifies it). 5. Only one master per bus: do not connect another program to the same adapter.</li>
+</ol>
+<h2>2. Install</h2>
+<ol>
+<li>Install WorkshopService. 2. DWC &gt; Settings &gt; Plugins &gt; Install <code>WorkshopRS485-&lt;ver&gt;.zip</code>. Start. 3. Reload DWC; <em>Plugins &gt; RS485</em> appears. 4. Verify in the page: header "All fine", chip "RS485 1: connected", start-up chip ("2 steps pending" until a device answers). In the service page the start-up list shows "RS485 devices: n of 6 steps pending".</li>
+</ol>
+<h2>3. Functions</h2>
+<p>The page is "RS485 devices" (side menu: Plugins &gt; RS485). Its side bar has four entries: Devices, Buses and adapters, How it works, Diagnostics (icons only when collapsed with the double arrow). Red rectangles mark the control described.</p>
+<h3>Page header</h3>
+<h4>State chips, Refresh and pending steps</h4>
+<ul>
+<li>What: "All fine" (or the number of faults or warnings, for example "Fault: 1"), "RS485 1: connected" (the state of the first bus), the button "Refresh" and "N steps pending" (setup steps not done).</li>
+<li>Where: top right of the page header (any picture).</li>
+<li>How: press "Refresh" to read the state again.</li>
+</ul>
+<h3>Devices</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopRS485/main/img/01-devices-warning-and-servo-card.png" alt="Devices"></p>
+<p>Picture 1: the orange banner with "Diagnose" and "Mark as absent", the card "Servo 1" with "Edit", and its tabs (red rectangles).</p>
+<h4>Banner: adapter connected but no device answers</h4>
+<ul>
+<li>What: tells which bus has an adapter and which device does not answer ("Servo 1 not responding (never answered)").</li>
+<li>Where: top of the Devices entry (picture 1).</li>
+<li>How: press "Diagnose" to open the step-by-step check, or "Mark as absent".</li>
+<li>Watch out: a device that moves no axis never stops the machine.</li>
+</ul>
+<h4>Mark as absent / Watch again</h4>
+<ul>
+<li>What: "Mark as absent" tells the system the device is absent on purpose: it is not watched and does not count as a fault; it is tried once a minute. "Watch again" undoes it.</li>
+<li>Where: banner and device card; "Watch again" on an absent device (picture 2).</li>
+<li>How: 1. Press "Mark as absent". 2. Later press "Watch again".</li>
+<li>Watch out: it changes the monitoring.</li>
+</ul>
+<h4>Device card (state, Edit, collapse)</h4>
+<ul>
+<li>What: one card per device: name, chips (Warning, no axis), model, bus, address and the last answer; "no answer from address 1 - moves no axis: the machine can keep working"; "Edit" changes the device; the arrow collapses the card.</li>
+<li>Where: picture 1, below the banner.</li>
+<li>How: press "Edit" to change the device (name, bus, address, axis and what happens on a fault).</li>
+<li>Watch out: See Roles.</li>
+</ul>
+<h4>Tiles: Alarm, Torque, Current, If it fails</h4>
+<ul>
+<li>What: Alarm, Torque (peak and limit 150 %), Current and "If it fails" (here "only warns", read every 0.5 s, with the number of readings).</li>
+<li>Where: row of tiles in the card (picture 1).</li>
+<li>How: read only.</li>
+</ul>
+<h4>Tabs: Charts, Live states, Parameters, Alarm codes, History</h4>
+<ul>
+<li>What: Charts of torque and current (they appear when readings arrive), Live states, Parameters of the device, the list of Alarm codes and the History of events.</li>
+<li>Where: tab row of the card (red rectangle, picture 1).</li>
+<li>How: press a tab.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopRS485/main/img/02-device-profile-and-registers.png" alt="Device profile"></p>
+<p>Picture 2: the second device (absent on purpose) with its Parameters tab ("Read all again", the search box, the groups and the table of parameters); "Export profile (JSON)" at the top.</p>
+<h4>Export profile (JSON)</h4>
+<ul>
+<li>What: exports the parameters and alarms of the device in the common format (the T3D profile is a sample for another device), as <code>workshop-rs485-device-&lt;date&gt;-&lt;time&gt;.json</code> (see "Files this page downloads and reads").</li>
+<li>Where: line under the charts of the card (red rectangle, picture 2, top).</li>
+<li>How: press it to download the JSON file.</li>
+<li>Watch out: it downloads a file.</li>
+</ul>
+<h4>Device profile and register table</h4>
+<ul>
+<li>What: the Parameters tab of the card (the Alarm codes tab holds the alarms of the profile): the parameters of the profile are grouped (here "Speed and limits" and "Control"); each row shows the register, the name, the value "On the servo" and a "Change to" field.</li>
+<li>Where: Parameters tab of the device card (picture 2).</li>
+<li>How: press a group to see its parameters and read a row for its details.</li>
+</ul>
+<h4>Read all and search</h4>
+<ul>
+<li>What: "Read all" reads every parameter of the profile (once read, the button says "Read all again"); the search box filters by number, name or word.</li>
+<li>Where: above the groups, in the Parameters tab (red rectangle, picture 2).</li>
+<li>How: press "Read all" (or "Read all again").</li>
+<li>Watch out: it only reads.</li>
+</ul>
+<h4>Backups of the servo parameters (T3D)</h4>
+<ul>
+<li>What: in the Parameters tab of a T3D servo, "Backups" saves what was read to the SD (with a note), lists the backups of this servo to compare with, restore or delete, downloads the parameters as a file and loads a file as changes.</li>
+<li>Where: top bar of the Parameters tab.</li>
+<li>How: 1. Read all. 2. Press Backups, write a note and Save, or "Download JSON". To go back to a backup press Restore, or "Load JSON as changes" and choose a file: a window lists the registers that would change (<code>P-004 Control mode: 0 -&gt; 1</code>), warns about another servo, values the manual does not allow and values you typed and have not written, and nothing happens until you press Apply.</li>
+<li>Watch out: Restore and Load do not write to the servo: the values go to the list of pending changes and you write them with "Write to the servo"; only documented parameters that can be written are loaded.</li>
+</ul>
+<h4>Read or write a register by hand</h4>
+<ul>
+<li>What: fields register, function and value with the buttons Read and Write, for any register.</li>
+<li>Where: inside the device card, in the profile area (scroll down).</li>
+<li>How: 1. Choose the register and the function. 2. Press Read, or type a value and press Write.</li>
+<li>Watch out: Write changes the drive (it can start a motor or change its limits): use it only with the drive manual and the machine safe.</li>
+</ul>
+<h4>Identify the device and Explore registers</h4>
+<ul>
+<li>What: "Which device it is / Identify" asks the device for its identity (Modbus function 43). "Explore registers" reads a range and lists the registers that exist without changing anything; one tap adds a register to the watched list.</li>
+<li>Where: inside the device card, profile area (scroll down).</li>
+<li>How: choose the range, press explore, then add the registers you want.</li>
+</ul>
+<h4>Add device and Add from a JSON profile</h4>
+<ul>
+<li>What: "Add device" creates a device by hand (name, bus, address, profile); "Add from a JSON profile" loads a profile file.</li>
+<li>Where: bottom of the Devices entry.</li>
+<li>How: 1. Press the button. 2. Fill the data or choose the file: a window lists the device, the parameters and alarms, the registers that will be read on every cycle (marking the ones of yours it replaces), what stays and any warning (a skipped row, a bus with another speed or format). 3. Press Apply, then Save.</li>
+<li>Watch out: nothing is loaded until you press Apply and nothing is stored until Save; a new device has no axis until you assign one.</li>
+</ul>
+<h3>Buses and adapters</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopRS485/main/img/03-buses-and-adapters.png" alt="Buses and adapters"></p>
+<p>Picture 3: "Automatic detection" with its two switches and "Search everything now", the adapters list and "Buses" with "+ Another bus" (red rectangles).</p>
+<h4>Automatic detection switches</h4>
+<ul>
+<li>What: "Search for new devices automatically": plugging a new adapter makes the system try every speed and format until something answers and create its bus; on existing buses, every 2 minutes it looks for new addresses (1-16), never during a job. "Add them automatically (no axis, they only warn)": what shows up is added with no axis and you get a notice in Activity and on the phone.</li>
+<li>Where: top card (red rectangle, picture 3).</li>
+<li>How: press each switch.</li>
+<li>Watch out: review a found device and assign its axis before relying on it.</li>
+</ul>
+<h4>Search everything now</h4>
+<ul>
+<li>What: runs the search at once on all adapters.</li>
+<li>Where: top right of the card (red rectangle, picture 3).</li>
+<li>How: press it and wait; it may take a while.</li>
+</ul>
+<h4>Adapters connected to the system</h4>
+<ul>
+<li>What: lists the USB serial adapters the system sees, with port, chip and driver, and which bus uses each.</li>
+<li>Where: card under the detection (picture 3).</li>
+<li>Watch out: the name contains the adapter serial number: blur it before sharing a picture.</li>
+</ul>
+<h4>Buses</h4>
+<ul>
+<li>What: a bus is one adapter (or the Duet's RS485). Each bus is a card with its counts of good answers / no response / CRC, the devices on it and the fields name, kind (USB adapter or Duet's RS485), adapter (port), speed and format (here 19200, 8E1); "Find devices (1-32)" looks for addresses, "Advanced" opens the other bus settings and "+ Another bus" adds a bus.</li>
+<li>Where: card "Buses" (picture 3, bottom).</li>
+<li>How: 1. Press "+ Another bus" and fill name, adapter, speed and format. 2. Press "Find devices (1-32)" on a bus to search.</li>
+<li>Watch out: the system is the only master: do not connect another program to the same adapter.</li>
+</ul>
+<h3>How it works</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopRS485/main/img/04-how-it-works-checklist.png" alt="Checklist"></p>
+<p>Picture 4: the start-up checklist.</p>
+<h4>Start-up checklist</h4>
+<ul>
+<li>What: five steps that tick themselves: 1 adapter connected, 2 permission to use the serial port (the service is in the <code>dialout</code> group), 3 bus configured and open, 4 the device answers (orange: check address, speed and format - on the servo P-181/182/183 - and the A/B wiring), 5 monitoring working.</li>
+<li>Where: entry "How it works" (picture 4).</li>
+<li>How: read it from the top; the first orange step is where the problem is.</li>
+</ul>
+<h4>More details</h4>
+<ul>
+<li>What: a fold "More details (wiring, several devices, Duet, macros)".</li>
+<li>Where: bottom of the checklist (picture 4).</li>
+<li>How: press it to unfold.</li>
+</ul>
+<h3>Diagnostics</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopRS485/main/img/05-diagnostics-address-search.png" alt="Diagnostics"></p>
+<p>Picture 5: "Diagnose" per bus and the card "Search all addresses".</p>
+<h4>Diagnose a bus</h4>
+<ul>
+<li>What: checks step by step whether the adapter is connected, the port opens, data arrives and which devices answer. It reads only: it changes nothing on the devices.</li>
+<li>Where: one row per bus with the button "Diagnose" (red rectangle, picture 5, top).</li>
+<li>How: press "Diagnose" and read the result.</li>
+</ul>
+<h4>Search all addresses</h4>
+<ul>
+<li>What: asks address by address whether anyone answers, with the speed and format you pick (or all). It is slow ("takes up to 2 min") and only runs when you ask; devices already working keep being read in between.</li>
+<li>Where: card "Search all addresses": Where (bus), Speed, Format, From, To, Wait (ms) and the button "Find" (red rectangle, picture 5).</li>
+<li>How: 1. Choose the bus, speed and format. 2. Set From and To (default 1 to 32). 3. Press "Find".</li>
+</ul>
+<h2>4. Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>If wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bus: port, speed, format</td>
+<td>Serial line</td>
+<td>19200 8E1</td>
+<td>Wrong values: no answers (CRC errors)</td>
+</tr>
+<tr>
+<td>Device address and profile</td>
+<td>Modbus slave</td>
+<td>per device</td>
+<td>Wrong address: no answers</td>
+</tr>
+<tr>
+<td>Axis of a device</td>
+<td>Which axis it protects</td>
+<td>none</td>
+<td>With an axis, its failures act on the machine</td>
+</tr>
+<tr>
+<td>If it fails</td>
+<td>Only warn / pause / stop</td>
+<td>Only warn</td>
+<td>"stop" with a flaky cable stops jobs</td>
+</tr>
+<tr>
+<td>Read period</td>
+<td>Polling</td>
+<td>0.5 s</td>
+<td>Too fast loads the bus</td>
+</tr>
+<tr>
+<td>Auto detection</td>
+<td>Find adapters and devices</td>
+<td>on, add without axis</td>
+<td>Off: manual setup only</td>
+</tr>
+<tr>
+<td>Mark as absent</td>
+<td>Not watched, tried once a minute</td>
+<td>off</td>
+<td>Hides real failures</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Roles</h2>
+<p>Own table <code>OP_ROLES</code> + <code>ACTION_ROLES</code> (<code>rs485_access.py</code>, equal to the service's): reading state: any role; reading registers: operator; writing registers, adding or editing devices, imports: administrator; a new action stays administrator-only until classified. Without users: open.</p>
+<h2>6. API operations used</h2>
+<p>RS485 backend actions (devices, buses, read/write register, scan, diagnose, profile import/export) under <code>/machine/WorkshopRS485/...</code>, plus <code>profile.get</code>, <code>settings.*</code> and the shared notifications of the service (alerts to Activity and phone).</p>
+<h2>7. Troubleshooting</h2>
+<ol>
+<li>"Adapter connected, but no device answers": check address, speed and format in the servo (P-181/182/183), A/B wiring (swap A and B), power, and use Find.</li>
+<li>Step 2 fails: the service user is not in group <code>dialout</code>.</li>
+<li>A toast about <code>.../WorkshopRS485/venv/lib/python3.13/site-packages</code>: DSF is reporting the plugin's Python environment; if pyserial is missing reinstall the plugin (stop it first).</li>
+<li>Two programs on one adapter: only one master; stop the other.</li>
+<li>Device needed no more: "Mark as absent" instead of deleting it.</li>
+</ol>
+<p>&lt;!-- permissions:start --&gt;</p>
+<h2>Permissions and what it changes</h2>
+<p>Risk: <strong>High (own Python process; writes to an industrial bus; can send M25 / M112 on a device fault)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
+<p><strong>DSF permissions</strong> (DSF shows them and you approve them when you install; the zip asks for nothing else):</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>What it lets the plugin do</th>
+<th>Where the code uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>commandExecution</code></td>
+<td>send G-code to the board</td>
+<td><code>dsf/main.py</code> (<code>CommandConnection.perform_simple_code</code>): <code>M25</code> / <code>M112</code> on a device fault and the codes of its own actions</td>
+</tr>
+<tr>
+<td><code>codeInterceptionReadWrite</code></td>
+<td>intercept G-code (M3/M4/M5, a device fault) and let it through or change it</td>
+<td><code>dsf/main.py</code> (<code>InterceptConnection</code>, Pre mode, with a filter list): reacts to the codes of a device with an axis</td>
+</tr>
+<tr>
+<td><code>objectModelReadWrite</code></td>
+<td>read the state of the machine and publish its own data in it</td>
+<td><code>dsf/main.py</code>: <code>set_plugin_data</code> of its device state</td>
+</tr>
+<tr>
+<td><code>fileSystemAccess</code></td>
+<td>read and write files outside the DSF folders (keys, camera files)</td>
+<td>reads and writes <code>0:/sys/workshop/config/rs485.json</code> and <code>data/rs485-history.json</code>, <code>rs485-seen.json</code>, <code>rs485-backups/</code> (<code>dsf/main.py</code>); opens the serial adapter <code>/dev/ttyUSB*</code> / <code>/dev/ttyACM*</code> and reads its sysfs data (<code>dsf/bus.py</code>, <code>dsf/diagnosis.py</code>); writes its log <code>rs485.log</code> in the plugin folder. Not measured with the permission probe: unverified whether a narrower permission would cover them</td>
+</tr>
+<tr>
+<td><code>registerHttpEndpoints</code></td>
+<td>answer on its own address (an API endpoint under /machine/&lt;Id&gt;/)</td>
+<td><code>dsf/workshop_api.py</code>: <code>/machine/WorkshopRS485/api</code>, served by DWC's own web server</td>
+</tr>
+<tr>
+<td><code>networkAccess</code></td>
+<td>open network connections (notices, the meter, the camera, the service API)</td>
+<td>no listener of its own. Its only connection is to <code>http://127.0.0.1/machine/WorkshopService/api</code> for the role of the caller (<code>dsf/rs485_access.py</code>). Not measured: unverified whether DSF needs this permission for that loopback call or for its own IPC socket</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Depends on:</strong> <code>WorkshopService</code> (install it first, uninstall it last).</p>
+<p><strong>Runs a program on the Pi:</strong> <code>main.py</code> as the <code>dsf</code> user (restarted by DSF if it stops).</p>
+<p><strong>Files it writes:</strong></p>
+<ul>
+<li>its devices, buses and profiles under <code>0:/sys/workshop/</code></li>
+</ul>
+<p><strong>What it needs outside the zip</strong> (each one is a separate step you do on purpose and can undo):</p>
+<ul>
+<li>the <code>dsf</code> user must be in the <code>dialout</code> group to open the USB-RS485 adapter</li>
+<li><strong>Downloads from the Internet when you install it:</strong> DSF fetches <code>pyserial</code> from PyPI (pypi.org) into the private venv <code>/opt/dsf/plugins/WorkshopRS485/venv</code>, with the exact version pinned in <code>plugin.json</code>. This happens only at install time; nothing is downloaded while the plugin runs. To install without Internet on the Pi, put the <code>pyserial</code> wheel in a local pip cache or index first</li>
+</ul>
+<p><strong>Safety notes:</strong></p>
+<ul>
+<li>Its API applies the roles before any write to a bus. A device with no axis only warns: it never pauses a job.</li>
+</ul>
+<p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
+<p>&lt;!-- permissions:end --&gt;</p>
+<h2>8. Limits</h2>
+<p>Modbus RTU only; one master per bus; registers shown in the sample profile (ACME VFD-200) are an example: verify against the real manual before writing; a Duet-side RS485 port needs the Duet to be free.</p>
+<h2>Files this page downloads and reads</h2>
+<p>Every file is named <code>&lt;name&gt;-&lt;YYYYMMDD-HHMMSS&gt;.json</code> (local time of the browser), UTF-8, indented with two spaces, and is a Workshop file: an envelope
+<code>{ "format", "version", "plugin": "WorkshopRS485", "createdAt" (ISO 8601, UTC), "machine": { "name", "board", "firmware" }, "data" }</code>. The page refuses
+a file of another format, plugin or version (and a bare profile written without the envelope), a file larger than 5 MB, and anything that is not JSON; a file from
+a machine with another name is still offered, with a warning. Nothing is applied from a file without a window that shows what it holds and what would change.</p>
+<p><strong>Device profile (<code>workshop-rs485-device</code>, version 1).</strong> <code>data</code> is the device profile: <code>device</code> (<code>brand</code>, <code>model</code>, <code>baud</code>, <code>parity</code>, <code>stop_bits</code>, <code>address</code>, <code>notes</code>),
+<code>alarm_register</code> (<code>register</code>, <code>function</code>, <code>no_alarm</code>), <code>parameters</code> (<code>register</code>, <code>function</code>, <code>name</code>, <code>unit</code>, <code>scale</code>, <code>access</code>, <code>signed</code>, <code>watch</code>, <code>min</code>, <code>max</code>,
+<code>default</code>, <code>description</code>, <code>options</code>) and <code>alarms</code> (<code>code</code>, <code>text</code>, <code>cause</code>, <code>what_to_do</code>, <code>action</code>). Every key is optional and the service checks the profile (a bad row is
+skipped with a warning). The window of the import lists the registers that would be read on every cycle, the ones of yours that it replaces and the ones that stay. The
+example for a spindle drive is <code>examples/rs485/example-vfd.rs485.json</code>.</p>
+<p><strong>Servo parameters (<code>workshop-rs485-servo-params</code>, version 1).</strong> <code>data</code> is <code>{ "device": "&lt;id of the servo&gt;", "date" (ISO 8601), "note", "params": { "&lt;register&gt;": &lt;value stored in the servo&gt; } }</code>: the
+registers that answered (the ones that failed or do not exist are left out). The backups the service keeps on the SD (<code>0:/sys/workshop/data/rs485-backups/</code>) hold the same
+four keys. Loading puts the documented, writable parameters whose value differs in the list of pending changes; entries that are not a register 0-255 or not a whole number are ignored.</p>
+</div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div><div class="v-col v-col--cols-lg-4 order--1 order-lg-2 v-col--cols-12 order-1" style="" data-v-7a8c307b=""><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-title text-subtitle-1 font-weight-bold pt-4 px-4" style="" data-v-7a8c307b="">Details</div><div class="v-list v-theme--light bg-transparent v-list--density-compact v-list--one-line px-1" style="" tabindex="0" role="list" data-v-7a8c307b=""><!--[--><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">27 downloads</div><div class="v-list-item-subtitle" style="">0 this week</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M5.5,10.25L7,14H4L5.5,10.25M18.5,10.25L20,14H17L18.5,10.25Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">GPL-3.0-or-later</div><div class="v-list-item-subtitle" style="">Licence</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">2026-12-01</div><div class="v-list-item-subtitle" style="">Listed since</div><!----></div><!----></div><!--]--></div><div class="v-card-text pt-2" style="" data-v-7a8c307b=""><!--[--><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->rs485<!--]--></div><!----><!----></span><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->modbus<!--]--></div><!----><!----></span><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->servo<!--]--></div><!----><!----></span><!--]--></div><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" data-v-7a8c307b=""><div class="v-card-text d-flex flex-column ga-2" style="" data-v-7a8c307b=""><a href="https://github.com/jhonf441/WorkshopRS485" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Source code<!--]--><!--]--></span><!----><!----></a><a href="https://github.com/jhonf441/WorkshopRS485" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" rel="nofollow" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Homepage<!--]--><!--]--></span><!----><!----></a><!----><a href="https://github.com/Duet3D/PluginRepository/issues/new?assignees=chrishamm&amp;labels=abuse-report&amp;template=PluginReport.yml&amp;title=%5BPluginReport%5D%3A+WorkshopRS485&amp;PluginID=WorkshopRS485" class="v-btn v-btn--block v-theme--light text-error v-btn--density-default v-btn--size-default v-btn--variant-outlined" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13 13H11V7H13M11 15H13V17H11M15.73 3H8.27L3 8.27V15.73L8.27 21H15.73L21 15.73V8.27L15.73 3Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Report this plugin<!--]--><!--]--></span><!----><!----></a></div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div></div></div><!--]--></main><footer class="v-footer v-theme--light justify-center text-caption text-medium-emphasis" style="height:auto;" data-v-9fd9280d=""> Listed plugins are made and maintained by third parties. <a href="https://github.com/Duet3D/PluginRepository" target="_blank" class="ml-1" data-v-9fd9280d="">Duet3D Plugin Repository</a><span class="ml-1" data-v-9fd9280d="">(38 plugins, updated 2026-12-01, site v1.0.0)</span></footer><!--]--></div></div></div>
+	
+
+</body></html>

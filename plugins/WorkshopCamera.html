@@ -1,0 +1,732 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Camera viewer, photos and timelapse studio (MJPEG / ESP32-CAM)">
+		<link rel="icon" href="https://avatars.githubusercontent.com/u/59487011">
+		<title>Camera - Duet3D Plugin Repository</title>
+		<script type="module" crossorigin="" src="/assets/app-B31lS36y.js"></script>
+		<link rel="stylesheet" crossorigin="" href="/assets/app-WpILmQF1.css">
+	<link rel="modulepreload" crossorigin="" href="/assets/PluginPage-DTdKu61F.js"><link rel="stylesheet" href="/assets/PluginPage-DqxIC8rx.css"><link rel="modulepreload" crossorigin="" href="/assets/DisclaimerAlert-Dsjackk3.js"></head>
+	<body><style id="vuetify-theme-stylesheet">@layer vuetify-utilities {
+  @layer theme-base {
+  :root {
+    color-scheme: light;
+  }
+  :root {
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--light {
+    color-scheme: light;
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--dark {
+    color-scheme: dark;
+    --v-theme-background: 18,18,18;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 33,33,33;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 204,191,214;
+    --v-theme-surface-bright-overlay-multiplier: 2;
+    --v-theme-surface-light: 66,66,66;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 200,200,200;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 0,0,0;
+    --v-theme-primary: 33,150,243;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 39,124,193;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 84,182,178;
+    --v-theme-secondary-overlay-multiplier: 2;
+    --v-theme-secondary-darken-1: 72,169,166;
+    --v-theme-secondary-darken-1-overlay-multiplier: 2;
+    --v-theme-error: 207,102,121;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 2;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 2;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 255,255,255;
+    --v-theme-on-surface: 255,255,255;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 255, 255, 255;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.7;
+    --v-disabled-opacity: 0.5;
+    --v-idle-opacity: 0.1;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.16;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 66, 66, 66;
+    --v-theme-on-kbd: 255, 255, 255;
+    --v-theme-code: 52, 52, 52;
+    --v-theme-on-code: 204, 204, 204;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: white;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 20%;
+  }
+  }
+  @layer theme-background {
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background));
+      color: rgb(var(--v-theme-on-background));
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface));
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright));
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light));
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant));
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary));
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1));
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary));
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1));
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error));
+      color: rgb(var(--v-theme-on-error));
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info));
+      color: rgb(var(--v-theme-on-info));
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success));
+      color: rgb(var(--v-theme-on-success));
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning));
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+  @layer theme-foreground {
+    .text-background {
+      color: rgb(var(--v-theme-background));
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface));
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright));
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light));
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant));
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary));
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1));
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary));
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1));
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error));
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info));
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success));
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning));
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background));
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error));
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info));
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success));
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+
+}</style>
+		<div id="app" data-server-rendered="true"><div class="v-application v-theme--light v-layout v-layout--full-height v-locale--is-ltr" style="" data-v-9fd9280d=""><div class="v-application__wrap"><!--[--><header class="v-toolbar v-toolbar--collapse-start v-toolbar--density-comfortable bg-primary v-theme--light v-locale--is-ltr v-app-bar" style="top:0px;z-index:1000;transform:translateY(0px);position:fixed;left:0px;width:calc(100% - 0px - 0px);transition:none !important;" data-v-9fd9280d=""><!----><!--[--><div class="v-toolbar__content" style="height:56px;"><div class="v-toolbar__prepend"><!--[--><i class="v-icon notranslate v-theme--light v-icon--size-default ml-2" style="" aria-hidden="true" data-v-9fd9280d=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.5,11H19V7C19,5.89 18.1,5 17,5H13V3.5A2.5,2.5 0 0,0 10.5,1A2.5,2.5 0 0,0 8,3.5V5H4A2,2 0 0,0 2,7V10.8H3.5C5,10.8 6.2,12 6.2,13.5C6.2,15 5,16.2 3.5,16.2H2V20A2,2 0 0,0 4,22H7.8V20.5C7.8,19 9,17.8 10.5,17.8C12,17.8 13.2,19 13.2,20.5V22H17A2,2 0 0,0 19,20V16H20.5A2.5,2.5 0 0,0 23,13.5A2.5,2.5 0 0,0 20.5,11Z"></path></svg></i><!--]--></div><!----><!--[--><div class="v-toolbar-title v-app-bar-title" style="" data-v-9fd9280d=""><div class="v-toolbar-title__placeholder"><!----><!--[--><a href="/" class="title-link" data-v-9fd9280d=""><span class="d-none d-md-inline" data-v-9fd9280d="">Duet3D Plugin Repository</span><span class="d-md-none" data-v-9fd9280d="">Plugins</span></a><!--]--></div></div><div class="v-input v-input--horizontal v-input--center-affix v-input--indent-details v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-text-field v-select v-select--single v-select--selected line-select mr-3" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-field v-field--active v-field--appended v-field--center-affix v-field--dirty v-field--flat v-field--prepended v-field--no-label v-field--variant-solo-filled v-theme--light v-locale--is-ltr" style="" role="combobox"><div class="v-field__overlay"></div><div class="v-field__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><div class="v-field__prepend-inner"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M6,4H18V5H21V7H18V9H21V11H18V13H21V15H18V17H21V19H18V20H6V19H3V17H6V15H3V13H6V11H3V9H6V7H3V5H6V4M11,15V18H12V15H11M13,15V18H14V15H13M15,15V18H16V15H15Z"></path></svg></i></div><div class="v-field__field" data-no-activator=""><!----><!----><!--[--><!--[--><!----><div class="v-field__input" data-no-activator=""><!--[--><!--[--><!--[--><input type="hidden" value="3.7"><!--]--><!--[--><!----><!----><!--]--><!--[--><div class="v-select__selection"><span class="v-select__selection-text">v3.7<!----></span></div><!--]--><!--]--><!--]--><input value="v3.7" size="1" role="combobox" type="text" aria-labelledby="input-v-3-label" id="input-v-3" inputmode="none" aria-expanded="false" aria-controls="menu-v-1" aria-label="Firmware version"></div><!----><!--]--><!--]--></div><!----><div class="v-field__append-inner"><!--[--><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default v-select__menu-icon" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7,10L12,15L17,10H7Z"></path></svg></i><!----><!--]--><!--]--></div><div class="v-field__outline" style=""><!----><!----></div></div><!--]--></div><!----><!----></div><div class="v-input v-input--horizontal v-input--center-affix v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-switch v-switch--inset v-switch--size-default standalone-switch mr-2" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-selection-control v-selection-control--density-compact" style=""><div class="v-selection-control__wrapper" style=""><!--[--><div class="v-switch__track" style=""><!----><!----></div><!--]--><div class="v-selection-control__input"><!--[--><!--[--><input id="switch-v-6" aria-disabled="false" type="checkbox" value="true" indeterminate="false" title="Hide plugins that need an SBC"><div class="v-switch__thumb" style=""><!----></div><!--]--><!--]--></div></div><label class="v-label v-label--clickable" style="" for="switch-v-6"><!----><!--[--><!--[--><span class="d-none d-sm-inline" data-v-9fd9280d="">Standalone mode only</span><span class="d-sm-none" data-v-9fd9280d="">Standalone</span><!--]--><!--]--></label></div><!--]--></div><!----><!----></div><!--[--><!--[--><button type="button" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="" aria-haspopup="menu" aria-expanded="false" aria-controls="v-menu-v-9" aria-owns="v-menu-v-9" aria-label="Guides" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 21.5C10.65 20.65 8.2 20 6.5 20C4.85 20 3.15 20.3 1.75 21.05C1.65 21.1 1.6 21.1 1.5 21.1C1.25 21.1 1 20.85 1 20.6V6C1.6 5.55 2.25 5.25 3 5C4.11 4.65 5.33 4.5 6.5 4.5C8.45 4.5 10.55 4.9 12 6C13.45 4.9 15.55 4.5 17.5 4.5C18.67 4.5 19.89 4.65 21 5C21.75 5.25 22.4 5.55 23 6V20.6C23 20.85 22.75 21.1 22.5 21.1C22.4 21.1 22.35 21.1 22.25 21.05C20.85 20.3 19.15 20 17.5 20C15.8 20 13.35 20.65 12 21.5M12 8V19.5C13.35 18.65 15.8 18 17.5 18C18.7 18 19.9 18.15 21 18.5V7C19.9 6.65 18.7 6.5 17.5 6.5C15.8 6.5 13.35 7.15 12 8M13 11.5C14.11 10.82 15.6 10.5 17.5 10.5C18.41 10.5 19.26 10.59 20 10.78V9.23C19.13 9.08 18.29 9 17.5 9C15.73 9 14.23 9.28 13 9.84V11.5M17.5 11.67C15.79 11.67 14.29 11.93 13 12.46V14.15C14.11 13.5 15.6 13.16 17.5 13.16C18.54 13.16 19.38 13.24 20 13.4V11.9C19.13 11.74 18.29 11.67 17.5 11.67M20 14.57C19.13 14.41 18.29 14.33 17.5 14.33C15.67 14.33 14.17 14.6 13 15.13V16.82C14.11 16.16 15.6 15.83 17.5 15.83C18.54 15.83 19.38 15.91 20 16.07V14.57Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[--><span class="d-none d-md-inline" data-v-9fd9280d="">Guides</span><!--]--><!--]--></span><!----><!----></button><!--]--><!----><!--]--><a href="https://forum.duet3d.com" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="Forum" title="Forum" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17,12V3A1,1 0 0,0 16,2H3A1,1 0 0,0 2,3V17L6,13H16A1,1 0 0,0 17,12M21,6H19V15H6V17A1,1 0 0,0 7,18H18L22,22V7A1,1 0 0,0 21,6Z"></path></svg></i></span><!----><!----></a><a href="https://github.com/Duet3D/PluginRepository" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="GitHub" title="GitHub" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><!----><!----></a><!--]--><!----></div><!--]--><!--[--><!----><!--]--></header><main class="v-main" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:56px;--v-layout-bottom:0px;transition:none !important;" data-v-9fd9280d=""><!--[--><div class="v-container v-locale--is-ltr" style="" data-v-7a8c307b=""><div class="d-flex align-center flex-wrap ga-2 mb-1" data-v-7a8c307b=""><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-text" style="" aria-label="Back" title="Back" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"></path></svg></i></span><!----><!----></button><div class="v-avatar v-theme--light v-avatar--density-default v-avatar--variant-flat" style="width:40px;height:40px;" data-v-7a8c307b=""><div class="v-responsive v-img v-img--booting" style=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div><h1 class="text-h4" data-v-7a8c307b="">Camera</h1><span class="v-chip v-chip--label v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->Third-party<!--]--></div><!----><!----></span><div class="v-spacer" style="" data-v-7a8c307b=""></div><!----></div><p class="text-medium-emphasis mb-4" data-v-7a8c307b="">Camera viewer, photos and timelapse studio (MJPEG / ESP32-CAM) · by <a href="/authors/jhonf441" class="" data-v-7a8c307b="">jhonf441</a></p><div class="v-alert v-theme--light text-warning v-alert--density-compact v-alert--variant-tonal mb-4" style="" role="alert" data-v-7a8c307b=""><!--[--><!----><span class="v-alert__underlay"></span><!--]--><!----><!----><div class="v-alert__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"></path></svg></i></div><div class="v-alert__content"><!----><!----><!--[--><!--[--> This plugin is made and maintained by a third party. Duet3D does not test, endorse or support it. Install it at your own risk. <!--]--><!--]--></div><!----><div class="v-alert__close"><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-x-small v-btn--variant-text" style="" aria-label="Close"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"></path></svg></i></span><!----><!----></button><!----></div></div><div class="v-row v-row--density-default" style="" data-v-7a8c307b=""><div class="v-col v-col--cols-lg-8 order--2 order-lg-1 v-col--cols-12 order-2" style="" data-v-7a8c307b=""><div class="v-btn-group v-btn-group--horizontal v-btn-group--divided v-btn-group--size-default v-theme--light v-btn-group--density-comfortable v-btn-toggle v-btn-toggle--has-color mb-4" style="" data-v-7a8c307b=""><!--[--><button type="button" class="v-btn v-btn--active v-btn--flat v-theme--light text-primary v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="overview" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,3C3.89,3 3,3.89 3,5V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.11,3 19,3H5M5,5H19V19H5V5M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Overview<!--]--><!--]--></span><!----><!----></button><button type="button" class="v-btn v-btn--flat v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="downloads" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Downloads (0)<!--]--><!--]--></span><!----><!----></button><!--]--></div><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-text readme pa-6" style="" data-v-7a8c307b=""><h1>WorkshopCamera (Camera and timelapses)</h1>
+<p>&lt;!-- notice:start --&gt;</p>
+<blockquote>
+<p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopCamera/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
+</blockquote>
+<blockquote>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
+&lt;!-- notice:end --&gt;</p>
+</blockquote>
+<p>Two things in one plugin: (a) a floating camera viewer available on every DWC page (live video, photo capture with date, job and position, focus helper, flash / light, orientation, camera list, start / stop of the system relay and image profiles) and (b) the page <code>/Plugins/Timelapses</code> ("Timelapses and captures") that records timelapses of jobs or by hand, edits them, and manages videos and photos. Recording and video building are done by the System service (camera relay on port 8090 and <code>ffmpeg</code>; OpenCV is not needed).</p>
+<p>Version documented: 2.18.x on DWC 3.6.3.</p>
+<h2>1. Requirements</h2>
+<ol>
+<li>WorkshopService running (camera relay and timelapse engine; it rests only if Camera, Vision and Workbench are all stopped). 2. <code>ffmpeg</code> on the Pi. 3. One or more cameras with an MJPEG stream (ESP32-CAM <code>http://&lt;ip&gt;:81/stream</code>, or any MJPEG source). Up to 4 cameras. 4. Free space: with less than 2 GB free the system does not record.</li>
+</ol>
+<h2>2. Install</h2>
+<ol>
+<li>Install WorkshopService. 2. DWC &gt; Settings &gt; Plugins &gt; Install <code>WorkshopCamera-&lt;ver&gt;.zip</code>; Start. Reload DWC. 3. A camera button appears in the Control bar (side bar, "Camera") and the page "Timelapses and captures" under <em>Plugins</em>. 4. Open the page "Timelapses and captures", section Cameras, and add the camera address there. Without a camera the plugin shows "no camera" help.</li>
+</ol>
+<h2>3. Functions</h2>
+<p>The plugin has two parts: the floating camera viewer (available on every DWC page, opened with the "Camera" button of the Control bar) and the page "Timelapses and captures" (side menu: Plugins &gt; Timelapses and captures). The page side bar has six entries: Live, Library, Studio, Cameras, Image, Storage (see "Page layout" below). Red rectangles mark the control described.</p>
+<h3>Floating viewer</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopCamera/main/img/01-camera-viewer.png" alt="Camera viewer"></p>
+<p>Picture 1: the viewer with its top buttons, the camera selector and the bottom buttons (red rectangles).</p>
+<h4>Open and close the viewer</h4>
+<ul>
+<li>What: shows the live image of a camera in a window over any page.</li>
+<li>Where: opened by the button "Camera" of the group "LOCAL" in the Control bar; closed with the cross at the top right of the window (picture 1).</li>
+<li>How: 1. Open the Control bar. 2. Press "Camera". 3. Press the cross to close it.</li>
+<li>Watch out: it only affects this screen; no process stops. Closing it is the way to stop watching without cutting the camera for others.</li>
+</ul>
+<h4>Move and resize the window</h4>
+<ul>
+<li>What: the window can be dragged and resized from the corner handle at the bottom right.</li>
+<li>Where: the window (picture 1).</li>
+<li>How: drag the window by its top area, or the corner handle.</li>
+</ul>
+<h4>Camera selector</h4>
+<ul>
+<li>What: one button per camera ("Main", "Side"); the selected one is blue. When a camera does not answer, the viewer says so and offers Retry.</li>
+<li>Where: top centre of the window (red rectangle, picture 1).</li>
+<li>How: press a camera name.</li>
+</ul>
+<h4>Photo mode and live video</h4>
+<ul>
+<li>What: the badge "PHOTO - every 3 s" means the viewer shows a photo every 3 seconds (light on the network); the play button switches to live video ("LIVE") and back.</li>
+<li>Where: round play button at the top left (picture 1, first button).</li>
+<li>How: press it once for live video, again to return to photo mode.</li>
+<li>Watch out: live video uses more network and CPU of the camera.</li>
+</ul>
+<h4>Flash</h4>
+<ul>
+<li>What: turns the workshop light strip on for the camera (the ESP32-CAM has no LED of its own). The yellow colour means it is on.</li>
+<li>Where: lightning button at the top left of the window (picture 1, second button, shown only for a camera with a flash).</li>
+<li>How: press it to switch the flash on or off. The system remembers it and switches it off by itself when nobody looks at the camera any more (or after 10 minutes), so closing the viewer never leaves it on.</li>
+<li>Watch out: it changes the real lights.</li>
+</ul>
+<h4>Capture a photo</h4>
+<ul>
+<li>What: saves a photo with the date, the job and the position; it appears in "Captures".</li>
+<li>Where: first button of the bottom row (picture 1).</li>
+<li>How: press it.</li>
+<li>Watch out: it writes a file on the system. A camera that does not go through the system relay cannot be captured.</li>
+</ul>
+<h4>All cameras (grid)</h4>
+<ul>
+<li>What: shows all the cameras together.</li>
+<li>Where: second button of the bottom row (picture 1).</li>
+<li>How: press it, press again to go back.</li>
+</ul>
+<h4>Zoom in and zoom out</h4>
+<ul>
+<li>What: digital zoom of the image.</li>
+<li>Where: third and fourth buttons of the bottom row, "+" and "-" (picture 1).</li>
+<li>How: press them, or use the wheel or a pinch over the image.</li>
+</ul>
+<h4>Open capture and timelapse</h4>
+<ul>
+<li>What: opens the page "Timelapses and captures" of this plugin, where a timelapse is started and stopped (section Live, "Record timelapse...").</li>
+<li>Where: wide button of the bottom row (picture 1).</li>
+<li>How: press it.</li>
+<li>Watch out: a timelapse records to the system card and needs more than 2 GB free.</li>
+</ul>
+<h4>Focus assistant</h4>
+<ul>
+<li>What: a sharpness meter: turn the lens and the bar rises when the image is sharper; stop at the peak. "Best" keeps the highest value and the restart link clears it. It says "Too dark to focus: turn on the flash" when the image is dark.</li>
+<li>Where: button "Focus assistant (sharpness meter)" of the section Image of the page (the focus tool of the section Live leads to it).</li>
+<li>How: 1. Press it. 2. Turn the lens slowly. 3. Stop at the peak.</li>
+<li>Watch out: it does not work on cameras that do not allow measuring their image.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopCamera/main/img/02-cameras-sheet-and-orientation.png" alt="Cameras"></p>
+<p>Picture 2: the section Cameras of the page: the list and its buttons (red rectangles).</p>
+<h4>Cameras section (list)</h4>
+<ul>
+<li>What: the list of cameras (the same on every screen; the one shown is per screen) with their address and state ("watching", "at rest - photo in N ms", "not answering for N min"). Any camera with an MJPEG stream works (ESP32-CAM, IP camera, mjpg-streamer, motion).</li>
+<li>Where: section Cameras of the page (picture 2).</li>
+<li>How: press Cameras in the side bar of the page.</li>
+</ul>
+<h4>Edit a camera, Add camera and Search cameras</h4>
+<ul>
+<li>What: "Edit" changes a camera (name, address); "+ Add camera" adds one (up to 4); "Search cameras" looks for cameras on the network.</li>
+<li>Where: section Cameras (red rectangles, picture 2).</li>
+<li>How: 1. Press the button. 2. Fill or choose. 3. Save, or cancel.</li>
+<li>Watch out: Technician role.</li>
+</ul>
+<h4>System relay: state, Stop relay and Start relay</h4>
+<ul>
+<li>What: the relay is the process of the system (port 8090) that shares the camera video with every screen and makes the captures and timelapses. Its Stop and Start belong to WorkshopService: the row of the camera relay on the page of the System service, and an optional tile of the control bar. This plugin shows where the video of each camera comes from and offers "Restart the relay" in the help that appears when a camera does not respond.</li>
+<li>Where: page of the System service (row of the camera relay); the help of the section Live.</li>
+<li>How: 1. Open the page of the System service. 2. Press Stop or Start in the row of the camera relay; stopping asks for a second tap.</li>
+<li>Watch out: stopping it cuts the camera for EVERYONE watching it now, on every screen, and no capture or timelapse can be made until it starts again. To stop watching only on your screen, close the viewer. Technician role.</li>
+</ul>
+<h4>Orientation</h4>
+<ul>
+<li>What: Auto (uses the Vision calibration, only for the calibrated camera), 0, 90, 180, 270 degrees, Horizontal mirror and Mirror vertically; it applies to this screen only.</li>
+<li>Where: "Orientation" in the section Image (picture 3, bottom).</li>
+<li>How: press the option you want.</li>
+</ul>
+<h4>See all</h4>
+<ul>
+<li>What: "See all" shows every camera together; the profiles and the orientation are in the section Image.</li>
+<li>Where: button under the list of the section Cameras (picture 2).</li>
+<li>How: press the button.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopCamera/main/img/03-camera-settings-profiles.png" alt="Profiles"></p>
+<p>Picture 3: the section Image: the profiles and the automatic switch (red rectangles), then the orientation.</p>
+<h4>Image profiles</h4>
+<ul>
+<li>What: Balanced (good and smooth, for everyday), During cut (less exposure: the laser dot does not burn out the image), Detail (more resolution to align or focus, fewer frames per second), Low light (more exposure and gain, some noise; the flash helps more) and Smooth / slow network (small, light image). One shows "suggested now".</li>
+<li>Where: section Image (picture 3, top).</li>
+<li>How: press a profile to apply it to the camera.</li>
+<li>Watch out: it changes the settings of the real camera.</li>
+</ul>
+<h4>Switch automatically to the suggested profile</h4>
+<ul>
+<li>What: when ticked, the viewer uses "During cut" while a laser cut runs and "Balanced" the rest of the time.</li>
+<li>Where: checkbox under the profiles (red rectangle, picture 3).</li>
+<li>How: tick or untick.</li>
+</ul>
+<h4>Fine tuning</h4>
+<ul>
+<li>What: finer image values of the camera: resolution, quality and sliders. What you change is saved on top of the chosen profile; choosing a profile clears the fine changes.</li>
+<li>Where: bottom of the section Image (not in picture 3).</li>
+<li>How: change the values.</li>
+</ul>
+<h3>Page layout (since 2.12)</h3>
+<p>The page <code>/Plugins/Timelapses</code> has a side bar with six sections in three groups, each one a SINGLE card whose parts are sub-sections. The older "Record / Studio / Videos / Captures / Settings" tabs below were folded into them (the sections below keep describing what each part does): Operate = <strong>Live</strong> (capture now, record a timelapse, light, quick image profiles, the 3 s preview photo, "Open the floating viewer") and <strong>Library</strong> (videos and captures); Video quality = <strong>Studio</strong>; Configure = <strong>Cameras</strong>, <strong>Image</strong> (preview, focus assistant, profile chips, orientation, fine tuning) and <strong>Storage</strong> (usage, limits, notices, and the system relay inside the same card). Choosing a section from far down the page scrolls to its start. Saved tab ids migrate (<code>record</code> to Live, <code>videos</code> and <code>captures</code> to Library, <code>settings</code> to Storage). The operator sees Live and Library; the technician sees all six.</p>
+<h3>Section: Live (record a timelapse)</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopCamera/main/img/04-record-timelapse-and-schedule.png" alt="Record"></p>
+<p>Picture 4: the form "Record timelapse" of the section Live, opened with "Record timelapse..." (red rectangles).</p>
+<h4>Record timelapse: Start</h4>
+<ul>
+<li>What: records with the cameras and layout of the form until you press Stop. "When" chooses how it starts: "With every job (starts and ends by itself)", "Now, until I tap Stop" or "Scheduled...". A name is optional.</li>
+<li>Where: form "Record timelapse" of the section Live (picture 4).</li>
+<li>How: 1. Press "Record timelapse...". 2. Choose "When" and the cameras. 3. Type a name if you want. 4. Press "Start". 5. Stop it later from the same section or from the viewer page.</li>
+<li>Watch out: with less than 2 GB free on the system it does not start and stops what is recording.</li>
+</ul>
+<h4>Schedule</h4>
+<ul>
+<li>What: with "When" set to "Scheduled...", the system starts and stops by itself, even if you close the page: "Starts" and "Stops" date and time, a name and the button "Schedule". Without a start time it starts now; without a stop time it keeps going until Stop or the maximum duration.</li>
+<li>Where: form "Record timelapse" of the section Live.</li>
+<li>How: 1. Choose "Scheduled...". 2. Choose the dates. 3. Press "Schedule".</li>
+</ul>
+<h4>More options</h4>
+<ul>
+<li>What: the rest of the settings of the recording (date and time on the photos, maximum duration, how the video is built); "Adjust in the Studio" leads to framing, color and delivery.</li>
+<li>Where: "More options" in the form (picture 4).</li>
+<li>How: unfold it and change the values.</li>
+</ul>
+<h4>Capture now</h4>
+<ul>
+<li>What: "Capture all" in the card Actions saves a photo with the date, job and position of the cameras; it shows in the Library.</li>
+<li>Where: card Actions of the section Live (right of the picture).</li>
+<li>How: press the button.</li>
+<li>Watch out: writes a file.</li>
+</ul>
+<h3>Section: Studio</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopCamera/main/img/05-studio-preview-and-capture.png" alt="Studio"></p>
+<p>Picture 5: the section Studio: "Preview" and "Capture" (the camera buttons of the preview are marked).</p>
+<h4>Preview</h4>
+<ul>
+<li>What: a real photo of the camera with the framing and colour already applied: what the video will look like. Buttons choose the camera.</li>
+<li>Where: "Preview" of the section Studio (red rectangles on the camera buttons, picture 5). "New still" takes another photo.</li>
+<li>How: press a camera name.</li>
+</ul>
+<h4>Capture: interval, ramp, date and time, flicker, keep photos</h4>
+<ul>
+<li>What: "A still every N s"; "Interval ramp (day to night)"; "Date and time on every still"; "Smooth light flicker"; "Keep the stills for the editor" (a .zip with every still and <code>frames.csv</code> is saved next to the video; it takes space and counts in the video limit).</li>
+<li>Where: "Capture" of the section Studio (picture 5).</li>
+<li>How: type the interval and tick the options.</li>
+</ul>
+<h4>Framing, size and slow push</h4>
+<ul>
+<li>What: crop to a cinema format (aspect ratio), choose the size and add a slow push (zoom) and stabilization.</li>
+<li>Where: "Framing" under Capture (picture 5, bottom; scroll for the rest).</li>
+<li>How: choose the aspect ratio and the other values.</li>
+</ul>
+<h4>Presets</h4>
+<ul>
+<li>What: one tap sets codec, frame, colour and speed: Web 1080p, Cinema 2.39:1, Editor: ProRes, Editor: DNxHR, Vertical 9:16, Quick draft.</li>
+<li>Where: "Presets" of the section Studio (scroll down; at the bottom of picture 5).</li>
+<li>How: press a preset.</li>
+</ul>
+<h3>Section: Library (videos and captures)</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopCamera/main/img/06-videos-list.png" alt="Videos"></p>
+<p>Picture 6: the tab "Videos (3)" of the section Library with the search box (red rectangle).</p>
+<h4>Videos list: search, select, view, download, rename, trim, speed</h4>
+<ul>
+<li>What: searchable list of videos with a checkbox to choose several: name, date, length, size and camera. Each can be viewed, downloaded, renamed, trimmed or sped up (editing creates a NEW video; the original stays). Delete and download are on each item. The names in the picture are sample files.</li>
+<li>Where: section Library, tab Videos (picture 6).</li>
+<li>How: 1. Search by name. 2. Tick one or several. 3. Press the action you need.</li>
+<li>Watch out: delete is permanent.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopCamera/main/img/07-captures-gallery.png" alt="Captures"></p>
+<p>Picture 7: the tab "Captures (13)" of the section Library with the search box (red rectangle).</p>
+<h4>Captures gallery</h4>
+<ul>
+<li>What: the photos with their date, job and position (name <code>YYYYMMDD-HHMMSS-...</code>) and the camera; tick several to download or delete.</li>
+<li>Where: section Library, tab Captures (picture 7).</li>
+<li>How: search by name, tick, then press download or delete.</li>
+<li>Watch out: delete is permanent.</li>
+</ul>
+<h3>Sections: Live (recording options) and Storage</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopCamera/main/img/08-settings-recording-video-storage.png" alt="Settings"></p>
+<p>Picture 8: the section Storage: space for the videos, maximum of videos and captures, and the wait before deleting (red rectangles).</p>
+<h4>Recording</h4>
+<ul>
+<li>What: "Timelapse of every job (starts and ends with the job)" on or off; cameras (up to 4); Photos: By time or One per layer (3D printing); one photo every N s; date and time written on each photo; maximum duration (15 min to 24 h, default 12 h): when reached it stops and builds the video; it also stops if less than 2 GB is left free.</li>
+<li>Where: form "Record timelapse" of the section Live, "When" and "More options" (picture 4).</li>
+<li>How: change the values and press "Save settings" at the bottom of the page.</li>
+</ul>
+<h4>How the video is built</h4>
+<ul>
+<li>What: Speed (Slow 10 / Normal 15 / Fast 24 / Very fast 30 frames/s); name and date at the start and its size; smooth light changes; hold still at the end (seconds). One hour of recording gives 360 photos per camera and 24 s of video; with 2 or more cameras the video is a mosaic or alternates.</li>
+<li>Where: "More options" of the form "Record timelapse" and the section Studio.</li>
+<li>How: choose the values and save.</li>
+</ul>
+<h4>Where it's stored</h4>
+<ul>
+<li>What: videos in <code>0:/workshop/camera/timelapse</code> and photos in <code>0:/workshop/camera/captures</code>; the space for the videos (1.5 / 4 / 5 / 8 / 11 GB), the maximum number of videos (10 to 200) and captures (100 to 3000), and how long to notify and wait before deleting the oldest (1 hour to 7 days). Kept items are never deleted automatically.</li>
+<li>Where: section Storage (picture 8).</li>
+<li>How: choose the limits and save.</li>
+<li>Watch out: when a limit is exceeded the oldest items are marked for deletion and a phone notification arrives.</li>
+</ul>
+<h4>Phone notifications and Save settings</h4>
+<ul>
+<li>What: a warning when a camera stops answering (lower in the page; whether an alert carries a photo or a video is chosen per type in the Activity page); "Save settings" stores everything in the system for every screen.</li>
+<li>Where: bottom of the section Storage (picture 8).</li>
+<li>How: tick the options and press "Save settings".</li>
+</ul>
+<h2>4. Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>If wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera address</td>
+<td>MJPEG stream URL; changing it cuts the video a few seconds on all screens</td>
+<td>per camera</td>
+<td>Wrong URL: no image</td>
+</tr>
+<tr>
+<td>Go through the relay</td>
+<td>Several screens, captures and timelapse</td>
+<td>on</td>
+<td>Off: direct, no capture or timelapse</td>
+</tr>
+<tr>
+<td>Photos every N s</td>
+<td>Timelapse interval</td>
+<td>10 s</td>
+<td>Too short fills the disk</td>
+</tr>
+<tr>
+<td>Max duration</td>
+<td>Auto stop</td>
+<td>12 h</td>
+<td>Too long uses space</td>
+</tr>
+<tr>
+<td>Video limits (GB, count)</td>
+<td>Old ones get marked for deletion with a phone notice and a grace period; kept ones never deleted</td>
+<td>5 GB, 30 videos</td>
+<td>Over the limit: oldest marked</td>
+</tr>
+<tr>
+<td>Image profile</td>
+<td>Resolution, exposure, gain</td>
+<td>Balanced</td>
+<td>Laser dot burns the image: use "during cut"</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Roles</h2>
+<p>Viewer: sees the camera only if "camera for viewers" is on (service Users section); operator: capture, start / stop timelapse; technician: camera list and settings, start / stop of the system relay; admin: all. The relay (8090) asks the service who calls. Without users: open.</p>
+<h2>6. API operations used</h2>
+<p><code>camera.status</code> (also the list of cameras), <code>camera.service</code>, <code>camera.detect</code>, <code>settings.set</code> (the list of cameras, <code>cameras.json</code>), <code>camera.start</code>, <code>camera.stop</code>, <code>camera.flash</code>, <code>vision.get</code>, plus the relay's own endpoints on port 8090 for the video and captures.</p>
+<h2>7. Troubleshooting</h2>
+<ol>
+<li>Black or frozen stream: the camera is off or has no WiFi; changes apply when it returns.</li>
+<li>"This camera doesn't go through the system relay: it can't be captured.": enable the relay option in its settings.</li>
+<li>Timelapse does not start: less than 2 GB free, or ffmpeg missing (service preflight shows it).</li>
+<li>Video never appears: it is built on the system when it ends (a few minutes); see "The system is building a video: it shows up in Videos when it's done.".</li>
+<li>Phone notice "will be deleted": keep or download it within the grace period.</li>
+<li>The viewer is black on every screen and the camera relay is stopped: press Start in the row of the camera relay on the page of the System service.</li>
+</ol>
+<p>&lt;!-- permissions:start --&gt;</p>
+<h2>Permissions and what it changes</h2>
+<p>Risk: <strong>Low</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
+<p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
+<p><strong>Depends on:</strong> <code>WorkshopService</code> (install it first, uninstall it last).</p>
+<p><strong>Files it writes:</strong></p>
+<ul>
+<li>photos and timelapse videos in <code>0:/workshop/camera/</code> (outside <code>sys/</code> on purpose: they weigh GB)</li>
+<li>its profiles in <code>0:/sys/workshop/config/</code></li>
+</ul>
+<p><strong>What it needs outside the zip</strong> (each one is a separate step you do on purpose and can undo):</p>
+<ul>
+<li><code>ffmpeg</code> on the Pi (done by the service) for videos</li>
+</ul>
+<p><strong>Safety notes:</strong></p>
+<ul>
+<li>The viewer and the relay follow the users of the service: with no users anyone on the network can watch the camera, but only the Pi itself can change the camera settings until the first administrator exists.</li>
+</ul>
+<p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
+<p>&lt;!-- permissions:end --&gt;</p>
+<h2>8. Limits</h2>
+<p>Maximum 4 cameras; MJPEG streams only; videos are built on the Pi (CPU); photos from the viewer need the relay.</p>
+</div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div><div class="v-col v-col--cols-lg-4 order--1 order-lg-2 v-col--cols-12 order-1" style="" data-v-7a8c307b=""><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-title text-subtitle-1 font-weight-bold pt-4 px-4" style="" data-v-7a8c307b="">Details</div><div class="v-list v-theme--light bg-transparent v-list--density-compact v-list--one-line px-1" style="" tabindex="0" role="list" data-v-7a8c307b=""><!--[--><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">34 downloads</div><div class="v-list-item-subtitle" style="">0 this week</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M5.5,10.25L7,14H4L5.5,10.25M18.5,10.25L20,14H17L18.5,10.25Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">GPL-3.0-or-later</div><div class="v-list-item-subtitle" style="">Licence</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">2026-12-01</div><div class="v-list-item-subtitle" style="">Listed since</div><!----></div><!----></div><!--]--></div><div class="v-card-text pt-2" style="" data-v-7a8c307b=""><!--[--><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->camera<!--]--></div><!----><!----></span><!--]--></div><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" data-v-7a8c307b=""><div class="v-card-text d-flex flex-column ga-2" style="" data-v-7a8c307b=""><a href="https://github.com/jhonf441/WorkshopCamera" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Source code<!--]--><!--]--></span><!----><!----></a><a href="https://github.com/jhonf441/WorkshopCamera" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" rel="nofollow" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Homepage<!--]--><!--]--></span><!----><!----></a><!----><a href="https://github.com/Duet3D/PluginRepository/issues/new?assignees=chrishamm&amp;labels=abuse-report&amp;template=PluginReport.yml&amp;title=%5BPluginReport%5D%3A+WorkshopCamera&amp;PluginID=WorkshopCamera" class="v-btn v-btn--block v-theme--light text-error v-btn--density-default v-btn--size-default v-btn--variant-outlined" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13 13H11V7H13M11 15H13V17H11M15.73 3H8.27L3 8.27V15.73L8.27 21H15.73L21 15.73V8.27L15.73 3Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Report this plugin<!--]--><!--]--></span><!----><!----></a></div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div></div></div><!--]--></main><footer class="v-footer v-theme--light justify-center text-caption text-medium-emphasis" style="height:auto;" data-v-9fd9280d=""> Listed plugins are made and maintained by third parties. <a href="https://github.com/Duet3D/PluginRepository" target="_blank" class="ml-1" data-v-9fd9280d="">Duet3D Plugin Repository</a><span class="ml-1" data-v-9fd9280d="">(38 plugins, updated 2026-12-01, site v1.0.0)</span></footer><!--]--></div></div></div>
+	
+
+</body></html>
