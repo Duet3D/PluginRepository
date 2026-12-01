@@ -8,8 +8,6 @@ body:
 - type: markdown
   attributes:
     value: |
-      **The plugin repository is moving to a new site. Removal requests are collected but processed only once the new workflow is in place.**
-
       ## Checklist
       ### Ensure that you are:
       - creating the removal request using the same account that the plugin was submitted from

@@ -45,11 +45,27 @@ The generator reuses the previous catalog as its cache: a zip is downloaded agai
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
 | `build_site.yml` | push to master, daily at 01:17 UTC, dispatch | Type-check and test the generator, build the catalog and the site, deploy to GitHub Pages |
+| `listing.yml` | issue opened, reopened or labelled | Check and apply submissions, updates, removals and reports, see below |
 | `cla.yml` | pull requests | Contributor licence agreement |
 
-Releases and README changes of listed plugins are picked up automatically by the next build.
+Releases and README changes of listed plugins are picked up automatically by the next build. The VuePress site and its workflows are kept on the `legacy` branch.
 
-The issue forms for submissions, updates and removals are collected but not processed yet: the workflows that turned them into pull requests belonged to the VuePress site and were removed with it. Until their replacement on the registry exists, a plugin is listed, changed or removed by editing `plugins/<id>.json` in a pull request. Abuse reports stay issues and are triaged by hand. The VuePress site and its workflows are kept on the `legacy` branch.
+### Listing flow
+
+`generator/listing.ts` does the work, the workflow only calls it. It reads the issue through the API itself, so no issue text ever passes through a workflow expression.
+
+- **Submission:** opening or reopening the issue runs the checks (repository and branch exist, `PLUGIN.md` or `README.md`, a release with a plugin zip whose `plugin.json` has `id`, `name` and `author`, ID not yet listed). The result is posted as a comment and the issue gets `ready-to-list` or `not-listed`. A maintainer lists the plugin by adding the `list` label: the checks run again and `plugins/<id>.json` is committed to master. Approve based on the bot's check comment, which names the repository and branch that were actually checked; the issue text itself can be made to look different from what it parses to. An approval is refused if the issue was edited after the last passing check.
+- **Update and removal:** applied straight away when the issue comes from the plugin's author, the account that submitted it, or a maintainer. An update replaces the summary.
+- **Report:** appended to `plugin_reported.json` straight away; the issue stays open for a maintainer.
+- After a change the issue gets a comment, the label `merged` and is closed (reports stay open), and `build_site.yml` is dispatched, because pushes made with `GITHUB_TOKEN` trigger no workflows.
+
+Any number of issues can be approved at once. There is deliberately no concurrency group, because GitHub keeps only one pending run per group and cancels the rest. Instead each run computes its change once (`prepare`), then repeatedly resets to the newest master, applies the change (`write`, local files only), commits and pushes until the push succeeds. Tested with 15 parallel approvals and 6 parallel reports to the same file.
+
+`LISTING_DRY_RUN=true` logs comments, labels and dispatches instead of sending them, for local tests against real issues:
+
+```
+GITHUB_TOKEN=$(gh auth token) LISTING_DRY_RUN=true node generator/listing.ts check <issue>
+```
 
 ## Development
 

@@ -8,8 +8,6 @@ body:
 - type: markdown
   attributes:
     value: |
-      **The plugin repository is moving to a new site. Update requests are collected but processed only once the new workflow is in place. New releases of listed plugins still appear automatically.**
-
       Plugins are made and maintained by third parties. Duet3D does not test, endorse or support listed plugins. You remain responsible for your plugin and every release of it.
 
       ## Checklist

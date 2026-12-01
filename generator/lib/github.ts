@@ -69,6 +69,22 @@ export async function downloadAsset(url: string): Promise<Uint8Array> {
 	return new Uint8Array(await (await request(url)).arrayBuffer());
 }
 
+/** GitHub REST call, returns null for 404 and throws on other errors */
+export async function api<T>(method: string, path: string, body?: unknown): Promise<T | null> {
+	const response = await fetchWithRetry(`https://api.github.com${path}`, {
+		method,
+		headers: { ...headers(), "Content-Type": "application/json" },
+		body: (body === undefined) ? undefined : JSON.stringify(body)
+	});
+	if (response.status === 404) {
+		return null;
+	}
+	if (!response.ok) {
+		throw new Error(`${method} ${path} failed: ${response.status} ${await response.text()}`);
+	}
+	return (response.status === 204) ? ({} as T) : await response.json() as T;
+}
+
 /** Raw file from a repository branch, null if it does not exist */
 export async function fetchRepoFile(owner: string, repo: string, branch: string, path: string): Promise<string | null> {
 	const response = await fetchWithRetry(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`);

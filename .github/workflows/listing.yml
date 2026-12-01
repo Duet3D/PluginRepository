@@ -1,0 +1,96 @@
+name: listing
+on:
+  issues:
+    types: [opened, reopened, labeled]
+permissions:
+  actions: write
+  contents: write
+  issues: write
+# No concurrency group: GitHub keeps only one pending run per group and cancels the others, which would drop
+# approvals given at the same time. Parallel runs are safe because each one retries its push on the newest master
+jobs:
+  check:
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      apply: ${{ steps.check.outputs.apply }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: npm ci
+        working-directory: generator
+
+      - id: check
+        run: node generator/listing.ts check "$ISSUE"
+
+      - name: Report an internal error on the issue
+        if: failure()
+        run: node generator/listing.ts fail "$ISSUE"
+
+  apply:
+    needs: check
+    if: always() && ((github.event.action == 'labeled' && github.event.label.name == 'list' && github.event.issue.state == 'open') || needs.check.outputs.apply == 'true')
+    runs-on: ubuntu-24.04
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: ${{ github.event.issue.number }}
+      APPROVER: ${{ github.event.action == 'labeled' && github.event.sender.login || '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: npm ci
+        working-directory: generator
+
+      - name: Validate and prepare the change
+        run: node generator/listing.ts prepare "$ISSUE" "$RUNNER_TEMP/change.json"
+
+      - name: Commit the change to master
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in $(seq 1 20); do
+            if [ "$attempt" -gt 1 ]; then
+              sleep $(( RANDOM % 5 + attempt ))
+            fi
+            git fetch -q origin master || continue
+            git reset -q --hard origin/master
+            node generator/listing.ts write "$ISSUE" "$RUNNER_TEMP/change.json" > "$RUNNER_TEMP/message" || exit 1
+            git add -A plugins plugin_reported.json
+            if git diff --cached --quiet; then
+              echo "Nothing to commit, the change is on master already"
+              echo "committed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git commit -q -F "$RUNNER_TEMP/message"
+            if git push -q origin HEAD:master; then
+              touch "$RUNNER_TEMP/listing-applied"
+              echo "committed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push attempt $attempt failed, master moved on"
+          done
+          exit 1
+
+      - name: Report on the issue and build the site
+        env:
+          COMMITTED: ${{ steps.commit.outputs.committed }}
+        run: node generator/listing.ts finish "$ISSUE" "$RUNNER_TEMP/change.json"
+
+      - name: Report an internal error on the issue
+        if: failure()
+        run: node generator/listing.ts fail "$ISSUE"
