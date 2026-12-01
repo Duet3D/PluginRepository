@@ -32,7 +32,9 @@ jobs:
         with:
           template-path: .github/ISSUE_TEMPLATE/PluginReport.yml
 
-      - run: echo '${{ steps.issue-parser.outputs.jsonString }}' > issue.json
+      - run: printf '%s' "$ISSUE_JSON" > issue.json
+        env:
+          ISSUE_JSON: ${{ steps.issue-parser.outputs.jsonString }}
 
       - name: precheck-steps
         run: |
