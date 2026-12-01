@@ -6,6 +6,8 @@ on:
         description: 'patch, minor, major'
         required: true
         default: 'patch'
+permissions:
+  contents: write
 concurrency:
   group: plugin-repo-write
   cancel-in-progress: false
@@ -72,5 +74,6 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./src/.vuepress/dist
+          keep_files: true
         env:
           ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'

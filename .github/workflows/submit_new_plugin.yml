@@ -2,6 +2,10 @@ name: submit-new-plugin
 on:
   issues:
     types: [opened, reopened]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
 jobs:
   issue_label_check:
     runs-on: ubuntu-24.04
@@ -104,21 +108,21 @@ jobs:
           npx ts-node submissionCreatePR.ts
 
           cd ../../
-          cp nodescriptsTS/src/$repo.md src/plugins
-          cp nodescriptsTS/src/$repo.json plugin_versions
+          cp "nodescriptsTS/src/$repo.md" src/plugins
+          cp "nodescriptsTS/src/$repo.json" plugin_versions
 
           cd src/plugins
 
-          branchName=submission/$(date +"%y%m%d")$repo
+          branchName="submission/$(date +"%y%m%d")$repo"
           commituser=Duet3D
 
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b $branchName
-          git add $repo.md ../../plugin_versions/$repo.json
+          git checkout -b "$branchName"
+          git add "$repo.md" "../../plugin_versions/$repo.json"
           git commit -m "Updating plugin $repo.md"
-          git push -u origin $branchName
+          git push -u origin "$branchName"
 
           gh pr create --title "[${{ github.event.issue.number }}]-$branchName" --body "" --label plugin-submission --base master --head "$branchName"
 
-          curl -X POST -H "Accept: application/vnd.github+json" -H "Authorization: token ${{secrets.GITHUB_TOKEN}}" https://api.github.com/repos/Duet3D/PluginRepository/issues/${{ github.event.issue.number }}/labels -d '{"labels":["ready-for-approval"]}'
+          curl -X POST -H "Accept: application/vnd.github+json" -H "Authorization: token ${{secrets.GITHUB_TOKEN}}" https://api.github.com/repos/Duet3D/PluginRepository/issues/${{ github.event.issue.number }}/labels -d '{"labels":["ready-to-list"]}'

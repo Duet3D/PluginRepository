@@ -2,6 +2,10 @@ name: remove-plugin
 on:
   issues:
     types: [opened, reopened]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
 jobs:
   issue_label_check:
     runs-on: ubuntu-24.04
@@ -73,19 +77,19 @@ jobs:
           plugin=$(cat issue.json | jq -r ."plugin_id")
           plugin_file=src/plugins/"$plugin".md
           plugin_version_file=plugin_versions/"$plugin".json
-          branchName=removal/$(date +"%y%m%d")$plugin
+          branchName="removal/$(date +"%y%m%d")$plugin"
           commituser=Duet3D
 
-          rm $plugin_file
-          rm $plugin_version_file
+          rm "$plugin_file"
+          rm "$plugin_version_file"
 
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b $branchName
-          git add $plugin_file $plugin_version_file
+          git checkout -b "$branchName"
+          git add "$plugin_file" "$plugin_version_file"
           git commit -m "Deleting plugin plugin_file and plugin_version_file"
-          git push -u origin $branchName
+          git push -u origin "$branchName"
 
           gh pr create --title "[${{ github.event.issue.number }}]-$branchName" --body "" --label plugin-removal --base master --head "$branchName"
 
-          curl -X POST -H "Accept: application/vnd.github+json" -H "Authorization: token ${{secrets.GITHUB_TOKEN}}" https://api.github.com/repos/Duet3D/PluginRepository/issues/${{ github.event.issue.number }}/labels -d '{"labels":["ready-for-approval"]}'
+          curl -X POST -H "Accept: application/vnd.github+json" -H "Authorization: token ${{secrets.GITHUB_TOKEN}}" https://api.github.com/repos/Duet3D/PluginRepository/issues/${{ github.event.issue.number }}/labels -d '{"labels":["ready-to-list"]}'

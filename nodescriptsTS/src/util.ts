@@ -141,7 +141,7 @@ const exitProcess = async (msg:string, checklog:string) => {
 
     let checklog_out = insertLineToStr(msg, checklog);
 
-    const res_1 = await git.labelIssue('cannot-be-approved');
+    const res_1 = await git.labelIssue('not-listed');
     const res_2 = await git.commentIssue(checklog_out);
     process.exit(1);
 }
@@ -214,7 +214,13 @@ const extractRepoURLDetails = (url:string) => {
         repo = repo.slice(0, repo.length - 4)
     }
     return {PluginAuthor:split[index+1], PluginRepo: repo}
-} 
+}
+
+// these values end up in file paths, branch names and shell commands
+const isValidName = (name:string, allowSlash:boolean = false) => {
+    const pattern = allowSlash ? /^[A-Za-z0-9._\/-]+$/ : /^[A-Za-z0-9._-]+$/;
+    return typeof name === 'string' && pattern.test(name) && !name.split('/').some(x => x === '' || x === '.' || x === '..');
+}
 
 
 const prepend = (text:string, file:string) => {
@@ -299,5 +305,6 @@ module.exports = {
     getFrontmatterObject,
     lowerCaseKeys,
     extractRepoURLDetails,
+    isValidName,
     getFileSizeKiB
 }

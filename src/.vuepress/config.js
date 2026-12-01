@@ -53,10 +53,6 @@ module.exports = {
         ]
       },
       {
-        text: 'PRODUCTS',
-        link: 'https://www.duet3d.com/products'
-      },
-      {
         text: 'FORUM',
         link: 'https://forum.duet3d.com'
       },

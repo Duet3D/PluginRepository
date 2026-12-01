@@ -3,9 +3,13 @@ on:
   issues:
     types:
       - labeled
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
 jobs:
   merge-pr:
-    if: ${{ github.event.label.name == 'approved' }}
+    if: ${{ github.event.label.name == 'list' }}
     runs-on: ubuntu-24.04
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -100,5 +104,6 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./src/.vuepress/dist
+          keep_files: true
         env:
           ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'

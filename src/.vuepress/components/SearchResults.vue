@@ -14,6 +14,7 @@
                         <h3 class="h3_class">{{item.title}}</h3>
                     </a>
                     <span class="highlight_1" v-if="item.frontmatter.oem">{{'Duet3D'}}</span>
+                    <span class="highlight_third_party" v-else>{{'Third-party'}}</span>
                 </div>
                 <p class="description_1">{{item.frontmatter.abstract}}</p>
                 <ul class="card_footer">

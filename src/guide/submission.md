@@ -1,5 +1,7 @@
 # Plugin Submission
 
+Plugins are made and maintained by third parties. Duet3D lists them but does not review, test, endorse or support them. You remain responsible for your plugin and every release of it.
+
 ## Checklist
 ### Ensure that your:
 - plugin is in a GitHub repository

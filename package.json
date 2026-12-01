@@ -7,7 +7,7 @@
         "dev": "vuepress dev src",
         "build": "vuepress build src"
     },
-    "license": "GPL-3.0",
+    "license": "AGPL-3.0-only",
     "devDependencies": {
         "@vuepress/plugin-register-components": "^1.9.7",
         "vuepress": "^1.5.3"

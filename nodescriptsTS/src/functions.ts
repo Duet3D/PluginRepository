@@ -1,6 +1,6 @@
 const { insertLineToStr, git, downloadFile, getPluginAsset, checkFile, exitProcess,
         readFile: {JSON: readJSON, TEXT: readTEXT}, writeLinetoFile, prepend, unzip, isFirstCharNum, writeFile: {writeJSONSync},
-        getStatus, getFrontmatterObject, isUserCollaborator, lowerCaseKeys, extractRepoURLDetails, isUserOrgMember, getFileSizeKiB} = require('./util');
+        getStatus, getFrontmatterObject, isUserCollaborator, lowerCaseKeys, extractRepoURLDetails, isUserOrgMember, getFileSizeKiB, isValidName} = require('./util');
 
 const { getPluginPlatformVersionList:getReleasePlatformVersion } = require('./functions_platform_stats');
 
@@ -16,6 +16,10 @@ const submissionPrecheck = async () => {
     const branch = issue.PluginBranch;
     let isOK = true;
     let res;
+
+    if (!isValidName(author) || !isValidName(repo) || !isValidName(branch, true)) {
+        await exitProcess('Invalid GitHub URL or branch name', checklog);
+    }
 
     //0. Check if repo name exists already
     res = !checkFile.local(`../../src/plugins/${repo}.md`);
@@ -124,7 +128,7 @@ const submissionPrecheck = async () => {
     //7. Sum up
     if(!isOK){
         console.log(checklog)
-        await exitProcess('Prechecks failed. Cannot be approved', checklog)
+        await exitProcess('Prechecks failed. Cannot be listed', checklog)
     }
     else{
         await git.commentIssue(checklog);
@@ -143,6 +147,10 @@ const updatePrecheck = async () => {
     let isOK = true;
     let res;
     let admin_req = false;
+
+    if (!isValidName(repo)) {
+        await exitProcess('Invalid plugin ID', checklog);
+    }
 
     //0. Check if repo name exists already
     res = checkFile.local(`../../src/plugins/${repo}.md`);
@@ -261,7 +269,7 @@ const updatePrecheck = async () => {
     //7. Sum up
     if(!isOK){
         console.log(checklog)
-        await exitProcess('Prechecks failed. Cannot be approved', checklog)
+        await exitProcess('Prechecks failed. Cannot be listed', checklog)
     }
     else{
         await git.commentIssue(checklog);
@@ -409,7 +417,7 @@ const submissionCreatePR = async () => {
 
     res = checkFile.local(`../../src/plugins/${repo}.md`);
     if(res){
-        await exitProcess('Duplicate name. Cannot be approved', checklog);
+        await exitProcess('Duplicate name. Cannot be listed', checklog);
     }
 
     //Download release and unzip-------------------------------------------------------------------------------------------------
@@ -545,6 +553,10 @@ const removalPrecheck = async () => {
 
     let checklog = "";
     let res;
+
+    if (!isValidName(plugin_id)) {
+        await exitProcess('Invalid plugin ID', checklog);
+    }
 
     // 0. Checking if plugin.md exists
 

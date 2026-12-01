@@ -2,6 +2,9 @@ name: report-plugin
 on:
   issues:
     types: [opened, reopened]
+permissions:
+  contents: write
+  issues: write
 jobs:
   issue_label_check:
     runs-on: ubuntu-24.04

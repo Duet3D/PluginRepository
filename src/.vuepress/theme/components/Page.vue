@@ -6,6 +6,10 @@
       <SideSummary/>
     </div>
 
+    <div class="theme-default-content" v-if="this.$page.frontmatter.plugin">
+      <p class="disclaimer">This plugin is made and maintained by a third party. Duet3D lists it but does not review, test, endorse or support it. Install it at your own risk.</p>
+    </div>
+
     <Content class="theme-default-content" />
 
     <div class="mobilestyling theme-default-content"  v-if="this.$page.frontmatter.plugin">

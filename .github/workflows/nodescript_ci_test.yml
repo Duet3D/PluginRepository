@@ -4,6 +4,8 @@ on:
     branches:
       - master
       - "feature/*"
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-24.04

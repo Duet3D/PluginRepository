@@ -1,5 +1,5 @@
 name: Plugin Updating
-description: Submit a new plugin for approval
+description: Update the listing of a plugin
 title: "[PluginUpdate]: "
 labels: [plugin-update]
 assignees:
@@ -8,6 +8,8 @@ body:
 - type: markdown
   attributes:
     value: |
+      Plugins are made and maintained by third parties. Duet3D lists them but does not review, test, endorse or support them. You remain responsible for your plugin and every release of it.
+
       ## Checklist
       ### Ensure that:
       - you are requesting using the same account that the plugin was submitted with

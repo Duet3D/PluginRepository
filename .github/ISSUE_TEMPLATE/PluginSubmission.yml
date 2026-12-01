@@ -1,5 +1,5 @@
 name: Plugin Submission
-description: Submit a new plugin for approval
+description: Submit a new plugin for listing
 title: "[PluginSubmission]: "
 labels: [plugin-submission]
 assignees:
@@ -8,6 +8,8 @@ body:
 - type: markdown
   attributes:
     value: |
+      Plugins are made and maintained by third parties. Duet3D lists them but does not review, test, endorse or support them. You remain responsible for your plugin and every release of it.
+
       ## Checklist
       ### Ensure that your:
       - plugin is in a GitHub repository
