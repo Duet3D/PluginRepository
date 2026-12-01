@@ -53,7 +53,7 @@
 				<template v-else>
 					<v-card rounded="lg" class="mb-4">
 						<v-card-title class="text-subtitle-1">Firmware v{{ selectedLine }}{{ standaloneOnly ? ", standalone mode" : "" }}</v-card-title>
-						<release-table v-if="lineReleases.length > 0" :releases="lineReleases" />
+						<release-table v-if="lineReleases.length > 0" :releases="lineReleases" :repository="`${plugin.author}/${plugin.repo}`" />
 						<v-card-text v-else>
 							This plugin has no release for firmware v{{ selectedLine }}{{ standaloneOnly ? " in standalone mode" : "" }}.
 							<template v-if="otherLines.length > 0">Releases exist for v{{ otherLines.join(", v") }}, choose another firmware version at the top.</template>
@@ -63,7 +63,7 @@
 					<v-expansion-panels v-if="unknownReleases.length > 0">
 						<v-expansion-panel title="Releases without a consistent firmware version">
 							<v-expansion-panel-text>
-								<release-table :releases="unknownReleases" />
+								<release-table :releases="unknownReleases" :repository="`${plugin.author}/${plugin.repo}`" />
 							</v-expansion-panel-text>
 						</v-expansion-panel>
 					</v-expansion-panels>

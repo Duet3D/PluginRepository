@@ -13,7 +13,7 @@
 			<template v-for="release in releases" :key="release.tag">
 				<tr v-for="asset in release.assets" :key="asset.id">
 					<td>
-						{{ release.tag }}
+						<a :href="`https://github.com/${repository}/releases/tag/${encodeURIComponent(release.tag)}`" target="_blank" title="Release notes">{{ release.tag }}</a>
 						<v-chip v-if="release.prerelease" size="x-small" color="orange" label class="ml-1">pre-release</v-chip>
 					</td>
 					<td><a :href="asset.url" rel="nofollow">{{ asset.name }}</a></td>
@@ -40,7 +40,11 @@ import type { LineRelease } from "../catalog.ts";
 import { isExactVersion } from "../../generator/schema.ts";
 import type { Platform } from "../../generator/schema.ts";
 
-defineProps<{ releases: LineRelease[] }>();
+defineProps<{
+	releases: LineRelease[];
+	/** owner/repo on GitHub */
+	repository: string;
+}>();
 
 const platformNames: Record<Platform, string> = { dwc: "DWC", dsf: "DSF", rrf: "RRF" };
 </script>
