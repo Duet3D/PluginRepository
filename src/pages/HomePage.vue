@@ -7,10 +7,10 @@
 				<v-text-field v-model="search" :prepend-inner-icon="mdiMagnify" label="Search plugins" density="compact" variant="outlined" hide-details clearable />
 			</v-col>
 			<v-col cols="7" md="4">
-				<v-chip-group v-model="platforms" multiple selected-class="bg-primary">
-					<v-chip value="dwc" variant="outlined" :prepend-icon="mdiWeb">DWC</v-chip>
-					<v-chip value="dsf" variant="outlined" :prepend-icon="mdiServer">SBC</v-chip>
-					<v-chip value="rrf" variant="outlined" :prepend-icon="mdiChip">RRF</v-chip>
+				<v-chip-group v-model="platforms" multiple>
+					<v-chip v-for="filter in platformFilters" :key="filter.value" :value="filter.value" :color="filter.color" :prepend-icon="filter.icon" :variant="platforms.includes(filter.value) ? 'flat' : 'outlined'">
+						{{ filter.title }}
+					</v-chip>
 				</v-chip-group>
 			</v-col>
 			<v-col cols="5" md="2">
@@ -45,6 +45,12 @@ interface PluginEntry {
 }
 
 const search = ref<string | null>(""), platforms = ref<Platform[]>([]), sortBy = ref("updated");
+
+const platformFilters: { value: Platform, title: string, color: string, icon: string }[] = [
+	{ value: "dwc", title: "DWC", color: "blue", icon: mdiWeb },
+	{ value: "dsf", title: "SBC", color: "deep-purple", icon: mdiServer },
+	{ value: "rrf", title: "RRF", color: "green", icon: mdiChip }
+];
 
 const sortItems = [
 	{ title: "Last release", value: "updated" },

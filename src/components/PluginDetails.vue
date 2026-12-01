@@ -46,12 +46,12 @@
 					<v-btn value="downloads" :prepend-icon="mdiDownload">Downloads ({{ downloadCount }})</v-btn>
 				</v-btn-toggle>
 
-				<v-card v-if="view === 'overview'" variant="outlined">
-					<v-card-text class="readme" v-html="readme" />
+				<v-card v-if="view === 'overview'" rounded="lg">
+					<v-card-text class="readme pa-6" v-html="readme" />
 				</v-card>
 
 				<template v-else>
-					<v-card variant="outlined" class="mb-4">
+					<v-card rounded="lg" class="mb-4">
 						<v-card-title class="text-subtitle-1">Firmware v{{ selectedLine }}{{ standaloneOnly ? ", standalone mode" : "" }}</v-card-title>
 						<release-table v-if="lineReleases.length > 0" :releases="lineReleases" />
 						<v-card-text v-else>
@@ -71,14 +71,14 @@
 			</v-col>
 
 			<v-col cols="12" lg="4" order="1" order-lg="2">
-				<v-card variant="outlined">
-					<v-card-title class="text-subtitle-1">Details</v-card-title>
-					<v-list density="compact">
+				<v-card rounded="lg">
+					<v-card-title class="text-subtitle-1 font-weight-bold pt-4 px-4">Details</v-card-title>
+					<v-list density="compact" bg-color="transparent" class="px-1">
 						<v-list-item :prepend-icon="mdiDownload" :title="`${plugin.totalDownloads} downloads`" :subtitle="`${weeklyDownloads(plugin)} this week`" />
 						<v-list-item v-if="manifest.license" :prepend-icon="mdiScaleBalance" :title="manifest.license" subtitle="Licence" />
 						<v-list-item :prepend-icon="mdiCalendar" :title="formatDate(plugin.submittedOn)" subtitle="Listed since" />
 					</v-list>
-					<v-card-text v-if="manifest.tags.length > 0" class="pt-0">
+					<v-card-text v-if="manifest.tags.length > 0" class="pt-2">
 						<v-chip v-for="tag in manifest.tags" :key="tag" size="small" class="mr-1 mb-1">{{ tag }}</v-chip>
 					</v-card-text>
 

@@ -34,10 +34,11 @@
 				</template>
 			</v-switch>
 
-			<v-menu>
+			<v-menu location="bottom end">
 				<template #activator="{ props }">
-					<v-btn v-bind="props" :prepend-icon="mdiBookOpenVariant" variant="text" class="d-none d-md-flex">Guides</v-btn>
-					<v-btn v-bind="props" :icon="mdiBookOpenVariant" class="d-md-none" aria-label="Guides" />
+					<v-btn v-bind="props" :prepend-icon="mdiBookOpenVariant" variant="text" aria-label="Guides">
+						<span class="d-none d-md-inline">Guides</span>
+					</v-btn>
 				</template>
 				<v-list density="compact">
 					<v-list-item to="/guide/submit" :prepend-icon="mdiPlusBox" title="Submit a plugin" />
@@ -73,12 +74,13 @@ import { mdiBookOpenVariant, mdiCheck, mdiChip, mdiDelete, mdiForum, mdiGithub, 
 import { computed, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
+import { version } from "../package.json";
 import { catalog, defaultLine, formatDate, isKnownLine, selectedLine, standaloneOnly } from "./catalog.ts";
 
 const route = useRoute(), router = useRouter();
 
 const lineItems = computed(() => catalog.lines.map(line => ({ title: `v${line}`, value: line })));
-const catalogSummary = computed(() => `(${catalog.plugins.length} plugins, updated ${formatDate(catalog.generatedAt)})`);
+const catalogSummary = computed(() => `(${catalog.plugins.length} plugins, updated ${formatDate(catalog.generatedAt)}, site v${version})`);
 
 const lineKey = "pluginRepository.line", standaloneKey = "pluginRepository.standalone";
 
