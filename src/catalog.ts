@@ -19,6 +19,8 @@ export const selectedLine = ref(defaultLine);
 /** Hide plugin zips that need an SBC, shared by all pages */
 export const standaloneOnly = ref(false);
 
+export const disclaimerDismissed = ref(false);
+
 export function isKnownLine(line: unknown): line is string {
 	return typeof line === "string" && catalog.lines.includes(line);
 }

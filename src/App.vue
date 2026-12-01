@@ -75,14 +75,14 @@ import { computed, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 import { version } from "../package.json";
-import { catalog, defaultLine, formatDate, isKnownLine, selectedLine, standaloneOnly } from "./catalog.ts";
+import { catalog, defaultLine, disclaimerDismissed, formatDate, isKnownLine, selectedLine, standaloneOnly } from "./catalog.ts";
 
 const route = useRoute(), router = useRouter();
 
 const lineItems = computed(() => catalog.lines.map(line => ({ title: `v${line}`, value: line })));
 const catalogSummary = computed(() => `(${catalog.plugins.length} plugins, updated ${formatDate(catalog.generatedAt)}, site v${version})`);
 
-const lineKey = "pluginRepository.line", standaloneKey = "pluginRepository.standalone";
+const lineKey = "pluginRepository.line", standaloneKey = "pluginRepository.standalone", disclaimerKey = "pluginRepository.disclaimerDismissed";
 
 // The prerendered HTML always uses the defaults, so stored choices apply after hydration
 onMounted(() => {
@@ -93,6 +93,7 @@ onMounted(() => {
 		selectedLine.value = stored;
 	}
 	standaloneOnly.value = localStorage.getItem(standaloneKey) === "true";
+	disclaimerDismissed.value = localStorage.getItem(disclaimerKey) === "true";
 
 	watch(() => route.query.v, value => {
 		if (isKnownLine(value)) {
@@ -109,5 +110,6 @@ onMounted(() => {
 	}, { immediate: true });
 
 	watch(standaloneOnly, value => localStorage.setItem(standaloneKey, String(value)));
+	watch(disclaimerDismissed, value => localStorage.setItem(disclaimerKey, String(value)));
 });
 </script>
