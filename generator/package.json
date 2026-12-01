@@ -1,0 +1,25 @@
+{
+	"name": "plugin-repository-generator",
+	"private": true,
+	"type": "module",
+	"license": "AGPL-3.0-only",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"catalog": "node catalog.ts",
+		"test": "node --test",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"fflate": "^0.8.3",
+		"markdown-it": "^15.0.3",
+		"sanitize-html": "^2.18.2"
+	},
+	"devDependencies": {
+		"@types/markdown-it": "^14.2.0",
+		"@types/node": "^24.19.4",
+		"@types/sanitize-html": "^2.16.2",
+		"typescript": "^7.0.2"
+	}
+}

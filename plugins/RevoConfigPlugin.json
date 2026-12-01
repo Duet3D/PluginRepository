@@ -1,0 +1,11 @@
+{
+	"id": "RevoConfigPlugin",
+	"author": "chrishamm",
+	"repo": "RevoConfigPlugin",
+	"branch": "master",
+	"abstract": "RepRapFirmware configuration macros for the E3D Revo hotend",
+	"forumThread": null,
+	"submittedBy": "chrishamm",
+	"submittedOn": "2022-12-09T17:09:37.861Z",
+	"updatedOn": "2026-10-29T19:24:12.406Z"
+}

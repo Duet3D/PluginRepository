@@ -1,0 +1,11 @@
+{
+	"id": "duet-tmc-tuner",
+	"author": "jaysuk",
+	"repo": "duet-tmc-tuner",
+	"branch": "main",
+	"abstract": "Allows tuning of TMC registers",
+	"forumThread": null,
+	"submittedBy": "jaysuk",
+	"submittedOn": "2026-10-14T09:57:50.861Z",
+	"updatedOn": "2026-10-18T08:58:40.960Z"
+}

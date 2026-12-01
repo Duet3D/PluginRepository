@@ -1,0 +1,11 @@
+{
+	"id": "SpyglassWebcamServerPlugin",
+	"author": "Duet3D",
+	"repo": "SpyglassWebcamServerPlugin",
+	"branch": "master",
+	"abstract": "This plugin runs the Spyglass webcam streaming service as a DSF plugin",
+	"forumThread": null,
+	"submittedBy": "chrishamm",
+	"submittedOn": "2024-02-21T15:11:27.167Z",
+	"updatedOn": "2026-10-28T20:45:07.831Z"
+}

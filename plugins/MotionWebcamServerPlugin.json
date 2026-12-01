@@ -1,0 +1,11 @@
+{
+	"id": "MotionWebcamServerPlugin",
+	"author": "Duet3D",
+	"repo": "MotionWebcamServerPlugin",
+	"branch": "master",
+	"abstract": "This plugin runs the motion webcam streaming service as a DSF plugin",
+	"forumThread": null,
+	"submittedBy": "yasasw",
+	"submittedOn": "2022-09-02T12:28:22.328Z",
+	"updatedOn": "2026-10-28T20:34:37.713Z"
+}

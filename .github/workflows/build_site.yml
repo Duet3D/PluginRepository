@@ -1,0 +1,57 @@
+name: build-site
+on:
+  push:
+    branches:
+      - next
+  workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: Download and hash every release asset again instead of reusing the previous catalog
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: build-site-next
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Test the generator
+        working-directory: generator
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: Generate the catalog
+        working-directory: generator
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PREVIOUS_CATALOG_URL: https://plugins.duet3d.com/next/catalog.json
+          FULL_REBUILD: ${{ inputs.full_rebuild || false }}
+        run: npm run catalog
+
+      - name: Build the site
+        env:
+          SITE_BASE: /next/
+        run: |
+          npm ci
+          npm run build
+          cp generated/catalog.json dist/
+          cp -r generated/readme dist/
+
+      - name: Deploy to /next
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          destination_dir: next
+          keep_files: true

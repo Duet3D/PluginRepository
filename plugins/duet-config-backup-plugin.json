@@ -1,0 +1,11 @@
+{
+	"id": "duet-config-backup-plugin",
+	"author": "jaysuk",
+	"repo": "duet-config-backup-plugin",
+	"branch": "main",
+	"abstract": "Backup your config from DWC",
+	"forumThread": null,
+	"submittedBy": "jaysuk",
+	"submittedOn": "2026-10-14T09:57:41.639Z",
+	"updatedOn": "2026-10-14T09:57:41.639Z"
+}

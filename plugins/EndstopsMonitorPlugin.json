@@ -1,0 +1,11 @@
+{
+	"id": "EndstopsMonitorPlugin",
+	"author": "Duet3D",
+	"repo": "EndstopsMonitorPlugin",
+	"branch": "master",
+	"abstract": "It lets users monitor the endstops interactively like in previous DWC versions",
+	"forumThread": null,
+	"submittedBy": "yasasw",
+	"submittedOn": "2023-02-09T13:25:03.137Z",
+	"updatedOn": "2023-02-09T13:25:03.138Z"
+}

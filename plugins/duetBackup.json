@@ -1,0 +1,11 @@
+{
+	"id": "duetBackup",
+	"author": "stuartofmt",
+	"repo": "duetBackup",
+	"branch": "main",
+	"abstract": "This plugin provides periodic or instant backups of duet3d SBC files.  Backups are made to a Github repository, thereby facilitating the ability to roll back to earlier file versions.",
+	"forumThread": null,
+	"submittedBy": "stuartofmt",
+	"submittedOn": "2023-12-13T15:33:39.578Z",
+	"updatedOn": "2025-03-21T10:04:15.359Z"
+}

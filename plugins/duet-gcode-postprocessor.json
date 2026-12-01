@@ -1,0 +1,11 @@
+{
+	"id": "duet-gcode-postprocessor",
+	"author": "jaysuk",
+	"repo": "duet-gcode-postprocessor",
+	"branch": "main",
+	"abstract": "Allows post processing of gcode within DWC",
+	"forumThread": null,
+	"submittedBy": "jaysuk",
+	"submittedOn": "2026-10-14T09:57:33.932Z",
+	"updatedOn": "2026-10-14T09:57:33.932Z"
+}

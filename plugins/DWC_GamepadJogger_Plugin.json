@@ -1,0 +1,11 @@
+{
+	"id": "DWC_GamepadJogger_Plugin",
+	"author": "Sindarius",
+	"repo": "DWC_GamepadJogger_Plugin",
+	"branch": "main",
+	"abstract": "Allows the use of a keyboard or gamepad to jog using a DWC plugin",
+	"forumThread": null,
+	"submittedBy": "Sindarius",
+	"submittedOn": "2022-09-02T12:26:31.796Z",
+	"updatedOn": "2023-10-11T09:08:36.665Z"
+}

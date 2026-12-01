@@ -1,0 +1,11 @@
+{
+	"id": "DSF_ExecOnMcode_Plugin",
+	"author": "LoicGRENON",
+	"repo": "DSF_ExecOnMcode_Plugin",
+	"branch": "main",
+	"abstract": "SBC plugin for DuetSoftwareFramework (based on dsf-python) to run commands on user-defined M-Codes",
+	"forumThread": null,
+	"submittedBy": "LoicGRENON",
+	"submittedOn": "2022-09-04T19:39:21.742Z",
+	"updatedOn": "2022-09-04T19:39:21.743Z"
+}
