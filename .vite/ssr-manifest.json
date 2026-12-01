@@ -50,7 +50,7 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "\u0000rolldown/runtime.js": [
-    "/assets/NotFoundPage-CIuA2Nh8.js"
+    "/assets/NotFoundPage-hv-ibzRv.js"
   ],
   "\u0000vite/modulepreload-polyfill.js": [
     "/assets/roboto-cyrillic-ext-400-normal-qHufge6k.woff2",
@@ -242,7 +242,7 @@
     "/assets/ReleaseMgr-D4M7uDHU.js"
   ],
   "generated/readme/RevoConfigPlugin.html?raw": [
-    "/assets/RevoConfigPlugin-BTBoRe3U.js"
+    "/assets/RevoConfigPlugin-CquEycE7.js"
   ],
   "generated/readme/SpyglassWebcamServerPlugin.html?raw": [
     "/assets/SpyglassWebcamServerPlugin-BR4O64-Y.js"
@@ -2222,7 +2222,7 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "node_modules/@vuetify/v0/dist/composables/useTimer/index.mjs": [
-    "/assets/VAlert-CCC4f90-.js",
+    "/assets/VAlert-9rIlqP3c.js",
     "/assets/VAlert-D6TcMjnO.css"
   ],
   "node_modules/@vuetify/v0/dist/constants/globals.mjs": [
@@ -3226,19 +3226,19 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "node_modules/vuetify/lib/components/VAlert/VAlert.css": [
-    "/assets/VAlert-CCC4f90-.js",
+    "/assets/VAlert-9rIlqP3c.js",
     "/assets/VAlert-D6TcMjnO.css"
   ],
   "node_modules/vuetify/lib/components/VAlert/VAlert.js": [
-    "/assets/VAlert-CCC4f90-.js",
+    "/assets/VAlert-9rIlqP3c.js",
     "/assets/VAlert-D6TcMjnO.css"
   ],
   "node_modules/vuetify/lib/components/VAlert/VAlertTitle.js": [
-    "/assets/VAlert-CCC4f90-.js",
+    "/assets/VAlert-9rIlqP3c.js",
     "/assets/VAlert-D6TcMjnO.css"
   ],
   "node_modules/vuetify/lib/components/VAlert/autoDismiss.js": [
-    "/assets/VAlert-CCC4f90-.js",
+    "/assets/VAlert-9rIlqP3c.js",
     "/assets/VAlert-D6TcMjnO.css"
   ],
   "node_modules/vuetify/lib/components/VApp/VApp.css": [
@@ -3992,31 +3992,31 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "node_modules/vuetify/lib/components/VCard/VCard.css": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VCard/VCard.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VCard/VCardActions.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VCard/VCardItem.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VCard/VCardSubtitle.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VCard/VCardText.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VCard/VCardTitle.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VCheckbox/VCheckboxBtn.js": [
@@ -4520,27 +4520,27 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "node_modules/vuetify/lib/components/VExpansionPanel/VExpansionPanel.css": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "node_modules/vuetify/lib/components/VExpansionPanel/VExpansionPanel.js": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "node_modules/vuetify/lib/components/VExpansionPanel/VExpansionPanelText.js": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "node_modules/vuetify/lib/components/VExpansionPanel/VExpansionPanelTitle.js": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "node_modules/vuetify/lib/components/VExpansionPanel/VExpansionPanels.js": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "node_modules/vuetify/lib/components/VExpansionPanel/shared.js": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "node_modules/vuetify/lib/components/VField/VField.css": [
@@ -4794,31 +4794,31 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "node_modules/vuetify/lib/components/VGrid/VCol.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VGrid/VContainer.css": [
-    "/assets/VContainer-Bn1YlwJZ.js",
+    "/assets/VContainer-BzBXejF8.js",
     "/assets/VContainer-ku9EbwM-.css"
   ],
   "node_modules/vuetify/lib/components/VGrid/VContainer.js": [
-    "/assets/VContainer-Bn1YlwJZ.js",
+    "/assets/VContainer-BzBXejF8.js",
     "/assets/VContainer-ku9EbwM-.css"
   ],
   "node_modules/vuetify/lib/components/VGrid/VGrid.css": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VGrid/VRow.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VGrid/VSpacer.css": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VGrid/VSpacer.js": [
-    "/assets/VSpacer-BgwO0rL7.js",
+    "/assets/VSpacer-gMGDayd7.js",
     "/assets/VSpacer-m_9WDxSI.css"
   ],
   "node_modules/vuetify/lib/components/VHighlight/VHighlight.css": [
@@ -7872,11 +7872,11 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "node_modules/vuetify/lib/components/VTable/VTable.css": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "node_modules/vuetify/lib/components/VTable/VTable.js": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "node_modules/vuetify/lib/components/VTextField/VTextField.css": [
@@ -9780,7 +9780,7 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "node_modules/vuetify/lib/composables/iconSizes.js": [
-    "/assets/VAlert-CCC4f90-.js",
+    "/assets/VAlert-9rIlqP3c.js",
     "/assets/VAlert-D6TcMjnO.css"
   ],
   "node_modules/vuetify/lib/composables/icons.js": [
@@ -13434,49 +13434,49 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "src/components/DisclaimerAlert.vue": [
-    "/assets/DisclaimerAlert-BLDMwN5-.js"
+    "/assets/DisclaimerAlert-B4seWuVL.js"
   ],
   "src/components/DisclaimerAlert.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/DisclaimerAlert-BLDMwN5-.js"
+    "/assets/DisclaimerAlert-B4seWuVL.js"
   ],
   "src/components/PlatformChips.vue": [
-    "/assets/PluginCard-BUG8j1UK.js",
+    "/assets/PluginCard-qlmB2p4k.js",
     "/assets/PluginCard-KkYE5sp5.css"
   ],
   "src/components/PlatformChips.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/PluginCard-BUG8j1UK.js",
+    "/assets/PluginCard-qlmB2p4k.js",
     "/assets/PluginCard-KkYE5sp5.css"
   ],
   "src/components/PluginCard.vue": [
-    "/assets/PluginCard-BUG8j1UK.js",
+    "/assets/PluginCard-qlmB2p4k.js",
     "/assets/PluginCard-KkYE5sp5.css"
   ],
   "src/components/PluginCard.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/PluginCard-BUG8j1UK.js",
+    "/assets/PluginCard-qlmB2p4k.js",
     "/assets/PluginCard-KkYE5sp5.css"
   ],
   "src/components/PluginCard.vue?vue&type=style&index=0&scoped=836b6e6e&lang.css": [
-    "/assets/PluginCard-BUG8j1UK.js",
+    "/assets/PluginCard-qlmB2p4k.js",
     "/assets/PluginCard-KkYE5sp5.css"
   ],
   "src/components/PluginDetails.vue": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "src/components/PluginDetails.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "src/components/PluginDetails.vue?vue&type=style&index=0&scoped=7a8c307b&lang.css": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "src/components/ReleaseTable.vue": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "src/components/ReleaseTable.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "src/main.ts": [
@@ -13530,35 +13530,35 @@
     "/assets/roboto-latin-700-normal-YuyVweIx.woff"
   ],
   "src/pages/AuthorPage.vue": [
-    "/assets/AuthorPage-DU5wkE0Q.js"
+    "/assets/AuthorPage-D5T9fjiv.js"
   ],
   "src/pages/AuthorPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/AuthorPage-DU5wkE0Q.js"
+    "/assets/AuthorPage-D5T9fjiv.js"
   ],
   "src/pages/HomePage.vue": [
-    "/assets/HomePage-cXnpD3-E.js"
+    "/assets/HomePage-N5S5Cokf.js"
   ],
   "src/pages/HomePage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-cXnpD3-E.js"
+    "/assets/HomePage-N5S5Cokf.js"
   ],
   "src/pages/NotFoundPage.vue": [
-    "/assets/NotFoundPage-CIuA2Nh8.js"
+    "/assets/NotFoundPage-hv-ibzRv.js"
   ],
   "src/pages/PluginPage.vue": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "src/pages/PluginPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/PluginPage-2e8UN8kI.js",
+    "/assets/PluginPage-Cny3xbEk.js",
     "/assets/PluginPage-DqxIC8rx.css"
   ],
   "src/pages/guide/RemoveGuide.vue": [
-    "/assets/RemoveGuide-BYSTqPKi.js"
+    "/assets/RemoveGuide-DLxoSyMa.js"
   ],
   "src/pages/guide/SubmitGuide.vue": [
-    "/assets/SubmitGuide-Dxdf_Azk.js"
+    "/assets/SubmitGuide-J220rlmM.js"
   ],
   "src/pages/guide/UpdateGuide.vue": [
-    "/assets/UpdateGuide-CIav_Qly.js"
+    "/assets/UpdateGuide-DPhKD2UD.js"
   ]
 }

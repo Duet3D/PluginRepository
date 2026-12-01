@@ -1,17 +1,21 @@
 var e=`<h1>E3D Revo Tool Configuration Plugin</h1>
 <p>This plugin provides RepRapFirmware macro files for persistent storage of Revo tool configurations (variable nozzle diameters).
 It can be used both in SBC and standalone mode, however currently only a single tool is supported (not suitable for tool changers).
-RepRapFirmware 3.4 or newer is required to use them.</p>
+RepRapFirmware 3.5 or newer is required to use them.</p>
 <p>This script set is licensed under the terms of the MIT license. Use at your own risk.</p>
 <h2>Installation</h2>
 <p>To install this plugin, open DWC, go to <code>Settings -&gt; Plugins -&gt; External Plugins</code> and click on "Install Plugin".
 Then select the plugin ZIP file and confirm the following steps.</p>
-<p>Once installed, remove your existing tool defintion from <code>config.g</code> (typically the <code>Tools</code> section) but write down the configured heater, fan, and extruder numbers mapped to your existing tool (typically <code>D0</code>, <code>H1</code>, <code>F0</code>).</p>
+<p>Once installed, remove your existing tool definition from <code>config.g</code> (typically the <code>Tools</code> section) but write down the configured heater, fan, and extruder numbers mapped to your existing tool (typically <code>D0</code>, <code>H1</code>, <code>F0</code>).
+Pass <code>F-1</code> if your tool has no fan.</p>
 <p>Instead of this section, you should invoke <code>revo/config.g</code> with the corresponding parameters:</p>
 <pre><code>; Revo tool config
 M98 P"revo/config.g" D0 H1 F0
 </code></pre>
-<p>This will restore the last configured Revo insert on the next restart of the firmware.</p>
+<p>This will restore the last configured Revo insert on the next restart of the firmware.
+Tool offsets are kept when the insert is changed, so a <code>G10 P0 ...</code> line may follow the <code>M98</code> call if your tool needs one.</p>
+<p>The last configured insert is stored in <code>revo/restore-tool.g</code>, which is not part of the plugin, so updating or reinstalling the plugin keeps it.
+Upgrading from version 1.3.0 or older removes it once, so select your insert again after that upgrade.</p>
 <h2>Usage</h2>
 <p>Upon installation, you can see a new <code>Revo</code> directory in the <code>Macros</code> list which contains the following items:</p>
 <ul>
@@ -25,7 +29,7 @@ M98 P"revo/config.g" D0 H1 F0
 <li>0.8mm Nozzle (Green)</li>
 </ul>
 <p>Using these macros you can reconfigure your Revo hotend whenever you've changed the nozzle insert.
-Changes are saved permantently on the SD card for your convenience and the last configuration is restored on reboot.
+Changes are saved permanently on the SD card for your convenience and the last configuration is restored on reboot.
 The plain brass inserts sit at the top level and each of the other product lines has its own sub-directory.</p>
 <p>The configured insert is reflected in the tool name, so DWC shows e.g. <code>Revo ObXidian HF Nozzle 0.6mm</code> for the 0.6mm ObXidian High Flow insert.</p>
 <h3>Global variables</h3>
@@ -58,7 +62,7 @@ The plain brass inserts sit at the top level and each of the other product lines
 </table>
 <p>The two flags are independent, because an ObXidian insert may be a high flow one as well.</p>
 <h2>Demo configuration for custom filaments</h2>
-<p>Here my demo configuration for a PETG filament definition that uses different PA and firmware retraction values for the 0.4 and 0.8mm nozzles.
+<p>Here is my demo configuration for a PETG filament definition that uses different PA and firmware retraction values for the 0.4 and 0.8mm nozzles.
 The corresponding <code>load.g</code> script uses StallGuard when loading a filament. Bear in mind that these files are only demos and further fine-tuning may be required for your setup.</p>
 <h3>Main config.g</h3>
 <p>At the end of config.g, you can add something like</p>
@@ -131,7 +135,8 @@ In the case of the previously mentioned PETG filament, make sure to set <code>Fi
 <pre><code>M98 P"revo/check-nozzle.g" S0.6 H1 O0
 </code></pre>
 <p>Both are only checked when they are present, so existing job files that pass <code>S</code> alone keep working.
-PrusaSlicer 2.9 and newer can derive the high flow flag from the printer profile:</p>
-<pre><code>M98 P"revo/check-nozzle.g" S[nozzle_diameter] H{if nozzle_high_flow}1{else}0{endif}
+PrusaSlicer 2.9 and newer can derive the high flow flag from the printer profile and demand a hardened insert for abrasive filaments:</p>
+<pre><code>M98 P"revo/check-nozzle.g" S[nozzle_diameter] H{if nozzle_high_flow[0]}1{else}0{endif}{if filament_abrasive[0]} O1{endif}
 </code></pre>
+<p>PrusaSlicer has no printer setting for a hardened nozzle, so <code>O1</code> is only passed for abrasive filaments and other filaments may still print with an ObXidian insert.</p>
 `;export{e as default};
