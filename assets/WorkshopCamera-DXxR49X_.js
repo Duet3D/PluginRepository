@@ -1,11 +1,9 @@
 var e=`<h1>WorkshopCamera (Camera and timelapses)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopCamera/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>Two things in one plugin: (a) a floating camera viewer available on every DWC page (live video, photo capture with date, job and position, focus helper, flash / light, orientation, camera list, start / stop of the system relay and image profiles) and (b) the page <code>/Plugins/Timelapses</code> ("Timelapses and captures") that records timelapses of jobs or by hand, edits them, and manages videos and photos. Recording and video building are done by the System service (camera relay on port 8090 and <code>ffmpeg</code>; OpenCV is not needed).</p>
 <p>Version documented: 2.18.x on DWC 3.6.3.</p>
@@ -310,7 +308,6 @@ var e=`<h1>WorkshopCamera (Camera and timelapses)</h1>
 <li>Phone notice "will be deleted": keep or download it within the grace period.</li>
 <li>The viewer is black on every screen and the camera relay is stopped: press Start in the row of the camera relay on the page of the System service.</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>Low</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
@@ -329,7 +326,6 @@ var e=`<h1>WorkshopCamera (Camera and timelapses)</h1>
 <li>The viewer and the relay follow the users of the service: with no users anyone on the network can watch the camera, but only the Pi itself can change the camera settings until the first administrator exists.</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>Maximum 4 cameras; MJPEG streams only; videos are built on the Pi (CPU); photos from the viewer need the relay.</p>
 `;export{e as default};

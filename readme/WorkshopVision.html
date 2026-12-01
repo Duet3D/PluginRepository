@@ -1,11 +1,9 @@
 <h1>WorkshopVision (Vision)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopVision/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>Page <code>/Plugins/Vision</code> ("Vision (camera)"). Measures with the bridge camera: finds parts, holes and circles, shows dimensions over the video, keeps a library of known parts, compares the bed before and after cutting, aligns a design with 2 marks and cuts on top of them, calibrates the camera (pixels to millimetres), and watches for fire and smoke during laser jobs. It has its own backend (<code>vision.py</code>, OpenCV, port 8095) and depends on the System service.</p>
 <p>Version documented: 2.11.x on DWC 3.6.</p>
@@ -271,7 +269,6 @@
 <li>Calibration lost after changing resolution: calibrate again.</li>
 <li>Port 8095 busy: another process uses it; see preflight.</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>High (own Python process; fire watch can pause a job or send an emergency stop)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions</strong> (DSF shows them and you approve them when you install; the zip asks for nothing else):</p>
@@ -322,7 +319,6 @@
 <li>The fire and smoke watch is a help, NOT a safety system. With no users, the network can only look on port 8095: calibration, photos and fire-watch answers are refused until the first administrator exists (the Pi itself is not limited).</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>Measures on the bed plane (tall objects need the height); fire watch is an aid, not a certified detector and never replaces being present; Vision has no <code>/measure</code> for Machine v2 yet; stops with the plugin (and its backend rests when stopped).</p>
 <h2>Files this page writes</h2>

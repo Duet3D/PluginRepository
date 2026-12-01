@@ -1,11 +1,9 @@
 var e=`<h1>WorkshopControlBar (Control bar)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopControlBar/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>A side bar ("Controls") available on every DWC page: machine state with the status light, live-job stop, which floating panels are open on THIS screen (Camera, Jog), your own macro and G-code buttons grouped by function (lighting, laser, machine mode, power supply and restart, CNC zero, power usage), a global switch (phone notices) and "Shut down now" (safe shutdown of everything). It also schedules the power off at the end of a job.</p>
 <p>Version documented: 2.11.x on DWC 3.6.3.</p>
@@ -290,7 +288,6 @@ var e=`<h1>WorkshopControlBar (Control bar)</h1>
 <li>Button said "no response in 15 s": check its state before pressing again.</li>
 <li>After a click in this panel a stray press once powered the machine off: always keep the panel closed or locked when you are not using it.</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>Medium (buttons that shut the machine down or run your macros)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
@@ -310,7 +307,6 @@ var e=`<h1>WorkshopControlBar (Control bar)</h1>
 <li>"Shut down now" cuts the power of EVERYTHING through the Tuya breaker if you configured one; it asks for confirmation.</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>Power off through meter needs the Tuya meter reachable; "Restart everything" does not cut power; the shutdown is final: the Tuya meter cannot turn the machine on again remotely.</p>
 `;export{e as default};

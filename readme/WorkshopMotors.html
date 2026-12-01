@@ -1,11 +1,9 @@
 <h1>WorkshopMotors (Motors)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopMotors/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>Page <code>/Plugins/Motors</code>. Shows how the motors are doing (state, current, speed, pulses, RPM, driver status), draws live charts, lets you release or enable motors, and has start-up tools: advisor (speed and acceleration limits per mode), axis test, measure the pulse ceiling of your board and StallGuard crash detection for the free (no-limits) jog.</p>
 <p>Version documented: 2.10.x on DWC 3.6, machine at rest (motors holding, nothing moving), so all values are at rest.</p>
@@ -257,7 +255,6 @@
 <li>"SG min" can be a number or "n/a": both are valid.</li>
 <li>False stops in the free jog: re-calibrate sensitivity or raise "detects from".</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>Medium (its Test tab moves an axis; the stall detection changes the current of a driver)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
@@ -271,7 +268,6 @@
 <li>It never writes driver registers (<code>M569.2</code> with a value is not in the code). It makes no request to the internet: the pulse reference table travels inside the plugin (<code>references.json</code>) and grows with each version. The only external address is the link behind <strong>Share my measurement</strong>, which opens a GitHub issue page in a new tab when you press it.</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>Local drivers only; RPM uses the steps per revolution you set for each motor (200 when you set none: RRF does not know the motor); pulse capacity is observed, not a datasheet number; StallGuard does not protect people.</p>
 <h2>Pulse ceiling reference table</h2>

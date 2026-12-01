@@ -1,11 +1,9 @@
 <h1>WorkshopLights (Lights and states)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopLights/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>Page <code>/Plugins/Lights</code> ("Lights and status"). It controls the LED strip (NeoPixel WS2812 / SK6812) and the status light: what the machine is doing shown as colors and effects on three outputs (the LED strip, the on-screen indicator and the board LEDs), the work light with scenes, colors per mode and per state, start-up animations, and the strip layout (zones, counts, pin).</p>
 <p>Version documented: 2.13.x on DWC 3.6.3.</p>
@@ -300,7 +298,6 @@
 <li>A strip on the Pi does not work: needs a free SPI bus (<code>dtoverlay=spi1-1cs</code>); the page only tells you.</li>
 <li>LEDs paint oddly after a hand <code>M150</code>: the service caches the last painted key (<code>statusLedKey</code>); changing it by hand needs invalidation (it is done by the plugin's own actions).</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>Low-medium (it can edit the LED count in <code>config.g</code>)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
@@ -315,6 +312,5 @@
 <li>a strip driven by the Pi needs an SPI bus: you add the line <code>dtoverlay=spi1-1cs</code> to <code>/boot/firmware/config.txt</code> yourself; the plugin never edits that file</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>Strips of NeoPixel type only; strip on the Pi needs a free SPI MOSI pin; effects during a job are limited to avoid flooding the Duet with commands; the page cannot change <code>/boot/firmware/config.txt</code>.</p>

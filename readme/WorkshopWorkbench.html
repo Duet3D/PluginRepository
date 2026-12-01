@@ -1,11 +1,9 @@
 <h1>WorkshopWorkbench (Work table)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopWorkbench/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>Page <code>/Plugins/Workbench</code> ("Workbench"). Place the job on the bed, set origin and height, follow the cut on a live map and prepare, design and run work: work zones (G54...), materials, cut area, a cut editor with layers, CNC toolpaths with passes by depth, cutting a large design in parts, simulation, the running job and interrupted jobs that can be resumed step by step.</p>
 <p>Version documented: 2.26.x on DWC 3.6.3 (hand-written JS plugin in <code>src/</code>).</p>
@@ -315,7 +313,6 @@
 <li>"The start could not be armed" in CNC toolpaths or when cutting: <code>jobarm.g</code> is not in <code>0:/sys/workshop/macros/</code>; reinstall the Workbench plugin.</li>
 <li>A cut you started from DWC (Files, Jobs) is cancelled with "Cut: this file was not started from the Workbench page": start it with CUT in Workbench &gt; Simple cuts (or in the steps of Cut in parts).</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>Medium-high (moves the machine and runs laser and CNC jobs)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
@@ -333,6 +330,5 @@
 <li>CNC files start with <code>sys/workshop/macros/guard/cncguard.g</code>, which cancels the job unless the machine is in CNC mode, homed and with the Z zero set and the depth and safe Z fit in the Z travel; the page also asks the CNC safety list before Start.</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>Laser editing is 2D shapes with layers; the CNC toolpaths are lines, rectangles, circles and pockets with passes by depth; cutting by parts needs the camera or the pointer; nothing here replaces the physical emergency stop.</p>

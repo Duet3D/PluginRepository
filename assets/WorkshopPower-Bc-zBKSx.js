@@ -1,11 +1,9 @@
 var e=`<h1>WorkshopPower (Consumption)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopPower/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>Page <code>/Plugins/Power</code> ("Power usage"). Shows what the machine uses: now (watts, volts, amps), by period (day / month / year), by finished job, and a detailed history; with cost from a price per kWh and a monthly cap. It reads a smart energy meter (here a Tuya meter, read only) through the System service. The meter section configures the meter.</p>
 <p>Version documented: 2.11.x on DWC 3.6.3.</p>
@@ -189,7 +187,6 @@ var e=`<h1>WorkshopPower (Consumption)</h1>
 <li>Cost looks wrong: change the price in the Summary.</li>
 <li>The monthly cap vanished: it is stored per browser only.</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>Low</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
@@ -208,7 +205,6 @@ var e=`<h1>WorkshopPower (Consumption)</h1>
 <li>Reading the meter does not need internet. The tariff and the monthly limit are yours.</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>Reads one meter; kWh by job are estimates from the 30 s readings; Tuya local protocol drops some reads (retried).</p>
 `;export{e as default};

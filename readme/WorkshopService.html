@@ -1,11 +1,9 @@
 <h1>WorkshopService (System service)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopService/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>WorkshopService is the base of every other workshop plugin. It has two parts: a Python backend that runs on the Raspberry Pi under DSF (central API, database, status LEDs, safety monitors, G-code bridge) and one DWC page, "System service" (<code>/Plugins/WorkshopService</code>). Every other plugin depends on it and is installed after it.</p>
 <p>Version documented: 2.65.x on DWC 3.6.3.</p>
@@ -332,7 +330,6 @@
 <li>"This Duet is not in SBC mode": the base is not supported.</li>
 <li>Check <code>journalctl -k | grep DENIED | grep Workshop</code> for AppArmor denials.</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>High (backend with broad permissions; it can shut the system down)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions</strong> (DSF shows them and you approve them when you install; the zip asks for nothing else):</p>
@@ -564,7 +561,6 @@
 <li>The Pi health page pings a public address (<code>1.1.1.1</code>) for its "internet" latency only if you set <code>health.internet_check</code> to <code>true</code> in the service settings; it is off by default.</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>Duet 3 + Pi only. A plugin update of the service is made by copying files (never <code>PluginManager install</code> over it). No custom G-code codes: everything goes through the API. Install with the machine idle.</p>
 <h2>9. Update, rollback and uninstall</h2>

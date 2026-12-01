@@ -1,11 +1,9 @@
 <h1>WorkshopModel (Model Explorer)</h1>
-<p>&lt;!-- notice:start --&gt;</p>
 <blockquote>
 <p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopModel/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
 </blockquote>
 <blockquote>
-<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
-&lt;!-- notice:end --&gt;</p>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.</p>
 </blockquote>
 <p>Page <code>/Plugins/Model</code> ("Model Explorer"). The object model of the board, live, seen in the way that suits the question: readable cards by topic, a flat sortable list, columns like a file browser, one level at a time, only what changed, or the technical tree. Around it: the global variables with a typed editor and quick edits, a watch list drawn by the kind of each value, snapshots of the model to compare two moments, an expression tester, presets, the persistence of globals across reboots and a usage finder over your macros. It needs no WorkshopService and no Raspberry Pi: everything goes through the machine API of DWC itself (<code>rr_</code> on a standalone Duet, DSF with a Pi), so it works on a standalone Duet. With a Pi in SBC mode it turns a few extras on by itself.</p>
 <p>Version documented: 1.9 (see the CHANGELOG of the plugin).</p>
@@ -121,7 +119,6 @@
 <li>The firmware row is red: the RepRapFirmware of the board has no global variables; update the firmware.</li>
 <li>The Changes view looks empty: the noise is hidden by default; the chip says how many paths were hidden.</li>
 </ol>
-<p>&lt;!-- permissions:start --&gt;</p>
 <h2>Permissions and what it changes</h2>
 <p>Risk: <strong>Medium (it changes global variables that your macros read, and sends the G-code you confirm)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
 <p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and talks to the board through the file and G-code API of DWC itself (<code>rr_</code> on a standalone Duet, DSF with a Raspberry Pi); it does not use <code>WorkshopService</code>.</p>
@@ -138,6 +135,5 @@
 <li>The expression tester only sends <code>echo</code> or <code>M409</code> through the command preview, one line, and refuses an expression that starts with <code>&gt;</code> (a write to a file).</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
-<p>&lt;!-- permissions:end --&gt;</p>
 <h2>8. Limits</h2>
 <p>The SBC extras need SBC mode. DWC 3.6.x only (support for DWC 3.7 is paused for now). The alerts exist only while the page is open in a browser. The macro map reads what the usage scan reads. The report cannot know the DWC version by itself.</p>
