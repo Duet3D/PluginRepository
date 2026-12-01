@@ -1,0 +1,11 @@
+{
+	"id": "WorkshopCamera",
+	"author": "jhonf441",
+	"repo": "WorkshopCamera",
+	"branch": "main",
+	"abstract": "Camera viewer, photos and timelapse studio (MJPEG / ESP32-CAM)",
+	"forumThread": null,
+	"submittedBy": "jhonf441",
+	"submittedOn": "2026-12-01T12:57:07.643Z",
+	"updatedOn": "2026-12-01T12:57:07.643Z"
+}
