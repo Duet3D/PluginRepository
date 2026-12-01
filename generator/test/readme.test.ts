@@ -12,6 +12,24 @@ test("raw HTML and scripts stay inert", () => {
 	assert.match(html, /&lt;script&gt;/);
 });
 
+test("HTML comments are dropped outside code, as on GitHub", () => {
+	const html = render("<!-- notice:start -->\n# Title\n\ntext <!-- inline --> more\n<!-- notice:end -->\n\n```\n<!-- kept in code -->\n```");
+	assert.doesNotMatch(html, /notice:|inline/);
+	assert.match(html, /<h1>Title<\/h1>/);
+	assert.match(html, /&lt;!-- kept in code --&gt;/);
+});
+
+test("a comment marker inside inline code or left open keeps the rest of the README", () => {
+	const html = render("Use `<!--` to open a comment.\n\nSecond paragraph.\n\n## Heading\n\nmore");
+	assert.match(html, /Second paragraph/);
+	assert.match(html, /<h2>Heading<\/h2>/);
+	assert.match(render("text\n<!-- never closed\n\nstill here"), /still here/);
+});
+
+test("lone CR line endings keep comments in code blocks", () => {
+	assert.match(render("```\r<!-- kept -->\r```\r<!-- gone -->\rafter"), /&lt;!-- kept --&gt;/);
+});
+
 test("Vue interpolation is passed through as plain text", () => {
 	assert.match(render("{{ constructor.constructor('alert(1)')() }}"), /\{\{ constructor/);
 });

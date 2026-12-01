@@ -1,4 +1,5 @@
 import { api } from "./github.ts";
+import { stripHtmlComments } from "./text.ts";
 
 export interface Issue {
 	number: number;
@@ -27,13 +28,7 @@ async function write<T>(method: string, path: string, body?: unknown): Promise<T
  */
 export function parseIssueForm(body: string): Record<string, string> {
 	const fields: Record<string, string> = {};
-	// Repeated until nothing changes, a single pass would turn "<!<!-- x -->--" into a new comment opener
-	let text = body, previous;
-	do {
-		previous = text;
-		text = text.replace(/<!--[\s\S]*?(-->|$)/g, "");
-	} while (text !== previous);
-	for (const section of text.split(/^### /m).slice(1)) {
+	for (const section of stripHtmlComments(body).split(/^### /m).slice(1)) {
 		const newline = section.indexOf("\n");
 		const label = ((newline < 0) ? section : section.substring(0, newline)).trim();
 		const value = (newline < 0) ? "" : section.substring(newline + 1).trim();
