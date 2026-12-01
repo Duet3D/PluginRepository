@@ -22,10 +22,16 @@
 
 <template>
 	<v-container>
-		<div class="d-flex align-center flex-wrap mb-1">
-			<h1 class="text-h4 mr-3">{{ pluginTitle(plugin) }}</h1>
-			<v-chip v-if="plugin.official" color="primary" size="small" label>Duet3D</v-chip>
-			<v-chip v-else size="small" label>Third-party</v-chip>
+		<div class="d-flex align-center flex-wrap ga-2 mb-1">
+			<v-btn :icon="mdiArrowLeft" variant="text" density="comfortable" aria-label="Back" title="Back" @click="goBack" />
+			<v-avatar :image="`https://github.com/${plugin.author}.png?size=80`" size="40" />
+			<h1 class="text-h4">{{ pluginTitle(plugin) }}</h1>
+			<v-chip v-if="plugin.official" color="primary" variant="flat" size="small" label>Duet3D</v-chip>
+			<v-chip v-else variant="tonal" size="small" label>Third-party</v-chip>
+			<v-spacer />
+			<v-btn v-if="latestAsset" :href="latestAsset.url" :prepend-icon="mdiDownload" color="primary" rel="nofollow">
+				Download {{ latestRelease?.tag }}
+			</v-btn>
 		</div>
 		<p class="text-medium-emphasis mb-4">
 			{{ plugin.abstract }} &middot; by <router-link :to="`/authors/${plugin.author}`">{{ plugin.author }}</router-link>
@@ -35,41 +41,53 @@
 
 		<v-row>
 			<v-col cols="12" lg="8" order="2" order-lg="1">
-				<v-card variant="outlined" class="mb-4">
-					<v-card-title>Downloads for firmware v{{ selectedLine }}</v-card-title>
-					<release-table v-if="lineReleases.length > 0" :releases="lineReleases" />
-					<v-card-text v-else>
-						This plugin has no release for firmware v{{ selectedLine }}.
-						<template v-if="otherLines.length > 0">Releases exist for v{{ otherLines.join(", v") }}, choose another firmware line at the top.</template>
-					</v-card-text>
-				</v-card>
+				<v-btn-toggle v-model="view" mandatory color="primary" variant="outlined" divided density="comfortable" class="mb-4">
+					<v-btn value="overview" :prepend-icon="mdiTextBoxOutline">Overview</v-btn>
+					<v-btn value="downloads" :prepend-icon="mdiDownload">Downloads ({{ downloadCount }})</v-btn>
+				</v-btn-toggle>
 
-				<v-expansion-panels v-if="unknownReleases.length > 0" class="mb-4">
-					<v-expansion-panel title="Releases without a consistent firmware version">
-						<v-expansion-panel-text>
-							<release-table :releases="unknownReleases" />
-						</v-expansion-panel-text>
-					</v-expansion-panel>
-				</v-expansion-panels>
-
-				<v-card variant="outlined">
+				<v-card v-if="view === 'overview'" variant="outlined">
 					<v-card-text class="readme" v-html="readme" />
 				</v-card>
+
+				<template v-else>
+					<v-card variant="outlined" class="mb-4">
+						<v-card-title class="text-subtitle-1">Firmware v{{ selectedLine }}{{ standaloneOnly ? ", standalone mode" : "" }}</v-card-title>
+						<release-table v-if="lineReleases.length > 0" :releases="lineReleases" />
+						<v-card-text v-else>
+							This plugin has no release for firmware v{{ selectedLine }}{{ standaloneOnly ? " in standalone mode" : "" }}.
+							<template v-if="otherLines.length > 0">Releases exist for v{{ otherLines.join(", v") }}, choose another firmware version at the top.</template>
+						</v-card-text>
+					</v-card>
+
+					<v-expansion-panels v-if="unknownReleases.length > 0">
+						<v-expansion-panel title="Releases without a consistent firmware version">
+							<v-expansion-panel-text>
+								<release-table :releases="unknownReleases" />
+							</v-expansion-panel-text>
+						</v-expansion-panel>
+					</v-expansion-panels>
+				</template>
 			</v-col>
 
 			<v-col cols="12" lg="4" order="1" order-lg="2">
 				<v-card variant="outlined">
+					<v-card-title class="text-subtitle-1">Details</v-card-title>
 					<v-list density="compact">
 						<v-list-item :prepend-icon="mdiDownload" :title="`${plugin.totalDownloads} downloads`" :subtitle="`${weeklyDownloads(plugin)} this week`" />
 						<v-list-item v-if="manifest.license" :prepend-icon="mdiScaleBalance" :title="manifest.license" subtitle="Licence" />
-						<v-list-item :prepend-icon="mdiGithub" :href="`https://github.com/${plugin.author}/${plugin.repo}`" target="_blank" title="Source code" />
-						<v-list-item v-if="manifest.homepage" :prepend-icon="mdiHome" :href="manifest.homepage" target="_blank" rel="nofollow" title="Homepage" />
-						<v-list-item v-if="plugin.forumThread" :prepend-icon="mdiForum" :href="plugin.forumThread" target="_blank" title="Forum thread" />
 						<v-list-item :prepend-icon="mdiCalendar" :title="formatDate(plugin.submittedOn)" subtitle="Listed since" />
-						<v-list-item :prepend-icon="mdiAlertOctagon" :href="reportUrl(plugin)" target="_blank" title="Report this plugin" base-color="error" />
 					</v-list>
-					<v-card-text v-if="manifest.tags.length > 0">
+					<v-card-text v-if="manifest.tags.length > 0" class="pt-0">
 						<v-chip v-for="tag in manifest.tags" :key="tag" size="small" class="mr-1 mb-1">{{ tag }}</v-chip>
+					</v-card-text>
+
+					<v-divider />
+					<v-card-text class="d-flex flex-column ga-2">
+						<v-btn :href="`https://github.com/${plugin.author}/${plugin.repo}`" target="_blank" :prepend-icon="mdiGithub" variant="tonal" block>Source code</v-btn>
+						<v-btn v-if="manifest.homepage" :href="manifest.homepage" target="_blank" rel="nofollow" :prepend-icon="mdiHome" variant="tonal" block>Homepage</v-btn>
+						<v-btn v-if="plugin.forumThread" :href="plugin.forumThread" target="_blank" :prepend-icon="mdiForum" variant="tonal" block>Forum thread</v-btn>
+						<v-btn :href="reportUrl(plugin)" target="_blank" :prepend-icon="mdiAlertOctagon" color="error" variant="outlined" block>Report this plugin</v-btn>
 					</v-card-text>
 				</v-card>
 			</v-col>
@@ -78,12 +96,13 @@
 </template>
 
 <script setup lang="ts">
-import { mdiAlertOctagon, mdiCalendar, mdiDownload, mdiForum, mdiGithub, mdiHome, mdiScaleBalance } from "@mdi/js";
-import { computed } from "vue";
+import { mdiAlertOctagon, mdiArrowLeft, mdiCalendar, mdiDownload, mdiForum, mdiGithub, mdiHome, mdiScaleBalance, mdiTextBoxOutline } from "@mdi/js";
+import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
 
 import DisclaimerAlert from "./DisclaimerAlert.vue";
 import ReleaseTable from "./ReleaseTable.vue";
-import { formatDate, pluginTitle, releasesForLine, reportUrl, selectedLine, weeklyDownloads } from "../catalog.ts";
+import { formatDate, newestRelease, pluginTitle, releasesForLine, reportUrl, selectedLine, standaloneOnly, weeklyDownloads } from "../catalog.ts";
 import type { CatalogManifest, CatalogPlugin } from "../../generator/schema.ts";
 
 const props = defineProps<{
@@ -92,8 +111,25 @@ const props = defineProps<{
 	readme: string;
 }>();
 
+const router = useRouter();
+
+const view = ref("overview");
+
 const manifest = computed<CatalogManifest>(() => props.plugin.manifest ?? { name: props.plugin.id, license: null, homepage: null, tags: [] });
 const lineReleases = computed(() => releasesForLine(props.plugin, selectedLine.value));
 const unknownReleases = computed(() => releasesForLine(props.plugin, null));
+const downloadCount = computed(() => [...lineReleases.value, ...unknownReleases.value].reduce((sum, release) => sum + release.assets.length, 0));
 const otherLines = computed(() => [...new Set(props.plugin.releases.flatMap(release => release.assets.map(asset => asset.line)).filter(line => line !== null && line !== selectedLine.value))]);
+
+const latestRelease = computed(() => newestRelease(props.plugin, selectedLine.value));
+// A release with several zips for the same line has no single obvious download
+const latestAsset = computed(() => (latestRelease.value?.assets.length === 1) ? latestRelease.value.assets[0] : undefined);
+
+function goBack(): void {
+	if (window.history.state?.back) {
+		router.back();
+	} else {
+		router.push("/");
+	}
+}
 </script>

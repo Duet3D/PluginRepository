@@ -5,33 +5,51 @@
 }
 
 .line-select {
-	max-width: 160px;
+	flex: 0 0 130px;
+}
+
+.standalone-switch {
+	flex: 0 0 auto;
 }
 </style>
 
 <template>
 	<v-app>
 		<v-app-bar color="primary" density="comfortable">
+			<template #prepend>
+				<v-btn to="/" :icon="mdiPuzzle" aria-label="All plugins" />
+			</template>
 			<v-app-bar-title>
-				<router-link to="/" class="title-link">Duet3D Plugin Repository</router-link>
+				<router-link to="/" class="title-link">
+					<span class="d-none d-md-inline">Duet3D Plugin Repository</span>
+					<span class="d-md-none">Plugins</span>
+				</router-link>
 			</v-app-bar-title>
 
-			<v-select v-model="selectedLine" :items="lineItems" label="Firmware" density="compact" variant="solo-filled" hide-details flat class="line-select mr-2" />
+			<v-select v-model="selectedLine" :items="lineItems" :prepend-inner-icon="mdiChip" density="compact" variant="solo-filled" hide-details flat class="line-select mr-3" aria-label="Firmware version" />
+			<v-switch v-model="standaloneOnly" :true-icon="mdiCheck" density="compact" color="white" hide-details inset class="standalone-switch mr-2" title="Hide plugins that need an SBC">
+				<template #label>
+					<span class="d-none d-sm-inline">Standalone mode only</span>
+					<span class="d-sm-none">Standalone</span>
+				</template>
+			</v-switch>
 
 			<v-menu>
 				<template #activator="{ props }">
-					<v-btn v-bind="props" variant="text">Guides</v-btn>
+					<v-btn v-bind="props" :prepend-icon="mdiBookOpenVariant" variant="text" class="d-none d-md-flex">Guides</v-btn>
+					<v-btn v-bind="props" :icon="mdiBookOpenVariant" class="d-md-none" aria-label="Guides" />
 				</template>
 				<v-list density="compact">
-					<v-list-item to="/guide/submit" title="Submit a plugin" />
-					<v-list-item to="/guide/update" title="Update a listing" />
-					<v-list-item to="/guide/remove" title="Remove a plugin" />
+					<v-list-item to="/guide/submit" :prepend-icon="mdiPlusBox" title="Submit a plugin" />
+					<v-list-item to="/guide/update" :prepend-icon="mdiPencil" title="Update a listing" />
+					<v-list-item to="/guide/remove" :prepend-icon="mdiDelete" title="Remove a plugin" />
 					<v-divider />
-					<v-list-item href="https://docs.duet3d.com/User_manual/Reference/Duet_Web_Control_Manual" target="_blank" title="Developing DWC plugins" />
-					<v-list-item href="https://github.com/Duet3D/DuetSoftwareFramework/wiki/Third-Party-Plugins" target="_blank" title="Developing DSF plugins" />
+					<v-list-item href="https://github.com/Duet3D/DuetWebControl/wiki/Third-Party-Plugins" target="_blank" :prepend-icon="mdiOpenInNew" title="Developing DWC plugins" />
+					<v-list-item href="https://github.com/Duet3D/DuetSoftwareFramework/wiki/Third-Party-Plugins" target="_blank" :prepend-icon="mdiOpenInNew" title="Developing DSF plugins" />
 				</v-list>
 			</v-menu>
-			<v-btn href="https://forum.duet3d.com" target="_blank" variant="text" class="d-none d-sm-flex">Forum</v-btn>
+			<v-btn href="https://forum.duet3d.com" target="_blank" :icon="mdiForum" aria-label="Forum" title="Forum" class="d-none d-sm-flex" />
+			<v-btn href="https://github.com/Duet3D/PluginRepository" target="_blank" :icon="mdiGithub" aria-label="GitHub" title="GitHub" class="d-none d-sm-flex" />
 		</v-app-bar>
 
 		<v-main>
@@ -51,26 +69,28 @@
 </template>
 
 <script setup lang="ts">
+import { mdiBookOpenVariant, mdiCheck, mdiChip, mdiDelete, mdiForum, mdiGithub, mdiOpenInNew, mdiPencil, mdiPlusBox, mdiPuzzle } from "@mdi/js";
 import { computed, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
-import { catalog, defaultLine, formatDate, isKnownLine, selectedLine } from "./catalog.ts";
+import { catalog, defaultLine, formatDate, isKnownLine, selectedLine, standaloneOnly } from "./catalog.ts";
 
 const route = useRoute(), router = useRouter();
 
 const lineItems = computed(() => catalog.lines.map(line => ({ title: `v${line}`, value: line })));
 const catalogSummary = computed(() => `(${catalog.plugins.length} plugins, updated ${formatDate(catalog.generatedAt)})`);
 
-const storageKey = "pluginRepository.line";
+const lineKey = "pluginRepository.line", standaloneKey = "pluginRepository.standalone";
 
-// The prerendered HTML always uses the default line, so stored choices apply after hydration
+// The prerendered HTML always uses the defaults, so stored choices apply after hydration
 onMounted(() => {
-	const stored = localStorage.getItem(storageKey);
+	const stored = localStorage.getItem(lineKey);
 	if (isKnownLine(route.query.v)) {
 		selectedLine.value = route.query.v;
 	} else if (isKnownLine(stored)) {
 		selectedLine.value = stored;
 	}
+	standaloneOnly.value = localStorage.getItem(standaloneKey) === "true";
 
 	watch(() => route.query.v, value => {
 		if (isKnownLine(value)) {
@@ -79,11 +99,13 @@ onMounted(() => {
 	});
 
 	watch(selectedLine, line => {
-		localStorage.setItem(storageKey, line);
+		localStorage.setItem(lineKey, line);
 		const queryLine = (line === defaultLine) ? undefined : line;
 		if (route.query.v !== queryLine) {
 			router.replace({ query: { ...route.query, v: queryLine } });
 		}
 	}, { immediate: true });
+
+	watch(standaloneOnly, value => localStorage.setItem(standaloneKey, String(value)));
 });
 </script>

@@ -6,7 +6,7 @@ import type { Catalog, CatalogAsset, CatalogPlugin, CatalogRelease } from "../ge
 export const catalog = catalogJson as Catalog;
 
 export interface LineRelease extends CatalogRelease {
-	/** Only the assets for the selected line */
+	/** Only the assets for the selected line and standalone mode */
 	assets: CatalogAsset[];
 }
 
@@ -15,6 +15,9 @@ export const defaultLine = catalog.lines.find(line => catalog.plugins.some(plugi
 
 /** Selected firmware line, shared by all pages */
 export const selectedLine = ref(defaultLine);
+
+/** Hide plugin zips that need an SBC, shared by all pages */
+export const standaloneOnly = ref(false);
 
 export function isKnownLine(line: unknown): line is string {
 	return typeof line === "string" && catalog.lines.includes(line);
@@ -26,7 +29,7 @@ export function findPlugin(id: string): CatalogPlugin | undefined {
 
 export function releasesForLine(plugin: CatalogPlugin, line: string | null): LineRelease[] {
 	return plugin.releases
-		.map(release => ({ ...release, assets: release.assets.filter(asset => asset.line === line) }))
+		.map(release => ({ ...release, assets: release.assets.filter(asset => asset.line === line && !(standaloneOnly.value && asset.sbcRequired)) }))
 		.filter(release => release.assets.length > 0);
 }
 

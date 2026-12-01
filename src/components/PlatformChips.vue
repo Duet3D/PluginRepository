@@ -1,14 +1,15 @@
 <template>
-	<span>
-		<v-chip v-if="hasPlatform('dwc')" size="x-small" class="mr-1" label>DWC</v-chip>
-		<v-chip v-if="hasPlatform('dsf')" size="x-small" class="mr-1" label :title="sbcRequired ? 'Needs an SBC' : 'SBC component is optional'">
+	<div class="d-flex flex-wrap ga-1">
+		<v-chip v-if="hasPlatform('dwc')" :prepend-icon="mdiWeb" color="blue" variant="tonal" size="x-small" label>DWC</v-chip>
+		<v-chip v-if="hasPlatform('dsf')" :prepend-icon="mdiServer" :color="sbcRequired ? 'deep-purple' : 'teal'" variant="tonal" size="x-small" label :title="sbcRequired ? 'Needs an SBC' : 'SBC component is optional'">
 			{{ sbcRequired ? "SBC" : "SBC optional" }}
 		</v-chip>
-		<v-chip v-if="hasPlatform('rrf')" size="x-small" class="mr-1" label>RRF</v-chip>
-	</span>
+		<v-chip v-if="hasPlatform('rrf')" :prepend-icon="mdiChip" color="green" variant="tonal" size="x-small" label>RRF</v-chip>
+	</div>
 </template>
 
 <script setup lang="ts">
+import { mdiChip, mdiServer, mdiWeb } from "@mdi/js";
 import { computed } from "vue";
 
 import type { CatalogAsset, Platform } from "../../generator/schema.ts";

@@ -2,7 +2,7 @@
 	<v-container>
 		<h1 class="text-h4 mb-4">Submit a plugin</h1>
 		<v-alert type="info" variant="tonal" class="mb-4">
-			Plugins are made and maintained by third parties. Duet3D lists them but does not review, test, endorse or support them. You remain responsible for your plugin and every release of it.
+			Plugins are made and maintained by third parties. New submissions get an automated check for malicious code and spam, later releases are not checked. Duet3D does not test, endorse or support listed plugins. You remain responsible for your plugin and every release of it.
 		</v-alert>
 
 		<h2 class="text-h6 mb-2">Requirements</h2>
@@ -17,7 +17,7 @@
 		<h2 class="text-h6 mb-2">Submitting</h2>
 		<p class="mb-2">
 			Open a <a href="https://github.com/Duet3D/PluginRepository/issues/new?template=PluginSubmission.yml" target="_blank">Plugin Submission</a> issue.
-			Automated checks run on it and report their result in the issue. A Duet3D team member then adds the plugin to the listing.
+			Automated checks, including one for malicious code and spam, run on it and report their result in the issue. A Duet3D team member then adds the plugin to the listing.
 		</p>
 		<p>New releases of a listed plugin appear automatically within a day, no further issue is needed.</p>
 	</v-container>

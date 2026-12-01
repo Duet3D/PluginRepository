@@ -4,7 +4,7 @@
 # Duet3D Plugin Repository
 
 Source of [plugins.duet3d.com](https://plugins.duet3d.com), a listing of third-party plugins for RepRapFirmware, DuetSoftwareFramework and DuetWebControl.
-Duet3D lists plugins but does not review, test, endorse or support them. Authors stay responsible for their plugins and every release of them.
+New submissions get an automated check for malicious code and spam, later releases are not checked. Duet3D does not test, endorse or support listed plugins. Authors stay responsible for their plugins and every release of them.
 
 ## Architecture
 
