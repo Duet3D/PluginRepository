@@ -1,0 +1,797 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Machine calibration: probe, bed mesh, levelling, offsets, limits">
+		<link rel="icon" href="https://avatars.githubusercontent.com/u/59487011">
+		<title>Machine - Duet3D Plugin Repository</title>
+		<script type="module" crossorigin="" src="/assets/app-DADbcsX6.js"></script>
+		<link rel="stylesheet" crossorigin="" href="/assets/app-WpILmQF1.css">
+	<link rel="modulepreload" crossorigin="" href="/assets/PluginPage-BYtwH-sp.js"><link rel="stylesheet" href="/assets/PluginPage-DqxIC8rx.css"><link rel="modulepreload" crossorigin="" href="/assets/DisclaimerAlert-Cj1OEU0n.js"></head>
+	<body><style id="vuetify-theme-stylesheet">@layer vuetify-utilities {
+  @layer theme-base {
+  :root {
+    color-scheme: light;
+  }
+  :root {
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--light {
+    color-scheme: light;
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--dark {
+    color-scheme: dark;
+    --v-theme-background: 18,18,18;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 33,33,33;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 204,191,214;
+    --v-theme-surface-bright-overlay-multiplier: 2;
+    --v-theme-surface-light: 66,66,66;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 200,200,200;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 0,0,0;
+    --v-theme-primary: 33,150,243;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 39,124,193;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 84,182,178;
+    --v-theme-secondary-overlay-multiplier: 2;
+    --v-theme-secondary-darken-1: 72,169,166;
+    --v-theme-secondary-darken-1-overlay-multiplier: 2;
+    --v-theme-error: 207,102,121;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 2;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 2;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 255,255,255;
+    --v-theme-on-surface: 255,255,255;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 255, 255, 255;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.7;
+    --v-disabled-opacity: 0.5;
+    --v-idle-opacity: 0.1;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.16;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 66, 66, 66;
+    --v-theme-on-kbd: 255, 255, 255;
+    --v-theme-code: 52, 52, 52;
+    --v-theme-on-code: 204, 204, 204;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: white;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 20%;
+  }
+  }
+  @layer theme-background {
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background));
+      color: rgb(var(--v-theme-on-background));
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface));
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright));
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light));
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant));
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary));
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1));
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary));
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1));
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error));
+      color: rgb(var(--v-theme-on-error));
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info));
+      color: rgb(var(--v-theme-on-info));
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success));
+      color: rgb(var(--v-theme-on-success));
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning));
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+  @layer theme-foreground {
+    .text-background {
+      color: rgb(var(--v-theme-background));
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface));
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright));
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light));
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant));
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary));
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1));
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary));
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1));
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error));
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info));
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success));
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning));
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background));
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error));
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info));
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success));
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+
+}</style>
+		<div id="app" data-server-rendered="true"><div class="v-application v-theme--light v-layout v-layout--full-height v-locale--is-ltr" style="" data-v-9fd9280d=""><div class="v-application__wrap"><!--[--><header class="v-toolbar v-toolbar--collapse-start v-toolbar--density-comfortable bg-primary v-theme--light v-locale--is-ltr v-app-bar" style="top:0px;z-index:1000;transform:translateY(0px);position:fixed;left:0px;width:calc(100% - 0px - 0px);transition:none !important;" data-v-9fd9280d=""><!----><!--[--><div class="v-toolbar__content" style="height:56px;"><div class="v-toolbar__prepend"><!--[--><i class="v-icon notranslate v-theme--light v-icon--size-default ml-2" style="" aria-hidden="true" data-v-9fd9280d=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.5,11H19V7C19,5.89 18.1,5 17,5H13V3.5A2.5,2.5 0 0,0 10.5,1A2.5,2.5 0 0,0 8,3.5V5H4A2,2 0 0,0 2,7V10.8H3.5C5,10.8 6.2,12 6.2,13.5C6.2,15 5,16.2 3.5,16.2H2V20A2,2 0 0,0 4,22H7.8V20.5C7.8,19 9,17.8 10.5,17.8C12,17.8 13.2,19 13.2,20.5V22H17A2,2 0 0,0 19,20V16H20.5A2.5,2.5 0 0,0 23,13.5A2.5,2.5 0 0,0 20.5,11Z"></path></svg></i><!--]--></div><!----><!--[--><div class="v-toolbar-title v-app-bar-title" style="" data-v-9fd9280d=""><div class="v-toolbar-title__placeholder"><!----><!--[--><a href="/" class="title-link" data-v-9fd9280d=""><span class="d-none d-md-inline" data-v-9fd9280d="">Duet3D Plugin Repository</span><span class="d-md-none" data-v-9fd9280d="">Plugins</span></a><!--]--></div></div><div class="v-input v-input--horizontal v-input--center-affix v-input--indent-details v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-text-field v-select v-select--single v-select--selected line-select mr-3" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-field v-field--active v-field--appended v-field--center-affix v-field--dirty v-field--flat v-field--prepended v-field--no-label v-field--variant-solo-filled v-theme--light v-locale--is-ltr" style="" role="combobox"><div class="v-field__overlay"></div><div class="v-field__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><div class="v-field__prepend-inner"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M6,4H18V5H21V7H18V9H21V11H18V13H21V15H18V17H21V19H18V20H6V19H3V17H6V15H3V13H6V11H3V9H6V7H3V5H6V4M11,15V18H12V15H11M13,15V18H14V15H13M15,15V18H16V15H15Z"></path></svg></i></div><div class="v-field__field" data-no-activator=""><!----><!----><!--[--><!--[--><!----><div class="v-field__input" data-no-activator=""><!--[--><!--[--><!--[--><input type="hidden" value="3.7"><!--]--><!--[--><!----><!----><!--]--><!--[--><div class="v-select__selection"><span class="v-select__selection-text">v3.7<!----></span></div><!--]--><!--]--><!--]--><input value="v3.7" size="1" role="combobox" type="text" aria-labelledby="input-v-3-label" id="input-v-3" inputmode="none" aria-expanded="false" aria-controls="menu-v-1" aria-label="Firmware version"></div><!----><!--]--><!--]--></div><!----><div class="v-field__append-inner"><!--[--><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default v-select__menu-icon" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7,10L12,15L17,10H7Z"></path></svg></i><!----><!--]--><!--]--></div><div class="v-field__outline" style=""><!----><!----></div></div><!--]--></div><!----><!----></div><div class="v-input v-input--horizontal v-input--center-affix v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-switch v-switch--inset v-switch--size-default standalone-switch mr-2" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-selection-control v-selection-control--density-compact" style=""><div class="v-selection-control__wrapper" style=""><!--[--><div class="v-switch__track" style=""><!----><!----></div><!--]--><div class="v-selection-control__input"><!--[--><!--[--><input id="switch-v-6" aria-disabled="false" type="checkbox" value="true" indeterminate="false" title="Hide plugins that need an SBC"><div class="v-switch__thumb" style=""><!----></div><!--]--><!--]--></div></div><label class="v-label v-label--clickable" style="" for="switch-v-6"><!----><!--[--><!--[--><span class="d-none d-sm-inline" data-v-9fd9280d="">Standalone mode only</span><span class="d-sm-none" data-v-9fd9280d="">Standalone</span><!--]--><!--]--></label></div><!--]--></div><!----><!----></div><!--[--><!--[--><button type="button" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="" aria-haspopup="menu" aria-expanded="false" aria-controls="v-menu-v-9" aria-owns="v-menu-v-9" aria-label="Guides" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 21.5C10.65 20.65 8.2 20 6.5 20C4.85 20 3.15 20.3 1.75 21.05C1.65 21.1 1.6 21.1 1.5 21.1C1.25 21.1 1 20.85 1 20.6V6C1.6 5.55 2.25 5.25 3 5C4.11 4.65 5.33 4.5 6.5 4.5C8.45 4.5 10.55 4.9 12 6C13.45 4.9 15.55 4.5 17.5 4.5C18.67 4.5 19.89 4.65 21 5C21.75 5.25 22.4 5.55 23 6V20.6C23 20.85 22.75 21.1 22.5 21.1C22.4 21.1 22.35 21.1 22.25 21.05C20.85 20.3 19.15 20 17.5 20C15.8 20 13.35 20.65 12 21.5M12 8V19.5C13.35 18.65 15.8 18 17.5 18C18.7 18 19.9 18.15 21 18.5V7C19.9 6.65 18.7 6.5 17.5 6.5C15.8 6.5 13.35 7.15 12 8M13 11.5C14.11 10.82 15.6 10.5 17.5 10.5C18.41 10.5 19.26 10.59 20 10.78V9.23C19.13 9.08 18.29 9 17.5 9C15.73 9 14.23 9.28 13 9.84V11.5M17.5 11.67C15.79 11.67 14.29 11.93 13 12.46V14.15C14.11 13.5 15.6 13.16 17.5 13.16C18.54 13.16 19.38 13.24 20 13.4V11.9C19.13 11.74 18.29 11.67 17.5 11.67M20 14.57C19.13 14.41 18.29 14.33 17.5 14.33C15.67 14.33 14.17 14.6 13 15.13V16.82C14.11 16.16 15.6 15.83 17.5 15.83C18.54 15.83 19.38 15.91 20 16.07V14.57Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[--><span class="d-none d-md-inline" data-v-9fd9280d="">Guides</span><!--]--><!--]--></span><!----><!----></button><!--]--><!----><!--]--><a href="https://forum.duet3d.com" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="Forum" title="Forum" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17,12V3A1,1 0 0,0 16,2H3A1,1 0 0,0 2,3V17L6,13H16A1,1 0 0,0 17,12M21,6H19V15H6V17A1,1 0 0,0 7,18H18L22,22V7A1,1 0 0,0 21,6Z"></path></svg></i></span><!----><!----></a><a href="https://github.com/Duet3D/PluginRepository" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="GitHub" title="GitHub" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><!----><!----></a><!--]--><!----></div><!--]--><!--[--><!----><!--]--></header><main class="v-main" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:56px;--v-layout-bottom:0px;transition:none !important;" data-v-9fd9280d=""><!--[--><div class="v-container v-locale--is-ltr" style="" data-v-7a8c307b=""><div class="d-flex align-center flex-wrap ga-2 mb-1" data-v-7a8c307b=""><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-text" style="" aria-label="Back" title="Back" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"></path></svg></i></span><!----><!----></button><div class="v-avatar v-theme--light v-avatar--density-default v-avatar--variant-flat" style="width:40px;height:40px;" data-v-7a8c307b=""><div class="v-responsive v-img v-img--booting" style=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div><h1 class="text-h4" data-v-7a8c307b="">Machine</h1><span class="v-chip v-chip--label v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->Third-party<!--]--></div><!----><!----></span><div class="v-spacer" style="" data-v-7a8c307b=""></div><!----></div><p class="text-medium-emphasis mb-4" data-v-7a8c307b="">Machine calibration: probe, bed mesh, levelling, offsets, limits · by <a href="/authors/jhonf441" class="" data-v-7a8c307b="">jhonf441</a></p><div class="v-alert v-theme--light text-warning v-alert--density-compact v-alert--variant-tonal mb-4" style="" role="alert" data-v-7a8c307b=""><!--[--><!----><span class="v-alert__underlay"></span><!--]--><!----><!----><div class="v-alert__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"></path></svg></i></div><div class="v-alert__content"><!----><!----><!--[--><!--[--> This plugin is made and maintained by a third party. Duet3D does not test, endorse or support it. Install it at your own risk. <!--]--><!--]--></div><!----><div class="v-alert__close"><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-x-small v-btn--variant-text" style="" aria-label="Close"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"></path></svg></i></span><!----><!----></button><!----></div></div><div class="v-row v-row--density-default" style="" data-v-7a8c307b=""><div class="v-col v-col--cols-lg-8 order--2 order-lg-1 v-col--cols-12 order-2" style="" data-v-7a8c307b=""><div class="v-btn-group v-btn-group--horizontal v-btn-group--divided v-btn-group--size-default v-theme--light v-btn-group--density-comfortable v-btn-toggle v-btn-toggle--has-color mb-4" style="" data-v-7a8c307b=""><!--[--><button type="button" class="v-btn v-btn--active v-btn--flat v-theme--light text-primary v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="overview" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,3C3.89,3 3,3.89 3,5V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.11,3 19,3H5M5,5H19V19H5V5M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Overview<!--]--><!--]--></span><!----><!----></button><button type="button" class="v-btn v-btn--flat v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="downloads" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Downloads (0)<!--]--><!--]--></span><!----><!----></button><!--]--></div><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-text readme pa-6" style="" data-v-7a8c307b=""><h1>WorkshopMachine (Machine: check, calibrate and maintain)</h1>
+<p>&lt;!-- notice:start --&gt;</p>
+<blockquote>
+<p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopMachine/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
+</blockquote>
+<blockquote>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
+&lt;!-- notice:end --&gt;</p>
+</blockquote>
+<p>Page <code>/Plugins/Machine</code> ("Machine"). It checks, calibrates and looks after the machine: probe, levelling, mesh, offsets, height, limits, work area, calibration wizards, motion tuning, input shaping, safety diagnostic, maintenance counters, machine modes, history with restore and printable reports. Every change to the configuration goes through a plan with preview and a backup (nothing is written to a driver directly).</p>
+<p>Version documented: 1.20.x on DWC 3.6.3.</p>
+<h2>1. Requirements</h2>
+<ol>
+<li>WorkshopService installed and running (dependency).</li>
+<li>Duet 3 + Pi (SBC). Kinematics with straight axes are supported: Cartesian, CoreXY and its variants (CoreXYU, CoreXYUV, CoreXZ). Delta, SCARA, polar and the like are shown as "not supported": there the motors are not the axes and the movements of the tests would be wrong. Note for CoreXY: <code>M92</code> is stored per motor, so the steps-per-mm proposal of one axis moves both motors; check X and Y together.</li>
+<li>For the camera verification: Vision (the measure operation is not available yet).</li>
+</ol>
+<h2>2. Install</h2>
+<ol>
+<li>Install WorkshopService first (see its README).</li>
+<li>DWC &gt; Settings &gt; Plugins &gt; Install: choose <code>WorkshopMachine-&lt;ver&gt;.zip</code> for your DWC line. Press Start if it does not start.</li>
+<li>Reload DWC. A new item "Machine" appears under <em>Plugins</em> in the left menu.</li>
+<li>Open it: the Summary shows "All fine" (or what is pending). The start-up card is reported in the service page.</li>
+</ol>
+<h2>3. Functions</h2>
+<p>The page is "Machine" (side menu: Plugins &gt; Machine). Its side bar has sixteen entries: Overview, Probe, Levelling, Mesh, Offsets, Height, Limits, Work area, Calibration, Motion, Input shaping, Safety check, Maintenance, Machine modes, History, Report. The bar shows names, or icons only when collapsed with the double arrow; press a name or an icon. Red rectangles mark the control described.</p>
+<h3>Page header</h3>
+<h4>State chip and Refresh</h4>
+<ul>
+<li>What: "All fine" (or a warning), the version of the plugin and a refresh icon that reads the machine state again.</li>
+<li>Where: top right of the page header (picture 1).</li>
+<li>How: press the icon to refresh.</li>
+</ul>
+<h3>Overview</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/01-overview-calibrations-and-state.png" alt="Overview"></p>
+<p>Picture 1: "Calibrations" chips and "State of the machine" chips; the red rectangle marks the refresh icon.</p>
+<h4>Calibrations (how old each result is)</h4>
+<ul>
+<li>What: one chip per calibration (Probe repeatability, Bed levelling (G32), Height map, Safety check) and one for Maintenance: "Never measured" or "Up to date" (with the date). A result is considered old after 30 days.</li>
+<li>Where: card "Calibrations" (picture 1).</li>
+<li>How: read it; use the matching entry of the side bar to repeat one.</li>
+</ul>
+<h4>State of the machine</h4>
+<ul>
+<li>What: chips for Axes homed, Probe present, mesh active (a warning when none), Kinematics supported, with the kinematics (cartesian, 2 Z motors).</li>
+<li>Where: card under "Calibrations" (picture 1).</li>
+<li>How: read only.</li>
+</ul>
+<h3>Probe</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/02-probe-repeatability-map.png" alt="Probe"></p>
+<p>Picture 2: the probe page: a bed map with the probe offset from the nozzle and the reach rectangle.</p>
+<h4>Probe repeatability: bed map</h4>
+<ul>
+<li>What: the page touches the same point several times and measures how much the height varies; a good probe repeats within hundredths of a millimetre. The map shows the head position and the probe reach (dashed rectangle), with the probe offset from the nozzle (here X 57.26, Y 41.21 mm).</li>
+<li>Where: Probe, top (picture 2).</li>
+<li>How: read it before starting.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/03-probe-checklist-and-start.png" alt="Probe checklist"></p>
+<p>Picture 3: the fields "Probe (index)" and "Touches", the checks and the checklist, and the Start button (red rectangles).</p>
+<h4>Probe index and touches</h4>
+<ul>
+<li>What: which probe to use (default 0) and how many touches (default 10).</li>
+<li>Where: two fields under the map (picture 3, top).</li>
+<li>How: type the numbers.</li>
+</ul>
+<h4>Safety checklist and Start</h4>
+<ul>
+<li>What: the page checks by itself that the axes are homed and that the probe is ready and at rest ("Checked by itself"; if one fails, Start says it cannot start). Then three boxes you must tick before the Start button works: free space under the head and above the bed, nothing on the bed that the probe could hit, the emergency stop is within reach. Then "Start" runs the test and the Result shows the spread.</li>
+<li>Where: picture 3, checks, checklist and "Start" (grey until all is ticked).</li>
+<li>How: 1. Home the axes first. 2. Tick the three boxes. 3. Press "Start" and stay next to the machine.</li>
+<li>Watch out: the test MOVES the machine and touches the bed.</li>
+</ul>
+<h3>Levelling</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/04-levelling-points.png" alt="Levelling"></p>
+<p>Picture 4: "Bed levelling" with the detected mode, the point tools and the bed map.</p>
+<h4>Levelling points: Undo, Redo, Suggested points</h4>
+<ul>
+<li>What: measures the bed with the probe and, with several Z motors and M671, corrects it in passes until it is within tolerance. You choose the points: "Undo", "Redo", "Suggested points" and "Add a point by its position"; drag a point to move it inside the probe reach and tap it for its detail.</li>
+<li>Where: Levelling, toolbar above the map (red rectangle, picture 4).</li>
+<li>How: 1. Check the detected mode ("Z leadscrews with M671"). 2. Adjust the points. 3. Tick the same checklist as the probe and start the levelling.</li>
+<li>Watch out: the run moves axes and the Z motors; not started.</li>
+</ul>
+<h4>Point sets</h4>
+<ul>
+<li>What: named sets of points (for example the corners) kept on this machine and shared with Mesh.</li>
+<li>Where: right of the map, "Point sets" (red rectangle, picture 4).</li>
+<li>How: type a name and save the points; load a set later.</li>
+</ul>
+<h3>Mesh</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/05-mesh-plan.png" alt="Mesh"></p>
+<p>Picture 5: "Height map": Plan and Result tabs, Size and Region buttons, the area fields and "Open in the DWC Height Map (3D)" (red rectangles).</p>
+<h4>Plan and Result views</h4>
+<ul>
+<li>What: PLAN shows the points the next run will measure and lets you change them; RESULT shows the heights the last run measured (empty until a mesh runs or you pick one from the library). A blue notice explains this once ("Got it").</li>
+<li>Where: two big buttons at the top of Mesh (red rectangle, picture 5).</li>
+<li>How: press Plan or Result.</li>
+</ul>
+<h4>Size, Region and Area</h4>
+<ul>
+<li>What: "Smaller" / "Bigger" change the grid density; the region buttons choose "Whole reachable bed" or "Centre" (the middle half of it); the fields X min, X max, Y min, Y max (mm) set the area by hand.</li>
+<li>Where: rows under the notice (red rectangle, picture 5).</li>
+<li>How: press a button or type the area.</li>
+</ul>
+<h4>Region or Points mode</h4>
+<ul>
+<li>What: "Region": drag the rectangle or its handles and the run measures a regular grid inside it. "Points": tap the bed to add individual points.</li>
+<li>Where: buttons under the area fields (picture 5).</li>
+<li>How: press one and edit the bed map below.</li>
+</ul>
+<h4>Open in the DWC Height Map (3D)</h4>
+<ul>
+<li>What: opens the standard DWC "Height Map" page to see the mesh in 3D.</li>
+<li>Where: top right of Mesh (red rectangle, picture 5).</li>
+<li>How: press it.</li>
+</ul>
+<h4>Run the mesh, tolerance and taper</h4>
+<ul>
+<li>What: lower on the page: "Point detail", the tolerance (cells off the average get a dashed border), the taper height (0 = same compensation at every height), the safety checklist and the run button; the result is saved and applied as compensation; the library lists saved meshes.</li>
+<li>Where: scroll down in Mesh (not in the pictures).</li>
+<li>How: 1. Choose plan and area. 2. Tick the checklist. 3. Start the run.</li>
+<li>Watch out: the run moves the machine and probes; not started.</li>
+</ul>
+<h3>Offsets and Height</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/06-offsets-work-systems.png" alt="Offsets"></p>
+<p>Picture 6: "Tool and work offsets": Tools and "Work systems" G54 to G59.3.</p>
+<h4>Tool offsets</h4>
+<ul>
+<li>What: the offset of each tool. Here "The board reports no tools". Tools are saved one at a time: each row has its own button, which writes the change to the configuration with a preview and a backup.</li>
+<li>Where: card "Tools" (picture 6).</li>
+<li>How: 1. Type the offsets of one tool. 2. Press "Review changes" and read the preview. 3. Apply.</li>
+</ul>
+<h4>Work coordinate systems G54 to G59.3 (read only)</h4>
+<ul>
+<li>What: the X, Y and Z offset of each work system (G55 is "in use"), for reading only. Each system is a work zone of the Workbench (<code>sys/workshop/zones/p1.g</code> to <code>p9.g</code>; they hold the point of the pointer and no number of the laser-pointer correction, which is one value of the machine, the one measured below): Machine writes no work offset.</li>
+<li>Where: card "Work systems" (picture 6).</li>
+<li>How: read the values. To create, move or delete a system press "Edit in the Workbench": it opens the Workbench on Zones.</li>
+<li>Watch out: a wrong work offset shifts every job.</li>
+</ul>
+<h4>Snapshots and comparison</h4>
+<ul>
+<li>What: "Take a snapshot now" stores the tool and work offsets as they are; two snapshots are compared value by value. Snapshots are for comparing: they are never restored.</li>
+<li>Where: lower in Offsets (not in the picture).</li>
+<li>How: 1. Press "Take a snapshot now". 2. Choose Snapshot A and Snapshot B to see what differs.</li>
+</ul>
+<h4>Pointer alignment helper</h4>
+<ul>
+<li>What: aligns the laser pointer with the laser. "Capture and save" stores ONE correction for the whole machine (the Jog, the Workbench and the board all read it) and the work zones take it at once; while a job is running they take it at the next laser job instead, and the screen says so.</li>
+<li>Where: lower in Offsets (not in the picture).</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/07-height-calibration.png" alt="Height"></p>
+<p>Picture 7: "Tool height": the notice with "Apply on mode changes", the mode tabs, the height method and the fine adjustment (red rectangles).</p>
+<h4>Apply on mode changes</h4>
+<ul>
+<li>What: the orange notice says the mode files Laser, CNC and FFF do not load the calibration when the mode changes yet; the button "Apply on mode changes" makes them load it.</li>
+<li>Where: top of Height (red rectangle, picture 7).</li>
+<li>How: press it once.</li>
+<li>Watch out: it edits the mode files.</li>
+</ul>
+<h4>Height per mode and how it is measured</h4>
+<ul>
+<li>What: tabs Laser / CNC / FFF choose the mode; "How it is measured" chooses BLTouch or Paper (by hand); the trigger height (here 2.467 mm) is one per mode; "Calibrate the BLTouch..." opens its guide.</li>
+<li>Where: picture 7, below the notice.</li>
+<li>How: choose the mode and the method.</li>
+</ul>
+<h4>General fine adjustment</h4>
+<ul>
+<li>What: a value in mm (buttons -0.05 and +0.05, then "Save"): positive means the tool ends up further from the surface; it applies to every zone of the mode. Lower on the page: the paper thickness (default 0.1) for the paper method.</li>
+<li>Where: picture 7, row "General fine adjustment".</li>
+<li>How: 1. Use -0.05 / +0.05 or type the value. 2. Press "Save".</li>
+<li>Watch out: it changes where the tool stops over the surface (laser focus or tool height):</li>
+</ul>
+<h3>Limits</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/08-axis-limits.png" alt="Limits"></p>
+<p>Picture 8: "Axis limits" (M208) and "Endstop verification" (red rectangles).</p>
+<h4>Software limits (M208)</h4>
+<ul>
+<li>What: minimum, maximum, travel and "Homed" per axis; "Review the change" prepares a preview of the new limits.</li>
+<li>Where: Limits, table (red rectangle, picture 8).</li>
+<li>How: 1. Type the new minimum or maximum. 2. Press "Review the change". 3. Read the preview and confirm.</li>
+<li>Watch out: only an administrator changes them; wrong limits can crash the machine.</li>
+</ul>
+<h4>Endstop verification</h4>
+<ul>
+<li>What: homes the axes (it moves them) and checks that each endstop was free before and the axis ended where expected, with the same checklist as the probe.</li>
+<li>Where: lower part of Limits (picture 8, bottom).</li>
+<li>How: 1. Tick the checklist. 2. Start the verification and stay next to the machine.</li>
+<li>Watch out: it moves the machine; not started.</li>
+</ul>
+<h3>Work area</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/09-work-area.png" alt="Work area"></p>
+<p>Picture 9: "Work area" with the mode tabs, the area fields and "Save the area" (red rectangles).</p>
+<h4>Work area per mode</h4>
+<ul>
+<li>What: the part of the bed where the tool or pointer can work in each mode (Workbench draws it; the cut editor will not save an origin outside it). Tabs Laser / CNC / FFF; X and Y minimum and maximum; the size is shown (590 x 510 mm).</li>
+<li>Where: card "Area of Laser" (picture 9).</li>
+<li>How: 1. Choose the mode. 2. Type the limits. 3. Press "Save the area" (or "Undo changes").</li>
+<li>Watch out: "Remove the area" deletes it.</li>
+</ul>
+<h4>Measure the corners and frame</h4>
+<ul>
+<li>What: two opposite corners measured by hand ("Release X and Y", move the pointer, measure against the end stops) or taken with the jog (take the tool to the corner and press "Tool is at corner 1" or "Tool is at corner 2"; nothing moves), and a "frame" that traces the outline with the laser off.</li>
+<li>Where: card "Measure the corners" under the area (scroll down).</li>
+<li>How: follow "What it is and how to use it" at the bottom of the page; the frame moves the machine.</li>
+<li>Watch out: "frame" moves the head; not run.</li>
+</ul>
+<h3>Calibration</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/10-calibration-assistants.png" alt="Calibration"></p>
+<p>Picture 10: the assistants Steps per mm, Squareness and Backlash (red rectangle) and the test move with its "Copy" button.</p>
+<h4>Steps per mm</h4>
+<ul>
+<li>What: command a move of a known length, measure what the axis really travelled and the new value comes from the formula; the current value is shown (X: 80 steps/mm). The page shows the test G-code (<code>G91</code>, <code>G1 X100 F600 S0</code>, <code>G90</code>) with a "Copy" button, so you can run it yourself with the axis free, and a "Send the move" button that sends it for you (it asks you to confirm first; the machine must be idle and the axis homed).</li>
+<li>Where: Calibration &gt; "Steps per mm" (picture 10).</li>
+<li>How: 1. Choose the axis and the commanded length. 2. Copy the test move and run it yourself, or press "Send the move". 3. Type the measured length. 4. Press "Review the change" (the M92 line is written in the configuration with a backup).</li>
+<li>Watch out: type every value as a number above zero.</li>
+</ul>
+<h4>Squareness and Backlash</h4>
+<ul>
+<li>What: assistants for squareness (M556) and backlash with the same flow: the result is sent as a plan that you review before applying.</li>
+<li>Where: tabs "Squareness" and "Backlash" (red rectangle, picture 10).</li>
+<li>How: press the tab and follow the steps.</li>
+</ul>
+<h3>Motion</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/11-motion-parameters.png" alt="Motion"></p>
+<p>Picture 11: "Motion parameters" as the board reports them.</p>
+<h4>Motion parameters table</h4>
+<ul>
+<li>What: per axis: driver, current (M906), current % (M913), standstill % (M917), microstepping, speed (M203), acceleration (M201), jerk (M566), printing jerk (M205) and driver mode (M569); the idle current line.</li>
+<li>Where: Motion, top (picture 11).</li>
+<li>How: read only.</li>
+</ul>
+<h4>Open Motors</h4>
+<ul>
+<li>What: a button that opens the Motors page when a driver complains or a motor loses steps.</li>
+<li>Where: under the table (red rectangle, picture 11).</li>
+<li>How: press it.</li>
+</ul>
+<h4>Change a parameter</h4>
+<ul>
+<li>What: one parameter at a time: the plan is prepared, the change in the file is reviewed and only then applied. Nothing is written to the driver directly.</li>
+<li>Where: card "Change a parameter" under the table (scroll down).</li>
+<li>How: 1. Choose the parameter and the axis. 2. Type the value. 3. Review the plan. 4. Apply.</li>
+<li>Also from the 3D printing page: the screw motor card of Pellet setup has a "Change in Machine" button for the acceleration, the jerk and the top speed; it opens this card on that parameter.</li>
+<li>Watch out: administrator only; wrong values can stall or overheat the motors. The extruder is the row <code>E</code>: the first extruder only.</li>
+</ul>
+<h3>Input shaping</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/12-input-shaping.png" alt="Input shaping"></p>
+<p>Picture 12: "Input shaping" (M593).</p>
+<h4>Current state and Change input shaping</h4>
+<ul>
+<li>What: shows the current shaper (type none, 40 Hz, damping 0.05); the fields Type, Frequency and Damping prepare a new M593 line. The minimum acceleration is shown, not edited.</li>
+<li>Where: Input shaping, cards "Current state" and "Change input shaping" (picture 12).</li>
+<li>How: 1. Choose the type, frequency and damping. 2. Press "Review the change" (the M593 line is written in the configuration with a backup).</li>
+</ul>
+<h4>Try now</h4>
+<ul>
+<li>What: applies the value only for a while without saving it; if you do not press "Keep" the service puts the previous value back by itself.</li>
+<li>Where: card "Try now" (picture 12, bottom).</li>
+<li>How: press Try, test, then press Keep or let it revert.</li>
+<li>Watch out: it changes motion for a while.</li>
+</ul>
+<h4>Accelerometer data and ringing test</h4>
+<ul>
+<li>What: collection of accelerometer data and a ringing test G-code that you copy and run yourself.</li>
+<li>Where: lower in Input shaping (scroll down).</li>
+</ul>
+<h3>Safety check</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/13-safety-check.png" alt="Safety check"></p>
+<p>Picture 13: "Safety check" with "Run machine check" (red rectangle).</p>
+<h4>Run machine check</h4>
+<ul>
+<li>What: checks the machine in one go and says what to fix. It only reads: it moves no axis and anything that needs motion is done in its own module.</li>
+<li>Where: Safety check (red rectangle, picture 13).</li>
+<li>How: press "Run machine check" and read the list.</li>
+<li>Watch out: it records an entry in the history.</li>
+</ul>
+<h3>Maintenance</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/14-maintenance-counters-and-plan.png" alt="Maintenance"></p>
+<p>Picture 14: counters and the maintenance plan.</p>
+<h4>Counters</h4>
+<ul>
+<li>What: power-on hours, moving hours and estimated distance in metres for the whole machine and per axis, counted by the service (not by the board) since the install date; a cross-check with the last job (estimated / planned path).</li>
+<li>Where: card "Counters" (picture 14).</li>
+<li>How: read it; "What it is and how to use it", at the bottom of the page, explains it.</li>
+</ul>
+<h4>Maintenance plan, Done and Edit plan</h4>
+<ul>
+<li>What: the list of what to service and when: state, item, interval, since last time and last done (for example lubricate the Z lead screws every 100 h powered). "Done" marks an item done; "Edit plan" edits the list.</li>
+<li>Where: card "Maintenance plan" (red rectangle on "Edit plan", picture 14).</li>
+<li>How: 1. Press "Done" on an item when you did it. 2. Press "Edit plan" to add, change or remove items.</li>
+<li>Watch out: "Done" resets the counter of the item.</li>
+</ul>
+<h3>Machine modes</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/15-machine-modes.png" alt="Machine modes"></p>
+<p>Picture 15: the three mode switches (red rectangles).</p>
+<h4>The machine uses this mode (3D printing, Laser, CNC)</h4>
+<ul>
+<li>What: choose which kinds of work the machine does. Only the modes you switch on get steps, macros and settings in the plugins; each card shows "On and ready" when its files exist. Switching a mode off never deletes its files. Stored in the machine profile, shared by every plugin and screen.</li>
+<li>Where: Machine modes, three cards with the switch "The machine uses this mode" (picture 15).</li>
+<li>How: press the switch of a mode.</li>
+<li>Watch out: it changes what every plugin shows.</li>
+</ul>
+<h3>History</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/16-calibration-history.png" alt="History"></p>
+<p>Picture 16: "Calibration history" with the filters, the table and "Compare the two ticked" (red rectangles).</p>
+<h4>Filter the history</h4>
+<ul>
+<li>What: Kind, State, Person and a date range ("No time limit" until you pick one), then "Filter".</li>
+<li>Where: top of History (red rectangle, picture 16).</li>
+</ul>
+<h4>Records, Open and Compare</h4>
+<ul>
+<li>What: every calibration is recorded with who and when; "Open" shows a record; tick two records of the same kind and press "Compare the two ticked" to compare them; restoring earlier values only prepares a plan that you review before applying. A snapshot of the offsets is not restored (a record that cannot be restored says why): the work systems are edited in the Workbench.</li>
+<li>Where: table and bottom button (red rectangles, picture 16).</li>
+<li>How: 1. Tick two records. 2. Press "Compare the two ticked".</li>
+</ul>
+<h3>Report</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMachine/main/img/17-printable-report.png" alt="Report"></p>
+<p>Picture 17: "Printable report".</p>
+<h4>Build and print the report</h4>
+<ul>
+<li>What: one page per calibration or the full machine status report with a signature line. Choose "Full machine status" or "One calibration", press "Build the report", then "Print / save as PDF" and use the browser.</li>
+<li>Where: Report (red rectangles, picture 17).</li>
+<li>How: 1. Choose the type. 2. Press "Build the report". 3. Press "Print / save as PDF".</li>
+<li>Watch out: it opens the browser print dialog; cancel it if you do not want to print.</li>
+</ul>
+<h2>4. Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>If wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probe index, touches</td>
+<td>Which probe and how many taps</td>
+<td>0, 10</td>
+<td>Wrong index measures nothing or the wrong sensor</td>
+</tr>
+<tr>
+<td>Mesh area, spacing, tolerance, taper</td>
+<td>Where and how densely the bed is measured</td>
+<td>region of the reachable bed</td>
+<td>An area outside the probe reach is clipped or rejected</td>
+</tr>
+<tr>
+<td>Software limits M208</td>
+<td>Travel allowed per axis</td>
+<td>from config.g</td>
+<td>Too large: crashes; too small: cannot reach the bed</td>
+</tr>
+<tr>
+<td>Maintenance plan</td>
+<td>Tasks and intervals</td>
+<td>built-in list</td>
+<td>Reminders lose meaning</td>
+</tr>
+<tr>
+<td>Modes</td>
+<td>Which modes the machine uses</td>
+<td>all three active</td>
+<td>A mode off hides its pages</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Roles</h2>
+<p>Looking is for every role. Running procedures needs Operator or higher; limits and motion parameters need Administrator; every configuration write needs a plan, a preview and creates a backup (<code>machine_config</code> plan/apply). Without users everybody is admin.</p>
+<h2>6. API operations used</h2>
+<p><code>machine.*</code> family (probe, level, mesh, history, offsets, limits, motion tuning, maintenance, config plan/apply <code>machine.config.apply</code>, <code>machine.try</code>, <code>machine.mark_cross</code>), <code>workarea.release</code>, <code>profile.get/set</code>, <code>capabilities.get</code>, <code>preflight.run</code>. Closed G-code allow-list in the service (<code>machine_gcode.py</code>). Reference: <code>WorkshopService/docs/api/README.md</code>.</p>
+<h2>7. Troubleshooting</h2>
+<ol>
+<li>"Axes not homed": home the axes from DWC first.</li>
+<li>"No mesh active": run a mesh or load one; not an error.</li>
+<li>A section says "not supported": the kinematics or board capability is missing (see <code>capabilities.get</code>).</li>
+<li>Plan conflict ("a SD file changed"): read the three-column table and continue only if you accept the current state.</li>
+<li>A stop in a procedure ends at the current step; it is not the emergency stop.</li>
+</ol>
+<p>&lt;!-- permissions:start --&gt;</p>
+<h2>Permissions and what it changes</h2>
+<p>Risk: <strong>Medium-high (moves the machine, fires a low-power laser for the offsets)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
+<p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
+<p><strong>Depends on:</strong> <code>WorkshopService</code> (install it first, uninstall it last).</p>
+<p><strong>Files it writes:</strong></p>
+<ul>
+<li><code>0:/sys/workshop/config/machine.json</code> (the machine profile, with a <code>.bak</code>)</li>
+<li>calibration records and maintenance counters (<code>machine-calibration</code>, <code>machine-maintenance</code> in the settings store)</li>
+<li><code>config.g</code>, <code>bed.g</code> and the probe offset only through a plan with preview, a snapshot and a <code>.bak-&lt;stamp&gt;</code> copy</li>
+</ul>
+<p><strong>Safety notes:</strong></p>
+<ul>
+<li>Only a closed list of G-code kinds can be tried or written (<code>machine_gcode.py</code>); every trial reverts by itself after its time.</li>
+</ul>
+<p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
+<p>&lt;!-- permissions:end --&gt;</p>
+<h2>8. Limits</h2>
+<p>Duet 3 + Pi; straight-axis kinematics (Cartesian, CoreXY and variants); the camera verification depends on a Vision measure operation that does not exist yet; real answers of G30/G32/G29/M671 are still partly simulated in tests.</p>
+</div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div><div class="v-col v-col--cols-lg-4 order--1 order-lg-2 v-col--cols-12 order-1" style="" data-v-7a8c307b=""><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-title text-subtitle-1 font-weight-bold pt-4 px-4" style="" data-v-7a8c307b="">Details</div><div class="v-list v-theme--light bg-transparent v-list--density-compact v-list--one-line px-1" style="" tabindex="0" role="list" data-v-7a8c307b=""><!--[--><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">37 downloads</div><div class="v-list-item-subtitle" style="">0 this week</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M5.5,10.25L7,14H4L5.5,10.25M18.5,10.25L20,14H17L18.5,10.25Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">GPL-3.0-or-later</div><div class="v-list-item-subtitle" style="">Licence</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">2026-12-01</div><div class="v-list-item-subtitle" style="">Listed since</div><!----></div><!----></div><!--]--></div><div class="v-card-text pt-2" style="" data-v-7a8c307b=""><!--[--><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->machine<!--]--></div><!----><!----></span><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->calibration<!--]--></div><!----><!----></span><!--]--></div><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" data-v-7a8c307b=""><div class="v-card-text d-flex flex-column ga-2" style="" data-v-7a8c307b=""><a href="https://github.com/jhonf441/WorkshopMachine" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Source code<!--]--><!--]--></span><!----><!----></a><a href="https://github.com/jhonf441/WorkshopMachine" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" rel="nofollow" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Homepage<!--]--><!--]--></span><!----><!----></a><!----><a href="https://github.com/Duet3D/PluginRepository/issues/new?assignees=chrishamm&amp;labels=abuse-report&amp;template=PluginReport.yml&amp;title=%5BPluginReport%5D%3A+WorkshopMachine&amp;PluginID=WorkshopMachine" class="v-btn v-btn--block v-theme--light text-error v-btn--density-default v-btn--size-default v-btn--variant-outlined" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13 13H11V7H13M11 15H13V17H11M15.73 3H8.27L3 8.27V15.73L8.27 21H15.73L21 15.73V8.27L15.73 3Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Report this plugin<!--]--><!--]--></span><!----><!----></a></div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div></div></div><!--]--></main><footer class="v-footer v-theme--light justify-center text-caption text-medium-emphasis" style="height:auto;" data-v-9fd9280d=""> Listed plugins are made and maintained by third parties. <a href="https://github.com/Duet3D/PluginRepository" target="_blank" class="ml-1" data-v-9fd9280d="">Duet3D Plugin Repository</a><span class="ml-1" data-v-9fd9280d="">(34 plugins, updated 2026-12-01, site v1.0.0)</span></footer><!--]--></div></div></div>
+	
+
+</body></html>

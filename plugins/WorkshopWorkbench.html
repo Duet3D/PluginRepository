@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Work table: bed map, zones, materials, cut editor, cut by parts">
+		<link rel="icon" href="https://avatars.githubusercontent.com/u/59487011">
+		<title>Workbench - Duet3D Plugin Repository</title>
+		<script type="module" crossorigin="" src="/assets/app-DADbcsX6.js"></script>
+		<link rel="stylesheet" crossorigin="" href="/assets/app-WpILmQF1.css">
+	<link rel="modulepreload" crossorigin="" href="/assets/PluginPage-BYtwH-sp.js"><link rel="stylesheet" href="/assets/PluginPage-DqxIC8rx.css"><link rel="modulepreload" crossorigin="" href="/assets/DisclaimerAlert-Cj1OEU0n.js"></head>
+	<body><style id="vuetify-theme-stylesheet">@layer vuetify-utilities {
+  @layer theme-base {
+  :root {
+    color-scheme: light;
+  }
+  :root {
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--light {
+    color-scheme: light;
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--dark {
+    color-scheme: dark;
+    --v-theme-background: 18,18,18;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 33,33,33;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 204,191,214;
+    --v-theme-surface-bright-overlay-multiplier: 2;
+    --v-theme-surface-light: 66,66,66;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 200,200,200;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 0,0,0;
+    --v-theme-primary: 33,150,243;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 39,124,193;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 84,182,178;
+    --v-theme-secondary-overlay-multiplier: 2;
+    --v-theme-secondary-darken-1: 72,169,166;
+    --v-theme-secondary-darken-1-overlay-multiplier: 2;
+    --v-theme-error: 207,102,121;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 2;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 2;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 255,255,255;
+    --v-theme-on-surface: 255,255,255;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 255, 255, 255;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.7;
+    --v-disabled-opacity: 0.5;
+    --v-idle-opacity: 0.1;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.16;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 66, 66, 66;
+    --v-theme-on-kbd: 255, 255, 255;
+    --v-theme-code: 52, 52, 52;
+    --v-theme-on-code: 204, 204, 204;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: white;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 20%;
+  }
+  }
+  @layer theme-background {
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background));
+      color: rgb(var(--v-theme-on-background));
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface));
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright));
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light));
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant));
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary));
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1));
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary));
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1));
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error));
+      color: rgb(var(--v-theme-on-error));
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info));
+      color: rgb(var(--v-theme-on-info));
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success));
+      color: rgb(var(--v-theme-on-success));
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning));
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+  @layer theme-foreground {
+    .text-background {
+      color: rgb(var(--v-theme-background));
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface));
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright));
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light));
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant));
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary));
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1));
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary));
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1));
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error));
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info));
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success));
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning));
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background));
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error));
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info));
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success));
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+
+}</style>
+		<div id="app" data-server-rendered="true"><div class="v-application v-theme--light v-layout v-layout--full-height v-locale--is-ltr" style="" data-v-9fd9280d=""><div class="v-application__wrap"><!--[--><header class="v-toolbar v-toolbar--collapse-start v-toolbar--density-comfortable bg-primary v-theme--light v-locale--is-ltr v-app-bar" style="top:0px;z-index:1000;transform:translateY(0px);position:fixed;left:0px;width:calc(100% - 0px - 0px);transition:none !important;" data-v-9fd9280d=""><!----><!--[--><div class="v-toolbar__content" style="height:56px;"><div class="v-toolbar__prepend"><!--[--><i class="v-icon notranslate v-theme--light v-icon--size-default ml-2" style="" aria-hidden="true" data-v-9fd9280d=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.5,11H19V7C19,5.89 18.1,5 17,5H13V3.5A2.5,2.5 0 0,0 10.5,1A2.5,2.5 0 0,0 8,3.5V5H4A2,2 0 0,0 2,7V10.8H3.5C5,10.8 6.2,12 6.2,13.5C6.2,15 5,16.2 3.5,16.2H2V20A2,2 0 0,0 4,22H7.8V20.5C7.8,19 9,17.8 10.5,17.8C12,17.8 13.2,19 13.2,20.5V22H17A2,2 0 0,0 19,20V16H20.5A2.5,2.5 0 0,0 23,13.5A2.5,2.5 0 0,0 20.5,11Z"></path></svg></i><!--]--></div><!----><!--[--><div class="v-toolbar-title v-app-bar-title" style="" data-v-9fd9280d=""><div class="v-toolbar-title__placeholder"><!----><!--[--><a href="/" class="title-link" data-v-9fd9280d=""><span class="d-none d-md-inline" data-v-9fd9280d="">Duet3D Plugin Repository</span><span class="d-md-none" data-v-9fd9280d="">Plugins</span></a><!--]--></div></div><div class="v-input v-input--horizontal v-input--center-affix v-input--indent-details v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-text-field v-select v-select--single v-select--selected line-select mr-3" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-field v-field--active v-field--appended v-field--center-affix v-field--dirty v-field--flat v-field--prepended v-field--no-label v-field--variant-solo-filled v-theme--light v-locale--is-ltr" style="" role="combobox"><div class="v-field__overlay"></div><div class="v-field__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><div class="v-field__prepend-inner"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M6,4H18V5H21V7H18V9H21V11H18V13H21V15H18V17H21V19H18V20H6V19H3V17H6V15H3V13H6V11H3V9H6V7H3V5H6V4M11,15V18H12V15H11M13,15V18H14V15H13M15,15V18H16V15H15Z"></path></svg></i></div><div class="v-field__field" data-no-activator=""><!----><!----><!--[--><!--[--><!----><div class="v-field__input" data-no-activator=""><!--[--><!--[--><!--[--><input type="hidden" value="3.7"><!--]--><!--[--><!----><!----><!--]--><!--[--><div class="v-select__selection"><span class="v-select__selection-text">v3.7<!----></span></div><!--]--><!--]--><!--]--><input value="v3.7" size="1" role="combobox" type="text" aria-labelledby="input-v-3-label" id="input-v-3" inputmode="none" aria-expanded="false" aria-controls="menu-v-1" aria-label="Firmware version"></div><!----><!--]--><!--]--></div><!----><div class="v-field__append-inner"><!--[--><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default v-select__menu-icon" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7,10L12,15L17,10H7Z"></path></svg></i><!----><!--]--><!--]--></div><div class="v-field__outline" style=""><!----><!----></div></div><!--]--></div><!----><!----></div><div class="v-input v-input--horizontal v-input--center-affix v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-switch v-switch--inset v-switch--size-default standalone-switch mr-2" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-selection-control v-selection-control--density-compact" style=""><div class="v-selection-control__wrapper" style=""><!--[--><div class="v-switch__track" style=""><!----><!----></div><!--]--><div class="v-selection-control__input"><!--[--><!--[--><input id="switch-v-6" aria-disabled="false" type="checkbox" value="true" indeterminate="false" title="Hide plugins that need an SBC"><div class="v-switch__thumb" style=""><!----></div><!--]--><!--]--></div></div><label class="v-label v-label--clickable" style="" for="switch-v-6"><!----><!--[--><!--[--><span class="d-none d-sm-inline" data-v-9fd9280d="">Standalone mode only</span><span class="d-sm-none" data-v-9fd9280d="">Standalone</span><!--]--><!--]--></label></div><!--]--></div><!----><!----></div><!--[--><!--[--><button type="button" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="" aria-haspopup="menu" aria-expanded="false" aria-controls="v-menu-v-9" aria-owns="v-menu-v-9" aria-label="Guides" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 21.5C10.65 20.65 8.2 20 6.5 20C4.85 20 3.15 20.3 1.75 21.05C1.65 21.1 1.6 21.1 1.5 21.1C1.25 21.1 1 20.85 1 20.6V6C1.6 5.55 2.25 5.25 3 5C4.11 4.65 5.33 4.5 6.5 4.5C8.45 4.5 10.55 4.9 12 6C13.45 4.9 15.55 4.5 17.5 4.5C18.67 4.5 19.89 4.65 21 5C21.75 5.25 22.4 5.55 23 6V20.6C23 20.85 22.75 21.1 22.5 21.1C22.4 21.1 22.35 21.1 22.25 21.05C20.85 20.3 19.15 20 17.5 20C15.8 20 13.35 20.65 12 21.5M12 8V19.5C13.35 18.65 15.8 18 17.5 18C18.7 18 19.9 18.15 21 18.5V7C19.9 6.65 18.7 6.5 17.5 6.5C15.8 6.5 13.35 7.15 12 8M13 11.5C14.11 10.82 15.6 10.5 17.5 10.5C18.41 10.5 19.26 10.59 20 10.78V9.23C19.13 9.08 18.29 9 17.5 9C15.73 9 14.23 9.28 13 9.84V11.5M17.5 11.67C15.79 11.67 14.29 11.93 13 12.46V14.15C14.11 13.5 15.6 13.16 17.5 13.16C18.54 13.16 19.38 13.24 20 13.4V11.9C19.13 11.74 18.29 11.67 17.5 11.67M20 14.57C19.13 14.41 18.29 14.33 17.5 14.33C15.67 14.33 14.17 14.6 13 15.13V16.82C14.11 16.16 15.6 15.83 17.5 15.83C18.54 15.83 19.38 15.91 20 16.07V14.57Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[--><span class="d-none d-md-inline" data-v-9fd9280d="">Guides</span><!--]--><!--]--></span><!----><!----></button><!--]--><!----><!--]--><a href="https://forum.duet3d.com" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="Forum" title="Forum" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17,12V3A1,1 0 0,0 16,2H3A1,1 0 0,0 2,3V17L6,13H16A1,1 0 0,0 17,12M21,6H19V15H6V17A1,1 0 0,0 7,18H18L22,22V7A1,1 0 0,0 21,6Z"></path></svg></i></span><!----><!----></a><a href="https://github.com/Duet3D/PluginRepository" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="GitHub" title="GitHub" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><!----><!----></a><!--]--><!----></div><!--]--><!--[--><!----><!--]--></header><main class="v-main" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:56px;--v-layout-bottom:0px;transition:none !important;" data-v-9fd9280d=""><!--[--><div class="v-container v-locale--is-ltr" style="" data-v-7a8c307b=""><div class="d-flex align-center flex-wrap ga-2 mb-1" data-v-7a8c307b=""><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-text" style="" aria-label="Back" title="Back" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"></path></svg></i></span><!----><!----></button><div class="v-avatar v-theme--light v-avatar--density-default v-avatar--variant-flat" style="width:40px;height:40px;" data-v-7a8c307b=""><div class="v-responsive v-img v-img--booting" style=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div><h1 class="text-h4" data-v-7a8c307b="">Workbench</h1><span class="v-chip v-chip--label v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->Third-party<!--]--></div><!----><!----></span><div class="v-spacer" style="" data-v-7a8c307b=""></div><!----></div><p class="text-medium-emphasis mb-4" data-v-7a8c307b="">Work table: bed map, zones, materials, cut editor, cut by parts · by <a href="/authors/jhonf441" class="" data-v-7a8c307b="">jhonf441</a></p><div class="v-alert v-theme--light text-warning v-alert--density-compact v-alert--variant-tonal mb-4" style="" role="alert" data-v-7a8c307b=""><!--[--><!----><span class="v-alert__underlay"></span><!--]--><!----><!----><div class="v-alert__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"></path></svg></i></div><div class="v-alert__content"><!----><!----><!--[--><!--[--> This plugin is made and maintained by a third party. Duet3D does not test, endorse or support it. Install it at your own risk. <!--]--><!--]--></div><!----><div class="v-alert__close"><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-x-small v-btn--variant-text" style="" aria-label="Close"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"></path></svg></i></span><!----><!----></button><!----></div></div><div class="v-row v-row--density-default" style="" data-v-7a8c307b=""><div class="v-col v-col--cols-lg-8 order--2 order-lg-1 v-col--cols-12 order-2" style="" data-v-7a8c307b=""><div class="v-btn-group v-btn-group--horizontal v-btn-group--divided v-btn-group--size-default v-theme--light v-btn-group--density-comfortable v-btn-toggle v-btn-toggle--has-color mb-4" style="" data-v-7a8c307b=""><!--[--><button type="button" class="v-btn v-btn--active v-btn--flat v-theme--light text-primary v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="overview" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,3C3.89,3 3,3.89 3,5V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.11,3 19,3H5M5,5H19V19H5V5M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Overview<!--]--><!--]--></span><!----><!----></button><button type="button" class="v-btn v-btn--flat v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="downloads" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Downloads (0)<!--]--><!--]--></span><!----><!----></button><!--]--></div><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-text readme pa-6" style="" data-v-7a8c307b=""><h1>WorkshopWorkbench (Work table)</h1>
+<p>&lt;!-- notice:start --&gt;</p>
+<blockquote>
+<p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopWorkbench/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
+</blockquote>
+<blockquote>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
+&lt;!-- notice:end --&gt;</p>
+</blockquote>
+<p>Page <code>/Plugins/Workbench</code> ("Workbench"). Place the job on the bed, set origin and height, follow the cut on a live map and prepare, design and run work: work zones (G54...), materials, cut area, a cut editor with layers, CNC toolpaths with passes by depth, cutting a large design in parts, simulation, the running job and interrupted jobs that can be resumed step by step.</p>
+<p>Version documented: 2.26.x on DWC 3.6.3 (hand-written JS plugin in <code>src/</code>).</p>
+<h2>1. Requirements</h2>
+<ol>
+<li>WorkshopService running (API, zones, live job state). 2. Machine modes defined (Laser and CNC are served here; FFF has its own page, Printing; the modes follow the Machine plugin). 3. Optional: Camera and Vision for the camera layer and "find center".</li>
+</ol>
+<h2>2. Install</h2>
+<ol>
+<li>Install WorkshopService. 2. DWC &gt; Settings &gt; Plugins &gt; Install <code>WorkshopWorkbench-&lt;ver&gt;.zip</code>; Start. Reload DWC. 3. Open <em>Plugins &gt; Workbench</em> (also reachable from the side bar). 4. Verify: the bed map draws the cut area (dashed red rectangle), the status bar shows mode, zone (G55 here) and head position.</li>
+</ol>
+<h2>3. Functions</h2>
+<p>The page is "Workbench" (side menu: Plugins &gt; Workbench). It has a top status bar, a left side bar of tools in two groups ("Work zone": Prepare, Zones, Materials, Work area, Find centre; "Design and cut": Cut editor, CNC toolpaths (CNC mode only), Cut in parts, Simulate job, Job in progress, Interrupted), the bed map in the centre with its toolbar, and at the right the "Inspector" of the chosen tool with a folded "How to use" help. The side bar shows names, or icons only when collapsed with the double arrow. Red rectangles mark the control described.</p>
+<h3>Top status bar</h3>
+<h4>Mode, state, zone, head position and lock</h4>
+<ul>
+<li>What: the current mode chip (Laser), the machine state ("Free"), the active zone, the head position X Y Z and, when it applies, a lock chip ("Locked: machine off") that disables the tools that move the machine.</li>
+<li>Where: right side of the page header (picture 2, top).</li>
+<li>How: read only.</li>
+</ul>
+<h4>Pause, Resume and Cancel of the job</h4>
+<ul>
+<li>What: buttons next to the state while a file job runs. Printing: Pause. Paused: Resume and Cancel (double tap: the first tap asks, the second cancels). While it is pausing or resuming, and for a live job (a program through the bridge, which has its controls in the Jog bar), no button is offered.</li>
+<li>Where: right side of the page header, next to the machine state.</li>
+<li>How: to cancel a job that is printing, pause it first and then cancel it. RRF refuses to cancel a job that is printing, so Cancel is never offered before the pause (the Job control card of 3D Printing follows the same rule).</li>
+</ul>
+<h4>Commands button</h4>
+<ul>
+<li>What: a button labelled "Commands" in the header.</li>
+<li>Where: top right of the page header (red rectangle, picture 2).</li>
+<li>How: press it to open the commands of the page.</li>
+<li>Watch out: ; its content is not described here.</li>
+</ul>
+<h3>Bed map</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/01-bed-map-and-toolbar.png" alt="Bed map"></p>
+<p>Picture 1: the bed map with the Interrupted inspector (right) and the toolbar under the map (red rectangle on the toolbar).</p>
+<h4>Bed map and cutting area</h4>
+<ul>
+<li>What: the bed with its limits (here X -12..620, Y 0..523) and the dashed red "Area Laser (active)" with its corner coordinates. It shows the chosen zone, its Z point (magenta diamond "Measure focus"), the head and the job or design being prepared. A mini-map sits in a corner.</li>
+<li>Where: centre of the page (picture 1).</li>
+<li>How: drag to move the view, use the wheel or the zoom buttons to zoom.</li>
+</ul>
+<h4>Map toolbar</h4>
+<ul>
+<li>What: under the map: eye (show or hide layers), pin (points), ruler (measure), magnet (snap), camera, move, fullscreen of the map; zoom - and +, image; layers, settings and page fullscreen at the right. The footer shows the laser position and the zoom ("Laser X25.46 Y321.33 | Zoom x1").</li>
+<li>Where: bar under the map (red rectangle, picture 1).</li>
+<li>How: press a button to turn that tool on or off; hover it for its name.</li>
+<li>Watch out: the camera and move tools can send the machine somewhere; they ask before moving.</li>
+</ul>
+<h4>Clamps (screws, stops)</h4>
+<ul>
+<li>What: markers for the things that must not be touched: a clamp, a screw or a stop on the bed. Each one is a red rectangle on the map. With clamps on, the page warns when a work zone, the Cut editor design or a running job passes over one, and when the Z point would measure a clamp instead of the material. Clamps are off by default (they hide nothing and warn about nothing until you turn them on).</li>
+<li>Where: map toolbar &gt; Layers &gt; "Clamps (CNC)" &gt; "Use clamps: NO / YES". Once on, the layer "Clamps" gets its own eye button. They are stored per machine in <code>0:/sys/workshop/config/clamps.json</code>.</li>
+<li>How: 1) Layers &gt; "Use clamps: YES". 2) Tap a point on the map and choose "Mark clamp here": a red 30 x 20 mm rectangle appears centred there. 3) Tap the rectangle to set its name, position, size and height (how far it stands above the material), or to delete it. 4) A path that goes over a clamp turns it brighter red and the job list shows "Shape(s) go over a clamp".</li>
+<li>Watch out: turning "Use clamps" on draws nothing by itself: the screen shows "No clamps marked yet" until you mark one. Turning it off hides them and silences every warning but does not delete them. The CNC toolpaths always check every clamp of <code>clamps.json</code>, on or off (a cutter hits a clamp the map hides); with no clamps marked they say the clamps were not checked.</li>
+</ul>
+<h3>Work zone</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/02-prepare-steps.png" alt="Prepare"></p>
+<p>Picture 2: "Prepare a job": the six step chips (red rectangle).</p>
+<h4>Prepare a job (six steps)</h4>
+<ul>
+<li>What: follows the steps in order, each one marks itself done: 1 Machine ready (all axes homed and the machine free, with what is missing and a "Home" button), 2 Zone, 3 Material, 4 Measure and focus (with the probe, or with a sheet of paper when the machine has none), 5 Check with the pointer, 6 Ready to cut. The steps that move the machine ask for a second tap. The map shows the chosen zone, its Z point and the head.</li>
+<li>Where: Prepare (picture 2).</li>
+<li>How: 1. Do step 1 first. 2. Continue down the list. 3. Press the button of each step.</li>
+<li>Watch out: "Home", "Measure" and "Check with the pointer" MOVE the machine.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/03-zones-active-zone.png" alt="Zones"></p>
+<p>Picture 3: Zones: tabs "Active zone", "All zones", "Positions" and the menu "Change to..." (red rectangles).</p>
+<h4>Active zone and Change to...</h4>
+<ul>
+<li>What: shows the active zone (the zone name is blurred), its origin and homing state, and the menu "Change to..." to pick another zone. Zones are files <code>p&lt;N&gt;.g</code> in <code>sys/workshop/zones</code>.</li>
+<li>Where: Zones &gt; "Active zone" (picture 3).</li>
+<li>How: open "Change to..." and choose the zone.</li>
+<li>Watch out: changing the zone changes the origin of the next job.</li>
+</ul>
+<h4>Height and focus</h4>
+<ul>
+<li>What: the material of the zone and the focus height (mm above the surface); for a laser the probe the machine declares measures the surface of the material at the Z point and the laser ends up at the focus height above it (a machine without a probe uses a sheet of paper, see "Probe, Z zero and the focus geometry"). A zone without a zone file needs one created with Edit / New zone to pick its measuring point. The thickness rule compares the material thickness with what the probe measures.</li>
+<li>Where: card "Height and focus" under the zone (picture 3).</li>
+<li>How: choose the material and type the focus height.</li>
+<li>Watch out: wrong focus height spoils the cut. Technician role.</li>
+</ul>
+<h4>Origin and zero</h4>
+<ul>
+<li>What: X0 Y0 is where the pointer falls; the button "Go to X0 Y0 (pointer)" moves the machine there.</li>
+<li>Where: card "Origin and zero" (scroll the inspector down).</li>
+<li>How: press the button.</li>
+<li>Watch out: it moves the machine; not pressed.</li>
+</ul>
+<h4>All zones and Positions</h4>
+<ul>
+<li>What: the list of all zones (to choose, edit or create) and the saved positions.</li>
+<li>Where: tabs "All zones" and "Positions" (red rectangle, picture 3).</li>
+<li>How: press a tab.</li>
+</ul>
+<h4>Probe, Z zero and the focus geometry</h4>
+<ul>
+<li>
+<p>What: the Workbench does not assume a BLTouch. The machine declares its probe (<code>M558 P</code> in <code>config.g</code>, read from the object model as <code>sensors.probes[0].type</code>) and every step of the page and every macro asks that:</p>
+<table>
+<thead>
+<tr>
+<th>Probe (type)</th>
+<th>Servo pin</th>
+<th>How the surface is measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLTouch (9)</td>
+<td>yes: before moving, the alarm is cleared and the pin is stowed</td>
+<td><code>G30</code></td>
+</tr>
+<tr>
+<td>switch (5), piezo or unfiltered switch (8), analog (1, 2, 3), Z motor stall (10), scanning probe (11)</td>
+<td>no: it gets no <code>M280</code>, <code>M401</code> or <code>M402</code></td>
+<td><code>G30</code></td>
+</tr>
+<tr>
+<td>none, or manual (0)</td>
+<td>no</td>
+<td>the paper</td>
+</tr>
+</tbody>
+</table>
+<p>The probe is named in the texts (for example "the probe (switch)"); the pin badge and the "Stow pin" button only appear with a BLTouch. Without a probe that can touch the surface, "Measure and focus", "Focus here" and "Probe Z here" give way to the paper: "Go to the Z point" takes the tool there, you lower it with the Jog until it just drags a sheet of paper, and "Z0 with paper" (double tap) makes that surface Z0 and rises to the focus height. "Focus here (paper)" does the same where the head is.</p>
+</li>
+<li>
+<p>Where: the cards "Height and focus", "Advanced" and step 4 of Prepare. In the macros: <code>zmeasure.g</code> measures the surface under the probe by its type and is what <code>laserfocus.g</code>, <code>focushere.g</code> and <code>zprobepoint.g</code> call instead of a bare <code>G30</code>; with no probe it stops before touching anything. The macros that move the servo (<code>laserfocus.g</code>, <code>focushere.g</code>, <code>zprobepoint.g</code>, <code>zcal-goto.g</code>, <code>zcal-probe.g</code>, <code>zcal-szp.g</code>, <code>focusref.g</code>, <code>zmeasure.g</code>) send the servo commands only when the probe is type 9.</p>
+</li>
+<li>
+<p>How: nothing to set; plug in the probe and declare it with <code>M558</code>. The Z calibration profile is <code>0:/sys/workshop/config/zcal.json</code> (written by Machine &gt; Height, read here, one entry per mode): <code>{"version": 1, "paper": 0.1, "modes": {"Laser": {"general": {"method": "bltouch", "setting": 0}, "k0": {"p": 500, "x": 0, "y": 0, "z": 2.467, "date": "2026-10-22"}}}}</code>. <code>paper</code> is the thickness of the sheet in mm; <code>method</code> is how the height is measured ("bltouch" means the probe the machine declares, whatever its type; "paper"; "szp" for the scanning probe of a printer); <code>k0</code> holds the offsets of the probe (<code>x</code>, <code>y</code>) and its trigger height (<code>z</code>, the <code>G31</code> of the mode); <code>setting</code> is the fine adjustment in mm. The focus geometry is <code>0:/sys/workshop/config/focus.json</code> (<code>geometry.focusBelowBoxEdge</code> and <code>geometry.boxEdgeAboveReference</code>, in mm, measured with <code>focusref.g</code>) and its twin <code>0:/sys/workshop/config/focus.g</code> with the same two numbers, which is what <code>focusrule.g</code> loads (RRF cannot read JSON). Both files come from the examples of the plugin (copied once, never over an existing file). The service keeps <code>focus.g</code> equal to the settings store <code>focus</code> (<code>focus.json</code>): it rewrites it whenever the store is saved through the API and creates it at start when it is missing, but never replaces a <code>focus.g</code> that exists behind your back; if you edit one file by hand, keep them equal, the card warns when they differ or <code>focus.g</code> is missing. The focus height of a macro (<code>laserfocus.g</code>, <code>focusrule.g</code>, <code>focushere.g</code>) must be between 0.3 and 60 mm: outside it the macro stops with a message before anything moves.</p>
+</li>
+<li>
+<p>Watch out: the numbers of the examples are those of the reference laser (tab 8.0, edge 0.533); another laser needs its own. Not available yet: the touch plate method (<code>G38.2</code> against a conductive plate on the material) is not shipped, because a wrong plate thickness or a plate that does not conduct drives the tool into the material and it has no safe stop without a machine to test it on. Without a probe the material macros that call <code>laserfocus.g</code> stop at the measuring line: set Z0 with the paper in Prepare first.</p>
+</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/04-materials.png" alt="Materials"></p>
+<p>Picture 4: Materials: "New (Laser)", "New (CNC)" and "Import from the macros" (red rectangles).</p>
+<h4>Materials table</h4>
+<ul>
+<li>What: the material list: material, mode, thickness, focus (inside / safe height; for example MDF 3 mm: at the surface H 7.5; MDF 6 mm: 2.5 mm inside) and the cut and engrave powers, with the zones that use it and an "Edit" button per row. Each zone can have its material; the thickness is compared with what the probe measures and the machine asks before going on if they differ. The powers can be used in the layers of the Cut editor. Focus rule used: H = tab - edge - lever(thickness), where tab and edge are the geometry of the laser in <code>focus.json</code> (8.0 and 0.533 on the reference laser).</li>
+<li>Where: Materials (picture 4).</li>
+<li>How: press "Edit" on a row.</li>
+</ul>
+<h4>New material and Import from the macros</h4>
+<ul>
+<li>What: "New (Laser)" and "New (CNC)" create a material for that mode; "Import from the macros" reads the materials from the existing macros.</li>
+<li>Where: top of Materials (red rectangles, picture 4).</li>
+<li>How: 1. Press the button. 2. Fill the fields. 3. Save, or cancel.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/05-work-area.png" alt="Work area"></p>
+<p>Picture 5: "Cutting area" per mode.</p>
+<h4>Cutting area per mode</h4>
+<ul>
+<li>What: the part of the bed you can work on in each mode (bed coordinates where the pointer lands), used by the zones (validation), Frame, the mesh and the zone warnings. Laser: active, 590 x 510 mm, X 20..610 Y 0..510. CNC: not measured.</li>
+<li>Where: Work area (picture 5).</li>
+<li>How: read it. The area is measured and changed in the Machine plugin; this page only shows it.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/06-find-centre.png" alt="Find centre"></p>
+<p>Picture 6: Find centre: the three measurement types (red rectangle).</p>
+<h4>Find centre (hole, rectangle, two points)</h4>
+<ul>
+<li>What: measures an existing hole or part to know its centre and size, so you can go there or centre a cut on it. Choose "Hole or round part" (centre and diameter, 3 points), "Rectangular part" (centre, size and rotation) or "Between two points". The camera or the pointer find the points.</li>
+<li>Where: Find centre (picture 6).</li>
+<li>How: 1. Choose the type. 2. Follow the numbered points on the map.</li>
+<li>Watch out: it needs the camera or the pointer and may move the head.</li>
+</ul>
+<h3>Design and cut</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/07-laser-editor.png" alt="Cut editor"></p>
+<p>Picture 7: the Cut editor: tool palette on the map (red rectangle), "Show cut order" and "+ Layer".</p>
+<h4>Drawing tools</h4>
+<ul>
+<li>What: draw or import a design: select, line, polyline, rectangle, node edit and import file; Undo, Redo and Paste buttons; the list "Drawing" with the number of shapes and the SELECTION buttons "Multiple" and "All".</li>
+<li>Where: the palette at the left of the map and the card "Cut editor" in the inspector (picture 7).</li>
+<li>How: 1. Choose a tool. 2. Draw on the map. 3. Use Undo / Redo.</li>
+<li>Watch out: the origin cannot be saved outside the cut area. The picture shows a sample drawing (a circle and a square).</li>
+</ul>
+<h4>Layers and cut order</h4>
+<ul>
+<li>What: "Layers" are cut from top to bottom; each has colour, power %, speed (mm/min) and passes; "+ Layer" adds one; "Show cut order" draws the order on the map. New shapes go to the active layer (blue border).</li>
+<li>Where: card "Layers" (red rectangles, picture 7).</li>
+<li>How: press "+ Layer", set power, speed and passes; press "Show cut order" to check.</li>
+</ul>
+<h4>Cut the design</h4>
+<ul>
+<li>What: below the layers, the buttons to send the design to the machine.</li>
+<li>Where: bottom of the inspector (scroll down; not in the picture).</li>
+<li>How: 1. Finish the Prepare steps. 2. Review the layers. 3. Press the cut button and confirm.</li>
+<li>Watch out: starting a cut FIRES THE LASER and moves the machine: Wear the protective glasses and keep the lid closed.</li>
+</ul>
+<h4>Laser cut guard: cutguard.g</h4>
+<ul>
+<li>What: every file the page generates for a laser cut (the Cut editor, and the marks and the parts of Cut in parts) starts with <code>M98 P"0:/sys/workshop/macros/guard/cutguard.g" S&lt;power&gt;</code>: if the machine is not in Laser mode (the selected mode or the firmware mode set by M452), X or Y is not homed or the power is outside 1 to 100 %, the macro aborts and the whole job is cancelled before the laser turns on. The guard also asks WHO started the job: the file can be launched from DWC (Files, Jobs, <code>M32</code> by hand) without the checks the CUT button makes (zone, material, focus, work area, clamps, the laser safety list), so right before it sends the file the page arms ONE launch with <code>jobarm.g</code> (kind <code>Laser</code>, a permission valid for 30 s) and <code>cutguard.g</code> asks for it first and uses it up.</li>
+<li>Where: CUT of the Cut editor and the steps of Cut in parts; <code>sys/workshop/macros/guard/cutguard.g</code> and <code>jobarm.g</code> on the machine (installed with the plugin).</li>
+<li>How: tick the safety list and press CUT as always; there is nothing else to do. If the job cancels itself at once, read the message of the macro (it names what is not right) and fix it.</li>
+<li>Watch out: launching the file from anywhere else (DWC Files or Jobs, "Start this job" of Simulate job, <code>M32</code> by hand, a second start of the same file) cancels the job at its first line, before the laser, and DWC shows the error "Cut: this file was not started from the Workbench page. Press CUT in Workbench &gt; Simple cuts (it checks the zone, the focus, the area and the safety list). The laser was not turned on." (in Spanish when DWC is in Spanish); if more than 30 s pass between CUT and the job beginning, the error is "Cut: the CUT of the Workbench page expired (30 s) before the file began. Press CUT again." In both cases press CUT again on the card. If the card says "The start could not be armed", <code>jobarm.g</code> is missing on the machine: reinstall the Workbench plugin so it is in <code>0:/sys/workshop/macros/</code>. The permission stops a launch by mistake; it is not a lock against someone who runs <code>jobarm.g</code> by hand. A file that the page did not make (LightBurn, CAM) carries no guard and starts from DWC as always.</li>
+</ul>
+<h4>CNC toolpaths (CNC mode)</h4>
+<ul>
+<li>What: draws simple shapes (line, rectangle, circle, pocket) and writes a G-code file that cuts them in passes by depth. The tool is offered only in CNC mode and needs the technician role. All values are in mm; Z0 is the top of the material and X Y are bed coordinates. The card has: Design (name, new, save, delete; the designs are kept in <code>0:/sys/workshop/data/cnc-designs.json</code>, the one being edited also as a draft in the browser), Tool and material (material, cutter diameter, feed, plunge, spindle rpm, step down, safe Z, approach Z, stepover, file units, direction, "Spindle by hand"; what you type in the tool fields wins over the CNC material), Shapes (add one, "Place on the map", its depth and where the cutter goes: on the line, inside or outside), "Preview by depth" (level by level on the map, with the number of passes, mm of cutting and an estimated time) and File.</li>
+<li>Where: Design and cut &gt; CNC toolpaths (side bar, CNC mode only).</li>
+<li>How: 1. Choose the material and fill the cutter diameter. 2. Add the shapes and place them on the map. 3. Fix every red line the card shows. 4. Press "Create file": it writes <code>0:/gcodes/cnc-&lt;design&gt;.gcode</code> and moves nothing. 5. Tick the CNC safety list and press "Start" (two taps).</li>
+<li>What it checks before it lets you create the file: every depth is above 0, within the material and within the Z travel; the step down, feed, safe Z, cutter diameter and spindle speed are set; the cutter fits inside every shape and stays inside the work area; the cutter does not pass over a clamp of <code>clamps.json</code> and the safe Z clears its height; at the current Z0 the depth and the safe Z fit in the Z travel. Warnings (they do not block): a step down over twice the cutter diameter, a cut that goes through the material, no work area measured, no clamps in <code>clamps.json</code>.</li>
+<li>Watch out: "Start" stays grey, with the reason written under it, until the machine is free and in CNC mode, the card has no errors, the file is made from the current design (any change makes it stale), the Z zero of the active work system is set on the material (still 0 means not set) and the CNC safety list is ticked. Starting the file moves the machine and, unless "Spindle by hand" is on, turns the spindle on.</li>
+</ul>
+<h4>CNC safety list and cncguard.g</h4>
+<ul>
+<li>What: before a CNC file starts, the card asks for its own list and records who confirmed it in Activity (a <code>safety_check</code> event with the zone and the points). The five points: the spindle turns free and the tool is tight; the workpiece is held (clamps or screws); the extraction or the ventilation is on; nobody is inside the work area; the Z zero is set on the material. The extraction point is dropped when the machine profile declares an extraction interlock (the interlock watches it). The ticks hold 5 minutes and are dropped when the CNC toolpaths tool is closed, another person signs in, the role or the mode changes, or the page is left. Every generated file also starts with <code>M98 P"0:/sys/workshop/macros/guard/cncguard.g" D&lt;depth&gt; H&lt;safe Z&gt;</code>: if the machine is not in CNC mode (the selected mode or the firmware mode set by M453), X, Y or Z is not homed, the Z0 of the active work system is 0, the depth does not fit below that Z0 or the safe Z does not fit above it in the Z travel, the macro aborts and the whole job is cancelled before the spindle starts. The guard also asks WHO started the job: the file sits in <code>0:/gcodes/</code>, where DWC (Files, Jobs) could launch it without the work area, clamps, out-of-date file and safety list checks that "Start" makes, so right before it sends the file "Start" arms ONE launch with <code>jobarm.g</code> (kind <code>CNC</code>, a permission valid for 30 s) and <code>cncguard.g</code> asks for it first and uses it up.</li>
+<li>Where: card File of CNC toolpaths (the list and "Start"); <code>sys/workshop/macros/guard/cncguard.g</code> and <code>jobarm.g</code> on the machine (installed with the plugin).</li>
+<li>How: 1. Tick the points of the list. 2. Press "Start" twice. 3. If the job cancels itself at once, read the message of the macro (it names what is not right) and fix it.</li>
+<li>Watch out: a ticked list is about the machine as it is now; if you change something, tick again. The macro is the last guard, not a replacement for looking at the machine. What you see when the guard stops a job: launching the file from anywhere else (DWC Files or Jobs, "Send" of Simulate job, <code>M32</code> by hand, a second start of the same file) cancels the job at its first line, before the spindle, and DWC shows the error "CNC: this file was not started from the Workbench page. Press Start in Workbench &gt; CNC toolpaths (it checks the area, the clamps and the safety list). The spindle was not started." (in Spanish when DWC is in Spanish); if more than 30 s pass between "Start" and the job beginning, the error is "CNC: the Start of the Workbench page expired (30 s) before the file began. Press Start again." In both cases press "Start" again on the card (and "Create file" first if the design changed). If the card says "The start could not be armed", <code>jobarm.g</code> is missing on the machine: reinstall the Workbench plugin so it is in <code>0:/sys/workshop/macros/</code>. The permission stops a launch by mistake; it is not a lock against someone who runs <code>jobarm.g</code> by hand.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/08-cut-in-parts.png" alt="Cut in parts"></p>
+<p>Picture 8: the cut-in-parts assistant (red rectangle on "Start over").</p>
+<h4>Cut in parts</h4>
+<ul>
+<li>What: an assistant for a design bigger than the work area. Between parts you move the piece by hand; the laser marks 3 small crosses and then the camera (or the pointer) finds them to continue exactly where it stopped. Step 1 chooses the G-code (file, size, cut length, maximum power; it says if it fits whole), step 2 places the piece (part 1) by marking 2 points. You do not have to add anything to your design.</li>
+<li>Where: Cut in parts (picture 8).</li>
+<li>How: 1. Pick a file in the list and press "Read", or keep the file. 2. Place the piece and mark the 2 points. 3. Follow each part; "Start over" resets the assistant.</li>
+<li>Watch out: the marks and the cut fire the laser and move the machine; not run.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/09-simulate-job.png" alt="Simulate job"></p>
+<p>Picture 9: Simulate job: "Pick a job file...", "View on the map", "Refresh list", "Clean the table" (red rectangles).</p>
+<h4>Simulate job</h4>
+<ul>
+<li>What: pick a G-code file of the job list to see it on the map and decide what to do with it. Nothing is run: the file is only read.</li>
+<li>Where: Simulate job (picture 9).</li>
+<li>How: 1. Open "Pick a job file...". 2. Press "View on the map". 3. Use "Refresh list" to read the list again and "Clean the table" to remove the drawing.</li>
+<li>Watch out: the view moves nothing; other buttons that appear after it (Frame) move the head. "Start this job" (Send this job) starts the file as a normal job: it asks the safety list of the mode of the file (the same boxes as before a cut, recorded in Activity) and stays grey, with the reason written next to it, while the machine is not in that mode (a CNC file in Laser mode would fire the laser at its spindle codes) or the list is not ticked. A file the Workbench made itself (Simple cuts, Cut in parts, CNC toolpaths) only starts from its own button: sent from here it is cancelled at its first line by <code>cutguard.g</code> / <code>cncguard.g</code>.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/10-job-in-progress-checklist.png" alt="Job in progress"></p>
+<p>Picture 10: "Ready to cut": the safety list (red rectangle on the confirmation boxes).</p>
+<h4>Job in progress and the safety list</h4>
+<ul>
+<li>What: the state of the cut: "Ready to cut" with the checks (homing OK, mode Laser, active zone, material, focus applied, work area and correction known, design without errors, material framed with the pointer) and the four confirmations to tick before cutting (protective glasses on, lid closed, extraction on, nobody inside the work area), then "Open the job to cut". While a job runs it follows the cut on the map (live) with pause and stop.</li>
+<li>Where: Job in progress (picture 10).</li>
+<li>How: 1. Check all lines are OK. 2. Tick the four boxes. 3. Press "Open the job to cut".</li>
+<li>Watch out: it starts a cut: not done. The red chip "The safety list is missing" says what is not confirmed. The ticks hold 5 minutes and are dropped when another person signs in, the role or the mode of the machine changes, the page is left or the CNC toolpaths tool is closed; then they are asked again.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopWorkbench/main/img/11-interrupted-jobs.png" alt="Interrupted jobs"></p>
+<p>Picture 11: "Interrupted jobs" with Resume, Hide path, Start again and Discard (red rectangle).</p>
+<h4>Interrupted jobs: Resume, Hide path, Start again, Discard</h4>
+<ul>
+<li>What: a live job stopped safely stays here with the point where it stopped (line, position, mm cut). "Resume" continues it step by step, verified; "Hide path" hides its path on the map; "Take off the table" hides the job from the map and keeps it listed; "Start again" restarts it; "Discard" forgets it. When it cannot be resumed (for example the board restarted after the stop and the origins were lost) the card says why and "Resume" is grey.</li>
+<li>Where: Interrupted (picture 11); a number badge on the side bar icon counts the interrupted jobs.</li>
+<li>How: 1. Read the reason. 2. Press "Resume" if it is enabled, or "Start again" or "Discard".</li>
+<li>Watch out: "Resume" and "Start again" move the machine and fire the laser; "Discard" deletes the saved point.</li>
+</ul>
+<h2>4. Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>If wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active zone (G54..)</td>
+<td>Work coordinate system</td>
+<td>G54</td>
+<td>Cutting in another zone offsets the job</td>
+</tr>
+<tr>
+<td>Cut area per mode</td>
+<td>Where the tool can work</td>
+<td>measured</td>
+<td>Too big: the head can leave the bed</td>
+</tr>
+<tr>
+<td>Material (thickness, focus, powers)</td>
+<td>Per zone</td>
+<td>per material</td>
+<td>Wrong focus: bad cut</td>
+</tr>
+<tr>
+<td>Layers (power, speed, passes)</td>
+<td>Per layer in the editor</td>
+<td>100 % / 110 mm/min / 1</td>
+<td>Too much power burns</td>
+</tr>
+<tr>
+<td>Snap, layers visible, zoom</td>
+<td>View only</td>
+<td>on</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Files: <code>sys/workshop/zones/p&lt;N&gt;.g</code>, <code>cutarea.g</code>, <code>sys/workshop/gcodes</code>; for the CNC toolpaths <code>sys/workshop/data/cnc-designs.json</code>, <code>sys/workshop/macros/guard/cncguard.g</code> and the files <code>0:/gcodes/cnc-&lt;design&gt;.gcode</code>; read: <code>sys/workshop/config/zcal.json</code>, <code>focus.json</code>, <code>focus.g</code>.</p>
+<h2>5. Roles</h2>
+<p>Viewer: look only. Operator: move, run jobs in the allowed modes (default laser only). Technician: change zones, materials, area; draw CNC toolpaths and create their files. Admin: all. Interrupted-job resume needs operator. Without users: admin.</p>
+<h2>6. API operations used</h2>
+<p><code>workstate.*</code>, <code>workarea.*</code>, zones and material operations via <code>settings.*</code>, <code>jobs.*</code> (live job and resume), <code>vision.*</code> for "find center", <code>motion.ask</code> for risky moves. The camera layer reads the <code>vision</code> settings through <code>settings.*</code> (the camera is an id of the list of cameras kept by the service; its video is the relay's stream of that camera) and saves there only where the camera is mounted. See the API section of the service page.</p>
+<h2>7. Troubleshooting</h2>
+<ol>
+<li>"Locked: machine off": turn the motor power on (Control bar).</li>
+<li>"homing missing X Y Z": press "Home" (it moves the machine) or use the Jog.</li>
+<li>A zone has no file: create it in Zones (Edit / New).</li>
+<li>Origin refused: it is outside the cut area; measure the area in Machine first.</li>
+<li>CNC "Start" is grey: the line under it says why (machine busy or not in CNC mode, an error in the card, the file out of date, Z zero not set, safety list missing).</li>
+<li>A CNC job cancels itself right after it starts: <code>cncguard.g</code> aborted it; its message says what is wrong (mode, homing, Z zero, depth or safe Z outside the Z travel).</li>
+<li>A CNC file you started from DWC (Files, Jobs) is cancelled with "CNC: this file was not started from the Workbench page": start it with "Start" in Workbench &gt; CNC toolpaths.</li>
+<li>"The start could not be armed" in CNC toolpaths or when cutting: <code>jobarm.g</code> is not in <code>0:/sys/workshop/macros/</code>; reinstall the Workbench plugin.</li>
+<li>A cut you started from DWC (Files, Jobs) is cancelled with "Cut: this file was not started from the Workbench page": start it with CUT in Workbench &gt; Simple cuts (or in the steps of Cut in parts).</li>
+</ol>
+<p>&lt;!-- permissions:start --&gt;</p>
+<h2>Permissions and what it changes</h2>
+<p>Risk: <strong>Medium-high (moves the machine and runs laser and CNC jobs)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
+<p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
+<p><strong>Depends on:</strong> <code>WorkshopService</code> (install it first, uninstall it last).</p>
+<p><strong>Files it writes:</strong></p>
+<ul>
+<li>work zones <code>0:/sys/workshop/zones/p&lt;N&gt;.g</code>, <code>cutarea.g</code></li>
+<li>materials, designs and positions under <code>0:/sys/workshop/</code></li>
+<li>helper jobs in <code>0:/sys/workshop/gcodes/</code></li>
+<li>CNC designs <code>0:/sys/workshop/data/cnc-designs.json</code> and the files made by the CNC toolpaths in <code>0:/gcodes/</code> (they are only written; starting one asks the CNC safety list)</li>
+</ul>
+<p><strong>Safety notes:</strong></p>
+<ul>
+<li>Laser jobs ask for confirmation, check the active zone and the cut area, and every <code>G1</code> it generates carries <code>S0</code> unless it must fire the laser.</li>
+<li>CNC files start with <code>sys/workshop/macros/guard/cncguard.g</code>, which cancels the job unless the machine is in CNC mode, homed and with the Z zero set and the depth and safe Z fit in the Z travel; the page also asks the CNC safety list before Start.</li>
+</ul>
+<p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
+<p>&lt;!-- permissions:end --&gt;</p>
+<h2>8. Limits</h2>
+<p>Laser editing is 2D shapes with layers; the CNC toolpaths are lines, rectangles, circles and pockets with passes by depth; cutting by parts needs the camera or the pointer; nothing here replaces the physical emergency stop.</p>
+</div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div><div class="v-col v-col--cols-lg-4 order--1 order-lg-2 v-col--cols-12 order-1" style="" data-v-7a8c307b=""><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-title text-subtitle-1 font-weight-bold pt-4 px-4" style="" data-v-7a8c307b="">Details</div><div class="v-list v-theme--light bg-transparent v-list--density-compact v-list--one-line px-1" style="" tabindex="0" role="list" data-v-7a8c307b=""><!--[--><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">30 downloads</div><div class="v-list-item-subtitle" style="">0 this week</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M5.5,10.25L7,14H4L5.5,10.25M18.5,10.25L20,14H17L18.5,10.25Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">GPL-3.0-or-later</div><div class="v-list-item-subtitle" style="">Licence</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">2026-12-01</div><div class="v-list-item-subtitle" style="">Listed since</div><!----></div><!----></div><!--]--></div><div class="v-card-text pt-2" style="" data-v-7a8c307b=""><!--[--><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->laser<!--]--></div><!----><!----></span><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->cnc<!--]--></div><!----><!----></span><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->work-zones<!--]--></div><!----><!----></span><!--]--></div><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" data-v-7a8c307b=""><div class="v-card-text d-flex flex-column ga-2" style="" data-v-7a8c307b=""><a href="https://github.com/jhonf441/WorkshopWorkbench" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Source code<!--]--><!--]--></span><!----><!----></a><a href="https://github.com/jhonf441/WorkshopWorkbench" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" rel="nofollow" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Homepage<!--]--><!--]--></span><!----><!----></a><!----><a href="https://github.com/Duet3D/PluginRepository/issues/new?assignees=chrishamm&amp;labels=abuse-report&amp;template=PluginReport.yml&amp;title=%5BPluginReport%5D%3A+WorkshopWorkbench&amp;PluginID=WorkshopWorkbench" class="v-btn v-btn--block v-theme--light text-error v-btn--density-default v-btn--size-default v-btn--variant-outlined" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13 13H11V7H13M11 15H13V17H11M15.73 3H8.27L3 8.27V15.73L8.27 21H15.73L21 15.73V8.27L15.73 3Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Report this plugin<!--]--><!--]--></span><!----><!----></a></div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div></div></div><!--]--></main><footer class="v-footer v-theme--light justify-center text-caption text-medium-emphasis" style="height:auto;" data-v-9fd9280d=""> Listed plugins are made and maintained by third parties. <a href="https://github.com/Duet3D/PluginRepository" target="_blank" class="ml-1" data-v-9fd9280d="">Duet3D Plugin Repository</a><span class="ml-1" data-v-9fd9280d="">(34 plugins, updated 2026-12-01, site v1.0.0)</span></footer><!--]--></div></div></div>
+	
+
+</body></html>

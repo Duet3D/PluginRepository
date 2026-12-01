@@ -1,0 +1,742 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Motor health: charts, advisor, lost-step test, crash detection">
+		<link rel="icon" href="https://avatars.githubusercontent.com/u/59487011">
+		<title>Motors - Duet3D Plugin Repository</title>
+		<script type="module" crossorigin="" src="/assets/app-DADbcsX6.js"></script>
+		<link rel="stylesheet" crossorigin="" href="/assets/app-WpILmQF1.css">
+	<link rel="modulepreload" crossorigin="" href="/assets/PluginPage-BYtwH-sp.js"><link rel="stylesheet" href="/assets/PluginPage-DqxIC8rx.css"><link rel="modulepreload" crossorigin="" href="/assets/DisclaimerAlert-Cj1OEU0n.js"></head>
+	<body><style id="vuetify-theme-stylesheet">@layer vuetify-utilities {
+  @layer theme-base {
+  :root {
+    color-scheme: light;
+  }
+  :root {
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--light {
+    color-scheme: light;
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--dark {
+    color-scheme: dark;
+    --v-theme-background: 18,18,18;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 33,33,33;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 204,191,214;
+    --v-theme-surface-bright-overlay-multiplier: 2;
+    --v-theme-surface-light: 66,66,66;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 200,200,200;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 0,0,0;
+    --v-theme-primary: 33,150,243;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 39,124,193;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 84,182,178;
+    --v-theme-secondary-overlay-multiplier: 2;
+    --v-theme-secondary-darken-1: 72,169,166;
+    --v-theme-secondary-darken-1-overlay-multiplier: 2;
+    --v-theme-error: 207,102,121;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 2;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 2;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 255,255,255;
+    --v-theme-on-surface: 255,255,255;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 255, 255, 255;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.7;
+    --v-disabled-opacity: 0.5;
+    --v-idle-opacity: 0.1;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.16;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 66, 66, 66;
+    --v-theme-on-kbd: 255, 255, 255;
+    --v-theme-code: 52, 52, 52;
+    --v-theme-on-code: 204, 204, 204;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: white;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 20%;
+  }
+  }
+  @layer theme-background {
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background));
+      color: rgb(var(--v-theme-on-background));
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface));
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright));
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light));
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant));
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary));
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1));
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary));
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1));
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error));
+      color: rgb(var(--v-theme-on-error));
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info));
+      color: rgb(var(--v-theme-on-info));
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success));
+      color: rgb(var(--v-theme-on-success));
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning));
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+  @layer theme-foreground {
+    .text-background {
+      color: rgb(var(--v-theme-background));
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface));
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright));
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light));
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant));
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary));
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1));
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary));
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1));
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error));
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info));
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success));
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning));
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background));
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error));
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info));
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success));
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+
+}</style>
+		<div id="app" data-server-rendered="true"><div class="v-application v-theme--light v-layout v-layout--full-height v-locale--is-ltr" style="" data-v-9fd9280d=""><div class="v-application__wrap"><!--[--><header class="v-toolbar v-toolbar--collapse-start v-toolbar--density-comfortable bg-primary v-theme--light v-locale--is-ltr v-app-bar" style="top:0px;z-index:1000;transform:translateY(0px);position:fixed;left:0px;width:calc(100% - 0px - 0px);transition:none !important;" data-v-9fd9280d=""><!----><!--[--><div class="v-toolbar__content" style="height:56px;"><div class="v-toolbar__prepend"><!--[--><i class="v-icon notranslate v-theme--light v-icon--size-default ml-2" style="" aria-hidden="true" data-v-9fd9280d=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.5,11H19V7C19,5.89 18.1,5 17,5H13V3.5A2.5,2.5 0 0,0 10.5,1A2.5,2.5 0 0,0 8,3.5V5H4A2,2 0 0,0 2,7V10.8H3.5C5,10.8 6.2,12 6.2,13.5C6.2,15 5,16.2 3.5,16.2H2V20A2,2 0 0,0 4,22H7.8V20.5C7.8,19 9,17.8 10.5,17.8C12,17.8 13.2,19 13.2,20.5V22H17A2,2 0 0,0 19,20V16H20.5A2.5,2.5 0 0,0 23,13.5A2.5,2.5 0 0,0 20.5,11Z"></path></svg></i><!--]--></div><!----><!--[--><div class="v-toolbar-title v-app-bar-title" style="" data-v-9fd9280d=""><div class="v-toolbar-title__placeholder"><!----><!--[--><a href="/" class="title-link" data-v-9fd9280d=""><span class="d-none d-md-inline" data-v-9fd9280d="">Duet3D Plugin Repository</span><span class="d-md-none" data-v-9fd9280d="">Plugins</span></a><!--]--></div></div><div class="v-input v-input--horizontal v-input--center-affix v-input--indent-details v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-text-field v-select v-select--single v-select--selected line-select mr-3" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-field v-field--active v-field--appended v-field--center-affix v-field--dirty v-field--flat v-field--prepended v-field--no-label v-field--variant-solo-filled v-theme--light v-locale--is-ltr" style="" role="combobox"><div class="v-field__overlay"></div><div class="v-field__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><div class="v-field__prepend-inner"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M6,4H18V5H21V7H18V9H21V11H18V13H21V15H18V17H21V19H18V20H6V19H3V17H6V15H3V13H6V11H3V9H6V7H3V5H6V4M11,15V18H12V15H11M13,15V18H14V15H13M15,15V18H16V15H15Z"></path></svg></i></div><div class="v-field__field" data-no-activator=""><!----><!----><!--[--><!--[--><!----><div class="v-field__input" data-no-activator=""><!--[--><!--[--><!--[--><input type="hidden" value="3.7"><!--]--><!--[--><!----><!----><!--]--><!--[--><div class="v-select__selection"><span class="v-select__selection-text">v3.7<!----></span></div><!--]--><!--]--><!--]--><input value="v3.7" size="1" role="combobox" type="text" aria-labelledby="input-v-3-label" id="input-v-3" inputmode="none" aria-expanded="false" aria-controls="menu-v-1" aria-label="Firmware version"></div><!----><!--]--><!--]--></div><!----><div class="v-field__append-inner"><!--[--><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default v-select__menu-icon" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7,10L12,15L17,10H7Z"></path></svg></i><!----><!--]--><!--]--></div><div class="v-field__outline" style=""><!----><!----></div></div><!--]--></div><!----><!----></div><div class="v-input v-input--horizontal v-input--center-affix v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-switch v-switch--inset v-switch--size-default standalone-switch mr-2" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-selection-control v-selection-control--density-compact" style=""><div class="v-selection-control__wrapper" style=""><!--[--><div class="v-switch__track" style=""><!----><!----></div><!--]--><div class="v-selection-control__input"><!--[--><!--[--><input id="switch-v-6" aria-disabled="false" type="checkbox" value="true" indeterminate="false" title="Hide plugins that need an SBC"><div class="v-switch__thumb" style=""><!----></div><!--]--><!--]--></div></div><label class="v-label v-label--clickable" style="" for="switch-v-6"><!----><!--[--><!--[--><span class="d-none d-sm-inline" data-v-9fd9280d="">Standalone mode only</span><span class="d-sm-none" data-v-9fd9280d="">Standalone</span><!--]--><!--]--></label></div><!--]--></div><!----><!----></div><!--[--><!--[--><button type="button" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="" aria-haspopup="menu" aria-expanded="false" aria-controls="v-menu-v-9" aria-owns="v-menu-v-9" aria-label="Guides" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 21.5C10.65 20.65 8.2 20 6.5 20C4.85 20 3.15 20.3 1.75 21.05C1.65 21.1 1.6 21.1 1.5 21.1C1.25 21.1 1 20.85 1 20.6V6C1.6 5.55 2.25 5.25 3 5C4.11 4.65 5.33 4.5 6.5 4.5C8.45 4.5 10.55 4.9 12 6C13.45 4.9 15.55 4.5 17.5 4.5C18.67 4.5 19.89 4.65 21 5C21.75 5.25 22.4 5.55 23 6V20.6C23 20.85 22.75 21.1 22.5 21.1C22.4 21.1 22.35 21.1 22.25 21.05C20.85 20.3 19.15 20 17.5 20C15.8 20 13.35 20.65 12 21.5M12 8V19.5C13.35 18.65 15.8 18 17.5 18C18.7 18 19.9 18.15 21 18.5V7C19.9 6.65 18.7 6.5 17.5 6.5C15.8 6.5 13.35 7.15 12 8M13 11.5C14.11 10.82 15.6 10.5 17.5 10.5C18.41 10.5 19.26 10.59 20 10.78V9.23C19.13 9.08 18.29 9 17.5 9C15.73 9 14.23 9.28 13 9.84V11.5M17.5 11.67C15.79 11.67 14.29 11.93 13 12.46V14.15C14.11 13.5 15.6 13.16 17.5 13.16C18.54 13.16 19.38 13.24 20 13.4V11.9C19.13 11.74 18.29 11.67 17.5 11.67M20 14.57C19.13 14.41 18.29 14.33 17.5 14.33C15.67 14.33 14.17 14.6 13 15.13V16.82C14.11 16.16 15.6 15.83 17.5 15.83C18.54 15.83 19.38 15.91 20 16.07V14.57Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[--><span class="d-none d-md-inline" data-v-9fd9280d="">Guides</span><!--]--><!--]--></span><!----><!----></button><!--]--><!----><!--]--><a href="https://forum.duet3d.com" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="Forum" title="Forum" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17,12V3A1,1 0 0,0 16,2H3A1,1 0 0,0 2,3V17L6,13H16A1,1 0 0,0 17,12M21,6H19V15H6V17A1,1 0 0,0 7,18H18L22,22V7A1,1 0 0,0 21,6Z"></path></svg></i></span><!----><!----></a><a href="https://github.com/Duet3D/PluginRepository" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="GitHub" title="GitHub" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><!----><!----></a><!--]--><!----></div><!--]--><!--[--><!----><!--]--></header><main class="v-main" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:56px;--v-layout-bottom:0px;transition:none !important;" data-v-9fd9280d=""><!--[--><div class="v-container v-locale--is-ltr" style="" data-v-7a8c307b=""><div class="d-flex align-center flex-wrap ga-2 mb-1" data-v-7a8c307b=""><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-text" style="" aria-label="Back" title="Back" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"></path></svg></i></span><!----><!----></button><div class="v-avatar v-theme--light v-avatar--density-default v-avatar--variant-flat" style="width:40px;height:40px;" data-v-7a8c307b=""><div class="v-responsive v-img v-img--booting" style=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div><h1 class="text-h4" data-v-7a8c307b="">Motors</h1><span class="v-chip v-chip--label v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->Third-party<!--]--></div><!----><!----></span><div class="v-spacer" style="" data-v-7a8c307b=""></div><!----></div><p class="text-medium-emphasis mb-4" data-v-7a8c307b="">Motor health: charts, advisor, lost-step test, crash detection · by <a href="/authors/jhonf441" class="" data-v-7a8c307b="">jhonf441</a></p><div class="v-alert v-theme--light text-warning v-alert--density-compact v-alert--variant-tonal mb-4" style="" role="alert" data-v-7a8c307b=""><!--[--><!----><span class="v-alert__underlay"></span><!--]--><!----><!----><div class="v-alert__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"></path></svg></i></div><div class="v-alert__content"><!----><!----><!--[--><!--[--> This plugin is made and maintained by a third party. Duet3D does not test, endorse or support it. Install it at your own risk. <!--]--><!--]--></div><!----><div class="v-alert__close"><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-x-small v-btn--variant-text" style="" aria-label="Close"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"></path></svg></i></span><!----><!----></button><!----></div></div><div class="v-row v-row--density-default" style="" data-v-7a8c307b=""><div class="v-col v-col--cols-lg-8 order--2 order-lg-1 v-col--cols-12 order-2" style="" data-v-7a8c307b=""><div class="v-btn-group v-btn-group--horizontal v-btn-group--divided v-btn-group--size-default v-theme--light v-btn-group--density-comfortable v-btn-toggle v-btn-toggle--has-color mb-4" style="" data-v-7a8c307b=""><!--[--><button type="button" class="v-btn v-btn--active v-btn--flat v-theme--light text-primary v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="overview" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,3C3.89,3 3,3.89 3,5V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.11,3 19,3H5M5,5H19V19H5V5M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Overview<!--]--><!--]--></span><!----><!----></button><button type="button" class="v-btn v-btn--flat v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="downloads" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Downloads (0)<!--]--><!--]--></span><!----><!----></button><!--]--></div><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-text readme pa-6" style="" data-v-7a8c307b=""><h1>WorkshopMotors (Motors)</h1>
+<p>&lt;!-- notice:start --&gt;</p>
+<blockquote>
+<p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopMotors/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
+</blockquote>
+<blockquote>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
+&lt;!-- notice:end --&gt;</p>
+</blockquote>
+<p>Page <code>/Plugins/Motors</code>. Shows how the motors are doing (state, current, speed, pulses, RPM, driver status), draws live charts, lets you release or enable motors, and has start-up tools: advisor (speed and acceleration limits per mode), axis test, measure the pulse ceiling of your board and StallGuard crash detection for the free (no-limits) jog.</p>
+<p>Version documented: 2.10.x on DWC 3.6, machine at rest (motors holding, nothing moving), so all values are at rest.</p>
+<p>SAFETY NOTE of the plugin: it never writes driver registers (<code>M569.2</code> with a value can damage a TMC chip). The only <code>M569.2</code> is a read of the raw status register. Everything else comes from the object model and <code>M122</code>.</p>
+<h2>1. Requirements</h2>
+<ol>
+<li>WorkshopService running. 2. Duet 3 board (6HC uses TMC2160A drivers). M122 and the raw register only reach local drivers (CAN address 0); expansion board drivers show "unsupported".</li>
+</ol>
+<h2>2. Install</h2>
+<ol>
+<li>Install WorkshopService.</li>
+<li>DWC &gt; Settings &gt; Plugins &gt; Install <code>WorkshopMotors-&lt;ver&gt;.zip</code>; Start if needed.</li>
+<li>Reload DWC. Open <em>Plugins &gt; Motors</em>.</li>
+<li>Verify: the header shows "All fine" (or a warning) and the section title shows "Live"; the axis rows appear.</li>
+</ol>
+<h2>3. Functions</h2>
+<p>The page is "Motors" (side menu: Plugins &gt; Motors). Its side bar has two groups: "Health" (State, Details, Charts, Release / enable) and "Commissioning" (Advisor, Test, Measure, Crash). Names show when the bar is open, icons only when collapsed with the double arrow (the pin keeps it open). Red rectangles mark the control described.</p>
+<h3>Page header</h3>
+<h4>State chips</h4>
+<ul>
+<li>What: "All fine" (or a warning) and "Motors without faults" in the page header, next to the plugin version; "Live" at the right of the section title (the data is being read now).</li>
+<li>Where: top right of the page header and of each section (any picture).</li>
+<li>How: read only.</li>
+</ul>
+<h3>Health</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/01-state-axis-cards.png" alt="State"></p>
+<p>Picture 1: one row per axis and extruder.</p>
+<h4>State of each axis</h4>
+<ul>
+<li>What: one row per axis and extruder (here X, Y, Z and E0): the chips "Holding" (or "No power" when the motor supply is off, "Not energized" for a motor that is off), "Homed" and "No faults", the speed against its maximum, the current in mA (here 1856 mA, 69 % of M906) and its percentage at rest (71 %), the drivers (Z has 0.3, 0.4 and the CAN driver 40.0) and the board.</li>
+<li>Where: State (picture 1).</li>
+<li>How: read only.</li>
+</ul>
+<h4>Link "Release or enable"</h4>
+<ul>
+<li>What: "Go to Release / enable" jumps to that entry.</li>
+<li>Where: under the rows (red rectangle, picture 1).</li>
+<li>How: press it.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/02-details-pulses.png" alt="Details"></p>
+<p>Picture 2: "Board and pulse generation" and the first axis.</p>
+<h4>Board and pulse generation</h4>
+<ul>
+<li>What: "Late step pulses (M122 hiccups)" (0 means the board generates every step on time), the steps per second the board generates now (kHz) against the reference for one motor of the board, the requested / cruise speed and the kinematics (Cartesian: each motor is independent).</li>
+<li>Where: Details, top row of tiles (red rectangle, picture 2).</li>
+<li>How: read only.</li>
+</ul>
+<h4>Per axis: speed, pulses, RPM, current and driver</h4>
+<ul>
+<li>What: for each axis: the speed against its maximum, pulses per motor against the board ceiling (here 12 kHz), motor RPM (calculated with the full steps per turn of each motor: 200 unless you say otherwise, see "Steps per revolution" below), configured current (100 % when moving, 71 % at rest) and a table of the drivers of the axis with their state, current and alerts. RRF does not publish the instantaneous speed per axis: the plugin uses the top speed of the current move (exact for single-axis moves, conservative for diagonals).</li>
+<li>Where: Details, one block per axis (picture 2).</li>
+<li>How: read only.</li>
+</ul>
+<h4>See in Charts</h4>
+<ul>
+<li>What: opens the chart of that axis.</li>
+<li>Where: link at the right of each axis title (red rectangle, picture 2).</li>
+<li>How: press it.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/03-charts.png" alt="Charts"></p>
+<p>Picture 3: "Charts": period and layout, chooser and quick buttons (red rectangles).</p>
+<h4>Charts to show</h4>
+<ul>
+<li>What: a dropdown to pick the charts (here Speed of X, Y and Z); each chart shows max / min / avg and a "Scale: linear" chip; the cross closes one.</li>
+<li>Where: under the period row (red rectangle, picture 3).</li>
+<li>How: open the dropdown and tick the charts; press the cross to remove one.</li>
+</ul>
+<h4>Quick buttons</h4>
+<ul>
+<li>What: "Speed of all", "Current of all", "StallGuard of all", "Pulses of all", "Board (pulses, voltage, temperature)", "All" and "Remove all".</li>
+<li>Where: row under the dropdown (red rectangle, picture 3).</li>
+<li>How: press one.</li>
+</ul>
+<h4>Period and layout</h4>
+<ul>
+<li>What: the period of the charts (1 min, 5 min, 15 min, 30 min, 1 h) and one or two columns.</li>
+<li>Where: row at the top of Charts (red rectangle, picture 3).</li>
+<li>How: press a period or a layout icon.</li>
+<li>Watch out: pinch gestures are captured by the chart (the page does not zoom while touching it).</li>
+</ul>
+<h4>Advanced report of all motors</h4>
+<ul>
+<li>What: reads the configuration of every motor from the board (<code>M350</code>, <code>M92</code>, <code>M906</code>, <code>M203</code>, <code>M201</code>, <code>M566</code> and, per driver, <code>M569</code> and <code>M915</code>: all read only) and joins it with the history and the alerts of the chosen period. A table shows one row per driver. Three downloads: <strong>Text</strong> (to read, in the language of the page), <strong>Spreadsheet (CSV)</strong> and <strong>JSON</strong> (see "Files this page downloads").</li>
+<li>Where: Charts, below the charts.</li>
+<li>How: press "Generate report", then the download you want.</li>
+<li>Watch out: it asks the board a few dozen read-only commands; on a slow board the page says so while it waits.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/04-release-enable.png" alt="Release"></p>
+<p>Picture 4: "Release / enable": the warning, the tick "Understood", the buttons per axis and the buttons for the selection (red rectangles: not pressed).</p>
+<h4>Release or enable one axis</h4>
+<ul>
+<li>What: "Release" cuts the current of that motor (no force, it can be moved by hand); "Enable" turns it on again. Each axis has a checkbox and its own two buttons.</li>
+<li>Where: Release / enable, one row per axis (picture 4).</li>
+<li>How: 1. Tick "Understood: I will release the motors carefully". 2. Press "Release" or "Enable" on the axis.</li>
+<li>Watch out: released motors have NO force: the head or gantry move by hand and the position (homing) is lost; a vertical axis (Z) can fall under its own weight, hold or support it first; while released do not use the jog: any movement enables them again by itself. To stop it press Enable and home. In case of danger use the Emergency Stop.</li>
+</ul>
+<h4>Release or enable selected / all</h4>
+<ul>
+<li>What: tick several axes and press "Release selected" or "Enable selected"; "Select all" and "None" change the selection; "Release all" and "Enable all" act on every axis.</li>
+<li>Where: bottom of Release / enable (red rectangle on the selection buttons, picture 4).</li>
+<li>How: 1. Tick the "Understood" box. 2. Choose the axes. 3. Press the button.</li>
+<li>Watch out: same risks as above; not pressed.</li>
+</ul>
+<h4>Idle current note</h4>
+<ul>
+<li>What: motors at rest for more than 30 s drop to 30 % of their current (M906 I); they stay enabled and keep their position.</li>
+<li>Where: line under the warning (picture 4).</li>
+</ul>
+<h4>Steps per revolution of each motor</h4>
+<ul>
+<li>What: the RPM shown is the pulses per second divided by (full steps per turn x microsteps). RepRapFirmware does not know the motor, so the number must come from you: 200 for a 1.8 degree motor (the usual), 400 for a 0.9 degree one. With the wrong number the RPM comes out half or double. It does not change any move, current or limit: it only changes the RPM text.</li>
+<li>Where: Motors &gt; Advisor &gt; "Your motors data", column "Steps per revolution" (one row for the general data, one per axis and one per driver; an empty box uses the general row, and an empty general row uses 200).</li>
+<li>How: type 400 in the row of the axis that has a 0.9 degree motor and press the button that saves the motor data of that table; the RPM tile of that axis in Details says "with motors of 400 steps per revolution".</li>
+<li>Watch out: whole-machine default for a service without this page: <code>motor_status.full_steps_per_rev</code> in the service <code>config.json</code>.</li>
+</ul>
+<h3>Commissioning</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/05-advisor-messages.png" alt="Advisor"></p>
+<p>Picture 5: "Advisor": one message per axis and the first rows of the limits table.</p>
+<h4>Advisor: current and pulse margin</h4>
+<ul>
+<li>What: compares the nominal current with what the motor is set to (recommended 50-85 % of the rated current) - it asks for the rated current when there is no motor data -, tells if the board has margin in pulses (here 14 % of the reference for X and Y) and says "no tests in this mode" for axes with no test.</li>
+<li>Where: Advisor, top (picture 5).</li>
+<li>How: read it; follow the hints ("Run a ladder in the Test section").</li>
+</ul>
+<h4>Speed and acceleration limits per mode</h4>
+<ul>
+<li>What: a table with speed, acceleration, jerk, time to reach speed and pulses at maximum speed per mode (Now = what the machine uses, Laser, CNC, 3D printing).</li>
+<li>Where: Advisor, "Speed and acceleration limits" (below the messages, bottom of picture 5).</li>
+<li>How: read only.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/06-axis-test-form.png" alt="Test"></p>
+<p>Picture 6: "Test": the condition chips, the axis and test type buttons, the fields and "Start test" (red rectangles).</p>
+<h4>Axis test (speed ladder, acceleration ladder, one test)</h4>
+<ul>
+<li>What: the machine gently touches the endstop of the axis and notes where it thinks it is (without homing again); then goes back and forth at the test speed and acceleration and touches the endstop again. If the second measurement differs by more than 0.1 mm the motor lost steps. The test limits are removed at the end. Choose the axis (X, Y, Z), the type (Speed ladder, Acceleration ladder, One test) and the fields From / To / Step (mm/min), Acceleration, Travel and Back-and-forth moves. The page says how many tests and how long ("7 test(s), ~6 min. Stops by itself at the first one that loses steps").</li>
+<li>Where: Test (picture 6).</li>
+<li>How: 1. Check the chips are green (Power supply on, Home X, No job running, Measurable axis). 2. Clear the work area and keep a hand near the emergency stop. 3. Choose axis, type and values. 4. Press "Start test".</li>
+<li>Watch out: it MOVES the machine at speed. To stop NOW use the Emergency Stop at the top.</li>
+</ul>
+<h4>Saved results</h4>
+<ul>
+<li>What: the results of the tests, stored in <code>sys/workshop/data/axis-test.csv</code>; the "Refresh" link reads them again.</li>
+<li>Where: bottom of Test (picture 6).</li>
+<li>How: press "Refresh".</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/07-pulse-ceiling-measure.png" alt="Measure"></p>
+<p>Picture 7: "YOUR board's pulse ceiling" (red rectangles on the axis buttons and "Measure the ceiling").</p>
+<h4>Measure the pulse ceiling</h4>
+<ul>
+<li>What: finds the highest step rate your board really sustains: it raises the rate from "From (kHz)" to "To (kHz)" in "Step (kHz)" over a "Travel (mm)" and counts M122 hiccups (here 50 to 300 kHz in steps of 25 over 300 mm; the steps above 200 kHz are not tested because the axis would have to go faster than its maximum speed). The result is the highest loop frequency observed, not a datasheet number.</li>
+<li>Where: Measure (picture 7).</li>
+<li>How: 1. Check the chips (Power supply on, Home X, No job running, The service counts hiccups). 2. Choose the axis. 3. Press "Measure the ceiling".</li>
+<li>Watch out: it moves the axis.</li>
+</ul>
+<h4>References to compare</h4>
+<ul>
+<li>What: a table of values from other boards (board, firmware, timing, case, kHz per motor, source); a copy is included in the plugin.</li>
+<li>Where: Measure, below the button (picture 7, bottom).</li>
+<li>How: read only; "Download CSV" and "Download JSON" save the table as it is shown (see "Files this page downloads").</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/08-crash-detection-top.png" alt="Crash"></p>
+<p>Picture 8: "Crash": tabs "Jog without limits" and "Sensorless endstop" (red rectangle) and the current values.</p>
+<h4>Crash detection of the jog without limits</h4>
+<ul>
+<li>What: in that mode the driver (StallGuard) stops the jog if a motor jams against something hard (a stop, the end of the frame). It does NOT protect people and does not work to stop it by hand: that is what STOP and the Emergency Stop are for. The panel shows the maximum speed of the free jog (25 mm/s), "detects from" per axis (20 mm/s), the sensitivity (8) and the current in this mode (50 %).</li>
+<li>Where: Crash &gt; tab "Jog without limits" (picture 8).</li>
+<li>How: read it.</li>
+</ul>
+<h4>Detect from (mm/s)</h4>
+<ul>
+<li>What: the speed from which the detection works; lower also detects when moving slowly but gives more false stops.</li>
+<li>Where: field under the values (picture 8).</li>
+<li>How: type the value, then calibrate again: the previous sensitivity is not valid for a new speed.</li>
+<li>Watch out: a change needs a new calibration.</li>
+</ul>
+<h4>Sensorless endstop tab</h4>
+<ul>
+<li>What: the same kind of setting for the sensorless endstop.</li>
+<li>Where: second tab of Crash (red rectangle, picture 8).</li>
+<li>How: press the tab.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopMotors/main/img/09-crash-calibration-checklist.png" alt="Calibrate"></p>
+<p>Picture 9: the checklist before calibrating and the "Calibrate" button.</p>
+<h4>Calibrate the sensitivity</h4>
+<ul>
+<li>What: tunes the detection against hard stops. The page lists what happens: the machine moves by itself back and forth about 12 cm in X; Z does not move; a real crash does NOT stop the machine during the calibration (the detection only counts the warnings: the test looks for FALSE warnings with nothing in the way); the motors run with the reduced current of the free-jog mode (50 %); keep a hand near the Emergency Stop.</li>
+<li>Where: Crash, below the values (picture 9).</li>
+<li>How: 1. Clear the path and raise the tool away from the material. 2. Tick "Understood: I cleared the path and my hand is near the emergency stop". 3. Check the chips (Home X, Machine free, Without-limits mode off, Speed high enough to measure). 4. Choose X, Y or X and Y. 5. Press "Calibrate".</li>
+<li>Watch out: it moves the machine by itself.</li>
+</ul>
+<h2>4. Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>If wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free jog max speed</td>
+<td>Speed of the no-limits mode</td>
+<td>25 mm/s</td>
+<td>Too high: harder crashes</td>
+</tr>
+<tr>
+<td>Detect from (X, Y)</td>
+<td>Speed above which StallGuard is read</td>
+<td>20 mm/s</td>
+<td>Too low: false stops</td>
+</tr>
+<tr>
+<td>Sensitivity</td>
+<td>StallGuard threshold</td>
+<td>8 (calibrated)</td>
+<td>Too high: no detection; too low: false stops</td>
+</tr>
+<tr>
+<td>Motor current in free mode</td>
+<td>Current used while jogging free</td>
+<td>50 %</td>
+<td>Higher: more force on a crash</td>
+</tr>
+<tr>
+<td>Test ranges (from, to, step, accel, travel, round trips)</td>
+<td>Axis test</td>
+<td>4500-18000 step 2250 mm/min, 300 mm/s2, 300 mm, 5</td>
+<td>Too aggressive loses steps</td>
+</tr>
+<tr>
+<td>Pulse ceiling (kHz range)</td>
+<td>Measure range</td>
+<td>50-300 step 25</td>
+<td>Over 200 kHz is not tested</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Roles</h2>
+<p>Read: any role. Tests, calibration and release/enable: operator or higher (they move or release the machine); advisor settings that write limits: technician. Without users everybody is admin.</p>
+<h2>6. API operations used</h2>
+<p><code>view.heartbeat</code>, <code>activity.log</code> (records tests), <code>motors.*</code> (the Jog plugin uses <code>motors.disable</code>); reads come from the shared object model published by the service.</p>
+<h2>7. Troubleshooting</h2>
+<ol>
+<li>"Power supply off": turn the motor power on from the Control bar before tests.</li>
+<li>"Not homed": home X first (the tests need it).</li>
+<li>Drivers of an expansion board show "unsupported": expected.</li>
+<li>"SG min" can be a number or "n/a": both are valid.</li>
+<li>False stops in the free jog: re-calibrate sensitivity or raise "detects from".</li>
+</ol>
+<p>&lt;!-- permissions:start --&gt;</p>
+<h2>Permissions and what it changes</h2>
+<p>Risk: <strong>Medium (its Test tab moves an axis; the stall detection changes the current of a driver)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
+<p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
+<p><strong>Depends on:</strong> <code>WorkshopService</code> (install it first, uninstall it last).</p>
+<p><strong>Files it writes:</strong></p>
+<ul>
+<li>its results in <code>0:/sys/workshop/</code> (<code>axis-test.csv</code>, step ceiling)</li>
+</ul>
+<p><strong>Safety notes:</strong></p>
+<ul>
+<li>It never writes driver registers (<code>M569.2</code> with a value is not in the code). It makes no request to the internet: the pulse reference table travels inside the plugin (<code>references.json</code>) and grows with each version. The only external address is the link behind <strong>Share my measurement</strong>, which opens a GitHub issue page in a new tab when you press it.</li>
+</ul>
+<p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
+<p>&lt;!-- permissions:end --&gt;</p>
+<h2>8. Limits</h2>
+<p>Local drivers only; RPM uses the steps per revolution you set for each motor (200 when you set none: RRF does not know the motor); pulse capacity is observed, not a datasheet number; StallGuard does not protect people.</p>
+<h2>Pulse ceiling reference table</h2>
+<p>The "References to compare" table of the Measure tab compares the pulse ceiling you measured with other boards. It comes from a file that travels inside the plugin (<code>references.json</code>): the page never downloads it, so it works with no internet and the plugin makes no outbound request. A new version of the plugin brings the new rows. <strong>Download CSV</strong> and <strong>Download JSON</strong> save the table as it is shown (CSV for a spreadsheet, JSON in the same format as the repository file).</p>
+<p>To add your measurement: press <strong>Share my measurement</strong> (it opens an issue already filled with your board, firmware, timing, axis and ceiling in kHz). Nothing is sent until you submit the issue on GitHub. The owner adds the row to the table and everybody gets it with the next version of the plugin.</p>
+<h2>Files this page downloads</h2>
+<p>Every file is named <code>&lt;name&gt;-&lt;YYYYMMDD-HHMMSS&gt;.&lt;extension&gt;</code> (local time of the browser).</p>
+<p><strong>Report, spreadsheet (<code>workshop-motors-report-...csv</code>).</strong> UTF-8 with a byte order mark, comma separated, lines end with CRLF. The first row holds the column keys, always in English. One row per driver; a number carries no unit; <code>true</code> / <code>false</code> for yes / no; an empty cell means no value. A spreadsheet whose list separator is <code>;</code> opens it in one column: use its text import (Data, From text/CSV).</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>motor</code></td>
+<td>Axis letter or extruder (<code>X</code>, <code>E0</code>)</td>
+</tr>
+<tr>
+<td><code>board</code>, <code>driver</code></td>
+<td>The driver as RRF names it (<code>40.1</code> is board 40, driver 1); apart so a spreadsheet does not read it as a number</td>
+</tr>
+<tr>
+<td><code>microsteps</code>, <code>interpolated</code></td>
+<td>M350: microstepping and whether it is interpolated</td>
+</tr>
+<tr>
+<td><code>steps_mm</code></td>
+<td>M92: steps per mm</td>
+</tr>
+<tr>
+<td><code>current_ma</code></td>
+<td>M906: motor current in mA</td>
+</tr>
+<tr>
+<td><code>max_speed_mm_min</code>, <code>accel_mm_s2</code>, <code>jerk_mm_min</code></td>
+<td>M203, M201, M566</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td><code>forward</code> or <code>backward</code> (M569)</td>
+</tr>
+<tr>
+<td><code>mode</code>, <code>timing</code></td>
+<td>M569: driver mode and step pulse timing, as the firmware answers</td>
+</tr>
+<tr>
+<td><code>m915_s</code>, <code>m915_f</code>, <code>m915_h</code></td>
+<td>M915: stall threshold, filter (0 / 1), full steps per second</td>
+</tr>
+<tr>
+<td><code>measured_max_speed_mm_min</code>, <code>max_pulses_hz</code></td>
+<td>The highest speed seen in the period and the pulse rate it needs</td>
+</tr>
+<tr>
+<td><code>max_current</code>, <code>stallguard_min</code></td>
+<td>The highest current and the lowest StallGuard value read in the period (the current is in mA on boards that report mA, on the 0-31 scale of the driver otherwise)</td>
+</tr>
+<tr>
+<td><code>alerts_now</code>, <code>alerts_period</code></td>
+<td>Driver faults now and in the period, as keys separated by spaces (<code>otpw</code>, <code>ot</code>, <code>s2ga</code>...)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Report, JSON (<code>workshop-motors-report-...json</code>).</strong> An envelope: <code>format</code> <code>workshop-motors-report</code>, <code>version</code> 1, <code>plugin</code>, <code>createdAt</code> (ISO 8601, UTC), <code>machine</code> (<code>name</code>, <code>board</code>, <code>firmware</code>) and <code>data</code>. <code>data</code> holds <code>period</code> (<code>since</code>, <code>until</code>), <code>machine</code>, <code>motors</code> (configuration, drivers, measurements and alerts of each), <code>alerts</code> and <code>rrf</code> (the raw answers of the board). Times are ISO 8601, faults are keys and nothing depends on the language of the page.</p>
+<p><strong>Report, text (<code>workshop-motors-report-...txt</code>).</strong> The report to read, in the language of the page. It is not meant to be read by a program.</p>
+<p><strong>References, spreadsheet (<code>workshop-ceiling-pulses-...csv</code>).</strong> The same layout, one row per row of the table: <code>board</code>, <code>firmware</code>, <code>timing</code>, <code>motors</code>, <code>moves</code> (<code>long</code> or <code>short</code>; empty for a row written by hand), <code>axis</code>, <code>micro</code>, <code>khz</code> (ceiling per motor), <code>source</code>, <code>date</code>, <code>test_case</code> (the case of a row written by hand).</p>
+<p><strong>References, JSON (<code>workshop-ceiling-pulses-...json</code>).</strong> The layout of the bundled file <code>references.json</code>: <code>{ "format": "workshop-ceiling-pulses", "version": 2, "rows": [...] }</code>, with no envelope. It is a table shared by many machines that the owner edits by hand and ships with each version, so it keeps its own versioned layout; the download is a file you can compare with the repository one.</p>
+</div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div><div class="v-col v-col--cols-lg-4 order--1 order-lg-2 v-col--cols-12 order-1" style="" data-v-7a8c307b=""><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-title text-subtitle-1 font-weight-bold pt-4 px-4" style="" data-v-7a8c307b="">Details</div><div class="v-list v-theme--light bg-transparent v-list--density-compact v-list--one-line px-1" style="" tabindex="0" role="list" data-v-7a8c307b=""><!--[--><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">29 downloads</div><div class="v-list-item-subtitle" style="">0 this week</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M5.5,10.25L7,14H4L5.5,10.25M18.5,10.25L20,14H17L18.5,10.25Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">GPL-3.0-or-later</div><div class="v-list-item-subtitle" style="">Licence</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">2026-12-01</div><div class="v-list-item-subtitle" style="">Listed since</div><!----></div><!----></div><!--]--></div><div class="v-card-text pt-2" style="" data-v-7a8c307b=""><!--[--><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->motors<!--]--></div><!----><!----></span><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->monitor<!--]--></div><!----><!----></span><!--]--></div><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" data-v-7a8c307b=""><div class="v-card-text d-flex flex-column ga-2" style="" data-v-7a8c307b=""><a href="https://github.com/jhonf441/WorkshopMotors" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Source code<!--]--><!--]--></span><!----><!----></a><a href="https://github.com/jhonf441/WorkshopMotors" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" rel="nofollow" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Homepage<!--]--><!--]--></span><!----><!----></a><!----><a href="https://github.com/Duet3D/PluginRepository/issues/new?assignees=chrishamm&amp;labels=abuse-report&amp;template=PluginReport.yml&amp;title=%5BPluginReport%5D%3A+WorkshopMotors&amp;PluginID=WorkshopMotors" class="v-btn v-btn--block v-theme--light text-error v-btn--density-default v-btn--size-default v-btn--variant-outlined" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13 13H11V7H13M11 15H13V17H11M15.73 3H8.27L3 8.27V15.73L8.27 21H15.73L21 15.73V8.27L15.73 3Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Report this plugin<!--]--><!--]--></span><!----><!----></a></div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div></div></div><!--]--></main><footer class="v-footer v-theme--light justify-center text-caption text-medium-emphasis" style="height:auto;" data-v-9fd9280d=""> Listed plugins are made and maintained by third parties. <a href="https://github.com/Duet3D/PluginRepository" target="_blank" class="ml-1" data-v-9fd9280d="">Duet3D Plugin Repository</a><span class="ml-1" data-v-9fd9280d="">(34 plugins, updated 2026-12-01, site v1.0.0)</span></footer><!--]--></div></div></div>
+	
+
+</body></html>

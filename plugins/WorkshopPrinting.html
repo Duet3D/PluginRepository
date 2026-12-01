@@ -1,0 +1,762 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="3D printing page: heaters, PID tuning, pellet or filament extruder">
+		<link rel="icon" href="https://avatars.githubusercontent.com/u/59487011">
+		<title>3D Printing - Duet3D Plugin Repository</title>
+		<script type="module" crossorigin="" src="/assets/app-DADbcsX6.js"></script>
+		<link rel="stylesheet" crossorigin="" href="/assets/app-WpILmQF1.css">
+	<link rel="modulepreload" crossorigin="" href="/assets/PluginPage-BYtwH-sp.js"><link rel="stylesheet" href="/assets/PluginPage-DqxIC8rx.css"><link rel="modulepreload" crossorigin="" href="/assets/DisclaimerAlert-Cj1OEU0n.js"></head>
+	<body><style id="vuetify-theme-stylesheet">@layer vuetify-utilities {
+  @layer theme-base {
+  :root {
+    color-scheme: light;
+  }
+  :root {
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--light {
+    color-scheme: light;
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--dark {
+    color-scheme: dark;
+    --v-theme-background: 18,18,18;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 33,33,33;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 204,191,214;
+    --v-theme-surface-bright-overlay-multiplier: 2;
+    --v-theme-surface-light: 66,66,66;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 200,200,200;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 0,0,0;
+    --v-theme-primary: 33,150,243;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 39,124,193;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 84,182,178;
+    --v-theme-secondary-overlay-multiplier: 2;
+    --v-theme-secondary-darken-1: 72,169,166;
+    --v-theme-secondary-darken-1-overlay-multiplier: 2;
+    --v-theme-error: 207,102,121;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 2;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 2;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 255,255,255;
+    --v-theme-on-surface: 255,255,255;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 255, 255, 255;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.7;
+    --v-disabled-opacity: 0.5;
+    --v-idle-opacity: 0.1;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.16;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 66, 66, 66;
+    --v-theme-on-kbd: 255, 255, 255;
+    --v-theme-code: 52, 52, 52;
+    --v-theme-on-code: 204, 204, 204;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: white;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 20%;
+  }
+  }
+  @layer theme-background {
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background));
+      color: rgb(var(--v-theme-on-background));
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface));
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright));
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light));
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant));
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary));
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1));
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary));
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1));
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error));
+      color: rgb(var(--v-theme-on-error));
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info));
+      color: rgb(var(--v-theme-on-info));
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success));
+      color: rgb(var(--v-theme-on-success));
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning));
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+  @layer theme-foreground {
+    .text-background {
+      color: rgb(var(--v-theme-background));
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface));
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright));
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light));
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant));
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary));
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1));
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary));
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1));
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error));
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info));
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success));
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning));
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background));
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error));
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info));
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success));
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning));
+    }
+  }
+
+}</style>
+		<div id="app" data-server-rendered="true"><div class="v-application v-theme--light v-layout v-layout--full-height v-locale--is-ltr" style="" data-v-9fd9280d=""><div class="v-application__wrap"><!--[--><header class="v-toolbar v-toolbar--collapse-start v-toolbar--density-comfortable bg-primary v-theme--light v-locale--is-ltr v-app-bar" style="top:0px;z-index:1000;transform:translateY(0px);position:fixed;left:0px;width:calc(100% - 0px - 0px);transition:none !important;" data-v-9fd9280d=""><!----><!--[--><div class="v-toolbar__content" style="height:56px;"><div class="v-toolbar__prepend"><!--[--><i class="v-icon notranslate v-theme--light v-icon--size-default ml-2" style="" aria-hidden="true" data-v-9fd9280d=""><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.5,11H19V7C19,5.89 18.1,5 17,5H13V3.5A2.5,2.5 0 0,0 10.5,1A2.5,2.5 0 0,0 8,3.5V5H4A2,2 0 0,0 2,7V10.8H3.5C5,10.8 6.2,12 6.2,13.5C6.2,15 5,16.2 3.5,16.2H2V20A2,2 0 0,0 4,22H7.8V20.5C7.8,19 9,17.8 10.5,17.8C12,17.8 13.2,19 13.2,20.5V22H17A2,2 0 0,0 19,20V16H20.5A2.5,2.5 0 0,0 23,13.5A2.5,2.5 0 0,0 20.5,11Z"></path></svg></i><!--]--></div><!----><!--[--><div class="v-toolbar-title v-app-bar-title" style="" data-v-9fd9280d=""><div class="v-toolbar-title__placeholder"><!----><!--[--><a href="/" class="title-link" data-v-9fd9280d=""><span class="d-none d-md-inline" data-v-9fd9280d="">Duet3D Plugin Repository</span><span class="d-md-none" data-v-9fd9280d="">Plugins</span></a><!--]--></div></div><div class="v-input v-input--horizontal v-input--center-affix v-input--indent-details v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-text-field v-select v-select--single v-select--selected line-select mr-3" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-field v-field--active v-field--appended v-field--center-affix v-field--dirty v-field--flat v-field--prepended v-field--no-label v-field--variant-solo-filled v-theme--light v-locale--is-ltr" style="" role="combobox"><div class="v-field__overlay"></div><div class="v-field__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><div class="v-field__prepend-inner"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M6,4H18V5H21V7H18V9H21V11H18V13H21V15H18V17H21V19H18V20H6V19H3V17H6V15H3V13H6V11H3V9H6V7H3V5H6V4M11,15V18H12V15H11M13,15V18H14V15H13M15,15V18H16V15H15Z"></path></svg></i></div><div class="v-field__field" data-no-activator=""><!----><!----><!--[--><!--[--><!----><div class="v-field__input" data-no-activator=""><!--[--><!--[--><!--[--><input type="hidden" value="3.7"><!--]--><!--[--><!----><!----><!--]--><!--[--><div class="v-select__selection"><span class="v-select__selection-text">v3.7<!----></span></div><!--]--><!--]--><!--]--><input value="v3.7" size="1" role="combobox" type="text" aria-labelledby="input-v-3-label" id="input-v-3" inputmode="none" aria-expanded="false" aria-controls="menu-v-1" aria-label="Firmware version"></div><!----><!--]--><!--]--></div><!----><div class="v-field__append-inner"><!--[--><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default v-select__menu-icon" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7,10L12,15L17,10H7Z"></path></svg></i><!----><!--]--><!--]--></div><div class="v-field__outline" style=""><!----><!----></div></div><!--]--></div><!----><!----></div><div class="v-input v-input--horizontal v-input--center-affix v-input--density-compact v-theme--light v-locale--is-ltr v-input--dirty v-switch v-switch--inset v-switch--size-default standalone-switch mr-2" style="" data-v-9fd9280d=""><!----><div class="v-input__control"><!--[--><div class="v-selection-control v-selection-control--density-compact" style=""><div class="v-selection-control__wrapper" style=""><!--[--><div class="v-switch__track" style=""><!----><!----></div><!--]--><div class="v-selection-control__input"><!--[--><!--[--><input id="switch-v-6" aria-disabled="false" type="checkbox" value="true" indeterminate="false" title="Hide plugins that need an SBC"><div class="v-switch__thumb" style=""><!----></div><!--]--><!--]--></div></div><label class="v-label v-label--clickable" style="" for="switch-v-6"><!----><!--[--><!--[--><span class="d-none d-sm-inline" data-v-9fd9280d="">Standalone mode only</span><span class="d-sm-none" data-v-9fd9280d="">Standalone</span><!--]--><!--]--></label></div><!--]--></div><!----><!----></div><!--[--><!--[--><button type="button" class="v-btn v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text" style="" aria-haspopup="menu" aria-expanded="false" aria-controls="v-menu-v-9" aria-owns="v-menu-v-9" aria-label="Guides" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 21.5C10.65 20.65 8.2 20 6.5 20C4.85 20 3.15 20.3 1.75 21.05C1.65 21.1 1.6 21.1 1.5 21.1C1.25 21.1 1 20.85 1 20.6V6C1.6 5.55 2.25 5.25 3 5C4.11 4.65 5.33 4.5 6.5 4.5C8.45 4.5 10.55 4.9 12 6C13.45 4.9 15.55 4.5 17.5 4.5C18.67 4.5 19.89 4.65 21 5C21.75 5.25 22.4 5.55 23 6V20.6C23 20.85 22.75 21.1 22.5 21.1C22.4 21.1 22.35 21.1 22.25 21.05C20.85 20.3 19.15 20 17.5 20C15.8 20 13.35 20.65 12 21.5M12 8V19.5C13.35 18.65 15.8 18 17.5 18C18.7 18 19.9 18.15 21 18.5V7C19.9 6.65 18.7 6.5 17.5 6.5C15.8 6.5 13.35 7.15 12 8M13 11.5C14.11 10.82 15.6 10.5 17.5 10.5C18.41 10.5 19.26 10.59 20 10.78V9.23C19.13 9.08 18.29 9 17.5 9C15.73 9 14.23 9.28 13 9.84V11.5M17.5 11.67C15.79 11.67 14.29 11.93 13 12.46V14.15C14.11 13.5 15.6 13.16 17.5 13.16C18.54 13.16 19.38 13.24 20 13.4V11.9C19.13 11.74 18.29 11.67 17.5 11.67M20 14.57C19.13 14.41 18.29 14.33 17.5 14.33C15.67 14.33 14.17 14.6 13 15.13V16.82C14.11 16.16 15.6 15.83 17.5 15.83C18.54 15.83 19.38 15.91 20 16.07V14.57Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[--><span class="d-none d-md-inline" data-v-9fd9280d="">Guides</span><!--]--><!--]--></span><!----><!----></button><!--]--><!----><!--]--><a href="https://forum.duet3d.com" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="Forum" title="Forum" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17,12V3A1,1 0 0,0 16,2H3A1,1 0 0,0 2,3V17L6,13H16A1,1 0 0,0 17,12M21,6H19V15H6V17A1,1 0 0,0 7,18H18L22,22V7A1,1 0 0,0 21,6Z"></path></svg></i></span><!----><!----></a><a href="https://github.com/Duet3D/PluginRepository" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-text d-none d-sm-flex" style="" target="_blank" aria-label="GitHub" title="GitHub" data-v-9fd9280d=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><!----><!----></a><!--]--><!----></div><!--]--><!--[--><!----><!--]--></header><main class="v-main" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:56px;--v-layout-bottom:0px;transition:none !important;" data-v-9fd9280d=""><!--[--><div class="v-container v-locale--is-ltr" style="" data-v-7a8c307b=""><div class="d-flex align-center flex-wrap ga-2 mb-1" data-v-7a8c307b=""><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-text" style="" aria-label="Back" title="Back" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"></path></svg></i></span><!----><!----></button><div class="v-avatar v-theme--light v-avatar--density-default v-avatar--variant-flat" style="width:40px;height:40px;" data-v-7a8c307b=""><div class="v-responsive v-img v-img--booting" style=""><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!----><!----><!----><!----><!----><!--]--><!--]--><!----></div><!--[--><!----><span class="v-avatar__underlay"></span><!--]--></div><h1 class="text-h4" data-v-7a8c307b="">3D Printing</h1><span class="v-chip v-chip--label v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->Third-party<!--]--></div><!----><!----></span><div class="v-spacer" style="" data-v-7a8c307b=""></div><!----></div><p class="text-medium-emphasis mb-4" data-v-7a8c307b="">3D printing page: heaters, PID tuning, pellet or filament extruder · by <a href="/authors/jhonf441" class="" data-v-7a8c307b="">jhonf441</a></p><div class="v-alert v-theme--light text-warning v-alert--density-compact v-alert--variant-tonal mb-4" style="" role="alert" data-v-7a8c307b=""><!--[--><!----><span class="v-alert__underlay"></span><!--]--><!----><!----><div class="v-alert__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"></path></svg></i></div><div class="v-alert__content"><!----><!----><!--[--><!--[--> This plugin is made and maintained by a third party. Duet3D does not test, endorse or support it. Install it at your own risk. <!--]--><!--]--></div><!----><div class="v-alert__close"><button type="button" class="v-btn v-btn--icon v-theme--light v-btn--density-default v-btn--size-x-small v-btn--variant-text" style="" aria-label="Close"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator=""><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"></path></svg></i></span><!----><!----></button><!----></div></div><div class="v-row v-row--density-default" style="" data-v-7a8c307b=""><div class="v-col v-col--cols-lg-8 order--2 order-lg-1 v-col--cols-12 order-2" style="" data-v-7a8c307b=""><div class="v-btn-group v-btn-group--horizontal v-btn-group--divided v-btn-group--size-default v-theme--light v-btn-group--density-comfortable v-btn-toggle v-btn-toggle--has-color mb-4" style="" data-v-7a8c307b=""><!--[--><button type="button" class="v-btn v-btn--active v-btn--flat v-theme--light text-primary v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="overview" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,3C3.89,3 3,3.89 3,5V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.11,3 19,3H5M5,5H19V19H5V5M7,7V9H17V7H7M7,11V13H17V11H7M7,15V17H14V15H7Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Overview<!--]--><!--]--></span><!----><!----></button><button type="button" class="v-btn v-btn--flat v-theme--light v-btn--density-comfortable v-btn--size-default v-btn--variant-outlined" style="height:auto;" value="downloads" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Downloads (0)<!--]--><!--]--></span><!----><!----></button><!--]--></div><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-text readme pa-6" style="" data-v-7a8c307b=""><h1>WorkshopPrinting (3D printing)</h1>
+<p>&lt;!-- notice:start --&gt;</p>
+<blockquote>
+<p><strong>Read before installing.</strong> This plugin runs with real permissions on your machine. Read <a href="https://github.com/jhonf441/WorkshopPrinting/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer nofollow ugc">SECURITY.md</a> and the section <strong>Permissions and what it changes</strong> below: they say what it can do, which files it writes, and what it sends outside your network (nothing, unless you turn a feature on).</p>
+</blockquote>
+<blockquote>
+<p><strong>The Workshop users and roles do not protect DWC itself.</strong> Anyone who can open DWC on your network can send G-code, move the machine, edit <code>config.g</code> and upload files, whatever the Workshop roles say: Duet has no roles of its own. Set a DWC password (<code>M551</code>) and keep the machine on a network you trust.
+&lt;!-- notice:end --&gt;</p>
+</blockquote>
+<p>Page <code>/Plugins/Printing</code> ("3D printing"). Heaters, extruder, material profiles and the current job (FFF mode): state, preheat and configuration, head and mode guide, printer tests, pellet zones and feed, extruder flow, nozzle change and PID calibration (M303). It is made for pellet extruders and also works with a filament extruder (see <em>Extruder type</em>).</p>
+<p>Version documented: 2.37.x on DWC 3.6.3.</p>
+<h2>1. Requirements</h2>
+<ol>
+<li>WorkshopService running. 2. FFF mode defined in the machine (<code>sys/modefff.g</code>: tool with extruder, heaters, sensors, fans). 3. Mode FFF enabled in the Machine plugin (Machine &gt; Machine modes).</li>
+</ol>
+<h2>2. Install</h2>
+<ol>
+<li>Install WorkshopService. 2. DWC &gt; Settings &gt; Plugins &gt; Install <code>WorkshopPrinting-&lt;ver&gt;.zip</code>; Start. Reload DWC. 3. Open <em>Plugins &gt; 3D printing</em>. 4. Verify: the header chips "All fine" and "Mode FFF" and the side bar with the Operate, Prepare and Configure groups.</li>
+</ol>
+<h2>3. Functions</h2>
+<p>The page is "3D printing" (side menu: Plugins &gt; Printing). Its side bar has three groups: "Operate" (Status, Current job, Tool, Bed (live)), "Prepare" (Job files, Profiles, Prepare job) and "Configure" (Tests, Head and mode, Extruder zones, Bed zones, Extruder and flow, PID). The Tool entry shows the part that fits the tool: the pellet panel for a pellet extruder, or the filament panel with the load and unload assistant for a filament extruder; with a filament extruder the Extruder zones entry is hidden (see Extruder type). The temperatures and values in the pictures are examples.</p>
+<h3>Page header and side bar</h3>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/01-status-cards.png" alt="Status"></p>
+<p>Picture 1: the page header (red rectangle at the top right), the side bar (left) and the heater rows of Status.</p>
+<h4>Header chips</h4>
+<ul>
+<li>What: the overall state ("All fine", or the number of things to look at), the machine mode ("Mode FFF") and the active tool.</li>
+<li>Where: top right of the page header (picture 1).</li>
+<li>How: read only. Heater faults, cold extrusion allowed and a mode other than FFF show here as attention items.</li>
+</ul>
+<h4>Side bar</h4>
+<ul>
+<li>What: the sections of the page in three groups, Operate, Prepare and Configure. It shows only what your role may use.</li>
+<li>Where: left of the page (picture 1). The arrow at its top collapses it to icons.</li>
+<li>How: press a section to open it.</li>
+</ul>
+<h4>Start-up checklist</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/25-startup-checklist.png" alt="Start-up"></p>
+<p>Picture 25: the start-up checklist opened from the rocket icon.</p>
+<ul>
+<li>What: what this page needs from the machine, with a progress bar and the list of cards to review.</li>
+<li>Where: the rocket icon at the right end of the header (picture 25).</li>
+<li>How: press the icon; "Show them" lists the cards.</li>
+</ul>
+<h3>Operate</h3>
+<h4>Status</h4>
+<ul>
+<li>What: one row per heater (bed and each nozzle zone) with the temperature, the target, the limit, the heating state and a power bar. At the top right of the Status card, the "Turn all off" button.</li>
+<li>Where: Operate &gt; Status, top (picture 1).</li>
+<li>How: read only.</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/02-status-fans-and-config.png" alt="Status, lower part"></p>
+<p>Picture 2: fans, the cold extrusion protection and the list "How it is configured".</p>
+<h4>Temperatures chart</h4>
+<ul>
+<li>What: the temperature of every heater for the last 5 or 10 minutes. Solid line: temperature; dashes: target; dots: the limit (M143), with the Limits button.</li>
+<li>Where: below the heaters (picture 1 and 2). Tap the chart to see the values at that moment.</li>
+<li>How: choose 5 min or 10 min.</li>
+</ul>
+<h4>Fans</h4>
+<ul>
+<li>What: each fan with its speed; "(automatic)" marks a fan that follows a temperature.</li>
+<li>Where: under the chart (picture 2, first red rectangle).</li>
+<li>How: read only; the speed is changed in the Tool section.</li>
+</ul>
+<h4>Turn all off</h4>
+<ul>
+<li>What: sets the target of every heater to off.</li>
+<li>Where: button at the top right of the Status card (picture 1).</li>
+<li>How: press it; it changes the real machine.</li>
+</ul>
+<h4>How it is configured</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/03-status-heater-detail.png" alt="Heater detail"></p>
+<p>Picture 3: a heater opened: where it belongs, output, sensor, limit, model and control.</p>
+<ul>
+<li>What: for each heater, the tool and zone it belongs to, its sensor (M308), its limit (M143), its model (M307) and the PID in use.</li>
+<li>Where: the fold "How it is configured" under the fans (picture 2); open it and then a row (picture 3).</li>
+<li>How: open a row; "Read from the board" asks the board for M950, M308, M307 and M143 and shows the answers (read only).</li>
+</ul>
+<h4>Cold extrusion</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/04-status-cold-extrusion.png" alt="Cold extrusion"></p>
+<p>Picture 4: the cold extrusion protection.</p>
+<ul>
+<li>What: tells whether the extruder is locked (it does not push below the minimum nozzle temperature nor retract below its own) and lets a technician allow it.</li>
+<li>Where: block beside the fans in Status (picture 4).</li>
+<li>How: "Allow cold extrusion" unlocks it until the board restarts. It switches a protection off: use it only when you know why.</li>
+</ul>
+<h4>Pellet panel</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/05-pellet-panel.png" alt="Pellet panel"></p>
+<p>Picture 5: the extruder drawing and the editor of the selected zone.</p>
+<ul>
+<li>What: live drawing of the pellet extruder: hopper with its feeding state, the screw motor, the throat and part fans and the heat zones with temperature, setpoint and power. The colour says the state: at temperature, heating, overshoot, fault or off.</li>
+<li>Where: Operate &gt; Tool, with the fold "See scheme and settings" open (a pellet tool). Tap a part of the drawing to see its editor under it (red rectangles in picture 5).</li>
+<li>How: tap a zone; type a temperature and press "Heat this zone" or "Turn zone off". "Tune PID" opens the PID section for that zone.</li>
+<li>Watch out: the buttons heat the real machine.</li>
+</ul>
+<h4>Screw motor</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/06-pellet-panel-motor.png" alt="Screw motor"></p>
+<p>Picture 6: the motor selected.</p>
+<ul>
+<li>What: speed and data of the screw motor, a short motor test (extrude or retract a few millimetres), the flow factor, the pressure advance and a shortcut to the flow calibration.</li>
+<li>Where: tap the motor in the drawing (picture 6).</li>
+<li>How: type length and speed and press Extrude or Retract; type a flow percentage or a pressure advance and press Apply. The motor does not run while a zone is below the cold extrusion temperature.</li>
+<li>Watch out: flow applies now and is lost when the board restarts; pressure advance is also kept for the start when a technician applies it.</li>
+</ul>
+<h4>Fans (live)</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/07-pellet-panel-fan.png" alt="Fan editor"></p>
+<p>Picture 7: the throat fan selected.</p>
+<ul>
+<li>What: for a thermostatic fan, the temperature where it starts and the one where it reaches full speed.</li>
+<li>Where: tap a fan in the drawing (picture 7).</li>
+<li>How: type both temperatures and press Apply. The saved value stays in the configuration file.</li>
+</ul>
+<h4>Hopper feeding</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/08-pellet-panel-feeding.png" alt="Hopper feeding"></p>
+<p>Picture 8: the hopper selected.</p>
+<ul>
+<li>What: the level sensor, the feeding mechanism and a manual feed.</li>
+<li>Where: tap the hopper in the drawing (picture 8).</li>
+<li>How: "Feed 6 s" runs the mechanism for the configured time. In automatic mode the board feeds by itself when the sensor says the hopper is empty.</li>
+</ul>
+<h4>Profiles</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/09-materials.png" alt="Profiles"></p>
+<p>Picture 9: the list of profiles and the editor of the chosen one.</p>
+<ul>
+<li>What: one profile per plastic: the list (left) shows its type and its nozzle and bed temperature; the editor (right) has the basics (name, type Pellet or Filament, nozzle, bed, fan and density; the density is used by the flow calibration) and the temperature of each nozzle and bed zone.</li>
+<li>Where: Prepare &gt; Profiles (picture 9).</li>
+<li>How: pick a profile and press Preheat to heat the bed and the nozzle (zone 1 goes to the profile temperature and the others follow the steps of Extruder zones, unless they have their own value); edit the fields and press Save; New creates a profile and Duplicate copies the chosen one. A value above the machine limit shows in red.</li>
+<li>Watch out: Preheat heats the real machine.</li>
+</ul>
+<h4>Load material</h4>
+<ul>
+<li>What: a short assistant to feed filament into a filament tool or take it out: heat to the material temperature, push or pull a length at a safe speed, cool down. It is hidden for a pellet tool.</li>
+<li>Where: Operate &gt; Tool, under the filament panel (operator).</li>
+<li>How: 1. choose the material (its nozzle temperature comes from its profile; "Tool temperature" uses the target the tool already has) and press Heat twice; wait for "ready". 2. press Load or Unload twice. When the board has the filament macros (<code>0:/filaments/&lt;name&gt;/load.g</code> and <code>unload.g</code>) the buttons run M701 / M702 (M701 only with a material chosen, since its name is the folder; with "Tool temperature" Load moves directly); otherwise they move the extruder directly (M83 + G1 E) with the length (1 to 800 mm) and the speed (1 to 20 mm/s) you type; unloading pushes 3 mm first to soften the tip. 3. Cool down if you are not printing now (it turns the heaters off and clears the active and standby temperatures of the tool, <code>M568 S0 R0 A0</code>, so nothing heats it again when the tool is selected later).</li>
+<li>Watch out: the extruder never moves while the nozzle is below the cold extrusion temperature of the board, with a job running, or when the nozzle reads no temperature; Heat and Cool down are not offered either with a job running or the machine busy (the temperatures of a job come from the file). The reason is written next to the buttons.</li>
+</ul>
+<h4>Current job</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/11-job-running.png" alt="Current job running"></p>
+<p>Picture 11: a job in progress.</p>
+<ul>
+<li>What: the state of the print (file, progress, layer, height, elapsed and remaining time), the card of the file, the job controls and live adjustments, and a layer view with a 3D view. The temperatures are in Status ("See temperatures" opens it).</li>
+<li>Where: Operate &gt; Current job (picture 11).</li>
+<li>How: the state follows the job the machine is running.</li>
+</ul>
+<h4>Job control</h4>
+<ul>
+<li>What: the controls of the print in progress, in the Current job section under the print state: Pause (M25), Resume (M24) and Cancel (M0, two taps, only while paused, like DWC); Z baby-stepping (M290) in steps of 0.02 and 0.05 mm (two taps per step) with the sum the board applies and "Reset to 0" (two taps); the speed factor (M220, 10 to 300 %) and the flow factor of each extruder of the tool (M221 D, 10 to 300 %).</li>
+<li>Where: Operate &gt; Current job (operator; a viewer sees the values with the buttons grey).</li>
+<li>How: the Z steps and the percentages work only while a job runs (a printing or paused file job, or a live job); with no job their buttons are grey and the card says so. They apply at once and stay applied after the job ends, until you put them back, the board restarts or a file changes them: with no job running the card warns about what a job left applied (Z sum, speed, flow), and "Reset to 0" and "100 %" are always available to put it back before the next job. The Z sum is capped at 2 mm either way: more than that is a wrong Z offset, not a correction. A live job has its controls in the Jog bar.</li>
+</ul>
+<h4>3D view</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/10-job-3d-view.png" alt="3D view"></p>
+<p>Picture 10: the 3D view of a file with the layer slider.</p>
+<ul>
+<li>What: the G-code of a file of <code>0:/gcodes</code> drawn in 3D, layer by layer. It only shows; nothing is sent to the machine.</li>
+<li>Where: "Layer view" under the live adjustments: the file list and "View in 3D"; the slider and the view buttons under it (picture 10).</li>
+<li>How: choose a file and press "View in 3D". Move the slider to see up to a layer ("Up to this layer") or only that layer ("Only this layer"). Drag to turn, wheel or two fingers to zoom; Isometric, Top, Front and Show bed set the view.</li>
+</ul>
+<h3>Configure</h3>
+<h4>Tests</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/12-printer-tests.png" alt="Printer tests"></p>
+<p>Picture 12: the guided tests.</p>
+<ul>
+<li>What: a checklist of 8 steps (temperature sensors, each heater heats, fans, the extruder pushes outward, extruder flow, and more). "Each heater heats" is a real test, one by one: it sets the heater to 60 °C (the bed and the chamber to 40) and checks that it rises 5 °C in less than 2 minutes, then turns it off.</li>
+<li>Where: Configure &gt; Tests (picture 12).</li>
+<li>How: open the step and press the test button of a heater (for example "Test bed"); the next step opens when it is done.</li>
+<li>Watch out: the tests heat the machine; never run them unattended.</li>
+</ul>
+<h4>Head and mode</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/13-head-change-guide.png" alt="Head and mode"></p>
+<p>Picture 13: the head and mode guide.</p>
+<ul>
+<li>What: a guide to change the head of a machine that works in several modes: turn the laser or the spindle off (M5), raise Z 30 mm, remove the head and mount the pellet extruder (connect heater, thermistor, fans and driver, with the machine off or the motors still), put the print surface on and clear the bed, switch the mode, home (G28) and check the nozzle Z height before the first layer.</li>
+<li>Where: Configure &gt; Head and mode (picture 13). It appears only when the machine uses more than one mode.</li>
+<li>How: choose the target mode (for example FFF or CNC when the machine is in Laser), then do the steps in order.</li>
+<li>Watch out: "Raise Z" and "Home" move the machine; make sure nothing is in the way and the machine is powered.</li>
+</ul>
+<h4>Extruder zones</h4>
+<ul>
+<li>What: where the pellet extruder is configured: heat zones, fans, feeding, motor, nozzle and panel layout. What you watch and run live is in the Tool section. It writes <code>modefff.g</code> with a <code>.bak</code> copy; reload FFF mode afterwards.</li>
+<li>Where: Configure &gt; Extruder zones, with six parts that open one at a time (pictures 14 to 19). It is hidden with a filament extruder.</li>
+</ul>
+<h4>Heat zones</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/14-setup-zones.png" alt="Heat zones"></p>
+<p>Picture 14: the zones in order.</p>
+<ul>
+<li>What: the zones from the nozzle (zone 1) to the inlet, each with its heater and sensor, its temperature, its limit and the step: how many °C colder than the nozzle it works.</li>
+<li>Where: part "Heat zones" (picture 14).</li>
+<li>How: change the order with the arrows or by dragging a row (it tells what that implies before writing); type the steps and press "Save steps"; "+ Zone" adds a zone; "Monitoring sensor" opens a sensor to watch a zone.</li>
+<li>Watch out: keep the inlet colder than the nozzle so the pellet does not soften early. Saving changes the machine configuration.</li>
+</ul>
+<h4>Fans (setup)</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/15-setup-fans.png" alt="Fans"></p>
+<p>Picture 15: the fans of the board and the form to add one.</p>
+<ul>
+<li>What: the fans the board has with their output and speed, and a form to define a new fan (a part fan or a thermostatic throat fan): name, output connector and frequency.</li>
+<li>Where: part "Fans" (picture 15).</li>
+<li>How: press "Fan", fill the form and press "Add fan". The connector must be free and the fan wired there.</li>
+</ul>
+<h4>Feeding</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/16-setup-feeding.png" alt="Feeding"></p>
+<p>Picture 16: the feeding of the hopper.</p>
+<ul>
+<li>What: manual or automatic feeding, the level sensor (an input of the board and what value means "pellet"), the feeding mechanism (an output and its frequency) and the times: how long each run lasts, the wait between runs and the maximum time.</li>
+<li>Where: part "Feeding" (picture 16).</li>
+<li>How: choose the mode, fill the sensor and the mechanism and press "Save feeding". "Feed 6 s" tests the mechanism and "Remove feeding" deletes the lines.</li>
+<li>Watch out: saving writes lines into <code>modefff.g</code> (with a backup); the board uses them when FFF mode is reloaded.</li>
+</ul>
+<h4>Motor</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/17-setup-motor.png" alt="Motor"></p>
+<p>Picture 17: the screw motor data.</p>
+<ul>
+<li>What: steps per mm, microsteps, maximum speed, acceleration and jerk of the extruder motor, and the flow and pressure advance now in use. Below, the screw motor card: the acceleration, the jerk and the top speed as the board reports them (the speed in mm/s and in mm/min), three starting points to begin with (soft, balanced, fast) and the retraction (length and speed).</li>
+<li>Where: part "Motor" (picture 17).</li>
+<li>How: to change the acceleration, the jerk or the top speed press "Change in Machine" next to it: Machine &gt; Motion opens on that value, shows the change before it writes it, keeps a backup and records it in the history. Type the retraction and press "Save the retraction": it is applied now and saved in <code>modefff.g</code> with a <code>.bak</code> copy. "Calibrate screw flow" opens the Extruder section and "Open the pellet panel" the live panel.</li>
+<li>Watch out: Machine changes the first extruder only; for another extruder the card says so and you change its <code>M201</code>, <code>M203</code> and <code>M566</code> lines in the configuration file.</li>
+</ul>
+<h4>Nozzle</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/18-setup-nozzle.png" alt="Nozzle"></p>
+<p>Picture 18: the nozzle change guide.</p>
+<ul>
+<li>What: the firmware does not know the nozzle diameter. The guide takes you through a nozzle change (hot, because the pellet inside is hard when cold) and says what to redo with the new diameter. It keeps the calibrations of each diameter (flow, PID, pressure advance).</li>
+<li>Where: part "Nozzle" (picture 18).</li>
+<li>How: type the new diameter and the melt temperature and follow the guide.</li>
+<li>Watch out: the nozzle is hot while you change it.</li>
+</ul>
+<h4>Panel layout</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/19-setup-panel-layout.png" alt="Panel layout"></p>
+<p>Picture 19: vertical or horizontal.</p>
+<ul>
+<li>What: how the pellet scheme of the Tool section is drawn, with the extruder axis vertical or horizontal. It is a choice of the machine and it is saved.</li>
+<li>Where: part "Panel layout" (picture 19).</li>
+<li>How: press Vertical or Horizontal.</li>
+</ul>
+<h4>Extruder and flow</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/20-extruder-type-purge-flow.png" alt="Extruder"></p>
+<p>Picture 20: extruder type, purge and flow calibration.</p>
+<ul>
+<li>What: the extruder type, a purge and the calibration of the flow by weight.</li>
+<li>Where: Configure &gt; Extruder and flow (picture 20).</li>
+<li>How: see the next three functions.</li>
+</ul>
+<h4>Extruder type</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/22-extruder-filament-type.png" alt="Filament type"></p>
+<p>Picture 22: with Filament chosen the Extruder zones entry is gone and the flow guide talks about filament.</p>
+<ul>
+<li>What: the type is a choice of each tool, so one machine can have a pellet tool and a filament tool. Pellets (the default) shows the pellet scheme in Tool and the Extruder zones page for that tool. Filament shows the filament panel instead, hides Extruder zones and calibrates the flow with filament.</li>
+<li>Where: the Tool section says the type of the tool you are looking at, with a Change button; the setting itself is at the top of the Extruder and flow section (picture 20 and 22). With more than one tool, a Tool selector under the page header chooses which tool the page works on (by default the one the machine has now).</li>
+<li>How: choose the tool, then press Pellets or Filament (technician).</li>
+</ul>
+<h4>Purge</h4>
+<ul>
+<li>What: pushes plastic out of the nozzle: when starting, when changing material or to clean.</li>
+<li>Where: Extruder and flow section (picture 20).</li>
+<li>How: type the length and the speed and press Purge, then press again to confirm. Collect what comes out with tweezers (it is hot).</li>
+<li>Watch out: the nozzle must be at temperature.</li>
+</ul>
+<h4>Calibrate the flow (by weight)</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/21-extruder-flow-result.png" alt="Flow calculation"></p>
+<p>Picture 21: the calculation after typing the weight.</p>
+<ul>
+<li>What: the slicer computes the extrusion for a given filament diameter; you extrude a length, weigh what comes out and the page computes the new steps per mm (M92 E).</li>
+<li>Where: Extruder and flow section (picture 20 and 21).</li>
+<li>How: 1. Preheat the material and purge until it comes out evenly. 2. Choose the material, the diameter used in the slicer, the length and the speed and press "Extrude to weigh"; collect everything that comes out. 3. Weigh it (ideally with a 0.01 g scale) and type the weight: the page shows the expected weight, the measured one, the percentage and the new value. 4. "Apply now" uses it until the mode changes; "Save to modefff.g" keeps it (with a <code>.bak</code> copy).</li>
+<li>Watch out: if the result is very different from the expected one, check the weight, the diameter and that you collected everything before changing anything.</li>
+</ul>
+<h4>PID</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/23-pid-model.png" alt="PID model"></p>
+<p>Picture 23: the model of a heater.</p>
+<ul>
+<li>What: the PID calibration (M303) of each heater: it heats and cools several times to learn the heater response, with a chart of temperature and power sampled by the service. It also shows the model the board has now.</li>
+<li>Where: Configure &gt; PID (picture 23).</li>
+<li>How: choose the heater (Bed or a nozzle zone), type the temperature and press "Calibrate...". "Save to modefff.g" replaces the M307 line of that heater (with a <code>.bak</code> copy); "Read again" asks the board again.</li>
+<li>Watch out: it heats and cools the machine for several minutes; never run it unattended. While it lasts the status light marks an active risk.</li>
+</ul>
+<h4>Heater analysis</h4>
+<p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPrinting/main/img/24-pid-values-and-calcs.png" alt="PID values"></p>
+<p>Picture 24: the PID values and the calculations with them.</p>
+<ul>
+<li>What: "How it is and how it works" rates the model (for example Good) and lists the board values (heating, cooling, exponent, dead time, maximum power, voltage), the PID values with what each means, the limit and the sensor, and calculations with the target: the maximum at full power, the power to hold, the time to get there and the margin to the limit. A table lists all the heaters at a glance.</li>
+<li>Where: PID section, below the model (picture 24).</li>
+<li>How: read only.</li>
+</ul>
+<h2>4. Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Default</th>
+<th>If wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active mode</td>
+<td>Laser / CNC / FFF</td>
+<td>per machine</td>
+<td>Printing pages off outside FFF</td>
+</tr>
+<tr>
+<td>Extruder type (of each tool)</td>
+<td>Pellets or Filament</td>
+<td>Pellets</td>
+<td>Filament hides the pellet scheme and Extruder zones of that tool</td>
+</tr>
+<tr>
+<td>Zones (heater + sensor)</td>
+<td>Heater and sensor per pellet zone</td>
+<td>from <code>modefff.g</code></td>
+<td>Wrong sensor: thermal runaway or no heat</td>
+</tr>
+<tr>
+<td>Zone steps</td>
+<td>°C colder than the nozzle</td>
+<td>per material</td>
+<td>Equal or hotter inlet: jams the throat</td>
+</tr>
+<tr>
+<td>Pellet flow, nozzle diameter</td>
+<td>Extrusion calibration</td>
+<td>by weight</td>
+<td>Under or over extrusion</td>
+</tr>
+<tr>
+<td>PID values</td>
+<td>Heater loop</td>
+<td>from M303</td>
+<td>Oscillation or overshoot</td>
+</tr>
+</tbody>
+</table>
+<p>Files written: <code>sys/modefff.g</code> (backup <code>.bak-&lt;stamp&gt;</code>), <code>0:/sys/workshop/config/printing.json</code> (profiles, steps, feeding, panel layout, extruder type, nozzle profiles).</p>
+<h2>5. Roles</h2>
+<p>Viewing: any role. Heating, tests, preheat, fan changes, loading material, pausing / resuming / cancelling the job, Z baby-stepping and the speed and flow factors: operator or technician; changes to the configuration (zones, feeding, extruder type, flow, PID) and allowing cold extrusion: technician or admin. Without users: admin.</p>
+<h2>6. API operations used</h2>
+<p><code>jobs.preview</code>, <code>pid.trace</code>, <code>risk.start</code>, <code>risk.end</code> (marks hot operations as risk for the status light), <code>activity.log</code>, <code>view.heartbeat</code>, <code>settings.*</code>.</p>
+<h2>7. Troubleshooting</h2>
+<ol>
+<li>Printing pages are grey or off: the machine is not in FFF mode; use the mode button of the Control bar or the Machine plugin.</li>
+<li>"Z not homed": home the machine first.</li>
+<li>After saving the configuration the board does not use it: reload FFF mode (the page says so).</li>
+<li>PID chart empty: the process <code>pid_trace</code> rests when Printing is stopped.</li>
+<li>No pellet scheme in Tool: the extruder type is Filament (Extruder and flow section).</li>
+</ol>
+<p>&lt;!-- permissions:start --&gt;</p>
+<h2>Permissions and what it changes</h2>
+<p>Risk: <strong>Medium (heats; edits the mode files)</strong>. Read this before installing; the full document is <code>security.md</code> of the Workshop plugins.</p>
+<p><strong>DSF permissions:</strong> none. It is a page of DWC (it runs in your browser) and everything it does goes through the API of <code>WorkshopService</code>, which applies the roles (viewer, operator, technician, administrator) in the server.</p>
+<p><strong>Depends on:</strong> <code>WorkshopService</code> (install it first, uninstall it last).</p>
+<p><strong>Files it writes:</strong></p>
+<ul>
+<li><code>modefff.g</code>, <code>select*.g</code> and <code>printing.json</code> through a preview and a <code>.bak</code> copy</li>
+<li>its PID and pellet settings under <code>0:/sys/workshop/</code></li>
+</ul>
+<p><strong>Safety notes:</strong></p>
+<ul>
+<li>Heating tests and PID tuning ask for a double tap and stay off unless you start them.</li>
+</ul>
+<p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
+<p>&lt;!-- permissions:end --&gt;</p>
+<h2>8. Limits</h2>
+<p>Made for pellet extruders by default; for a filament extruder, set the extruder type to Filament in the Extruder and flow section (it hides the pellet scheme and Extruder zones). The nozzle diameter is not known by the firmware; heater tests and PID heat the machine: do them with someone present.</p>
+</div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div><div class="v-col v-col--cols-lg-4 order--1 order-lg-2 v-col--cols-12 order-1" style="" data-v-7a8c307b=""><div class="v-card v-theme--light v-card--density-default rounded-lg v-card--variant-elevated" style="" data-v-7a8c307b=""><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--light v-locale--is-ltr" style="top:0;height:0;--v-progress-linear-height:2px;--v-progress-reveal-duration:900ms;--v-progress-chunk-gap:4px;" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100"><!--[--><!----><div class="v-progress-linear__background" style=""></div><div class="v-progress-linear__buffer" style="width:0%;"></div><!----><div class="v-progress-linear__indeterminate"><!----><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!--]--><!----></div></div><!----><!----><!--[--><div class="v-card-title text-subtitle-1 font-weight-bold pt-4 px-4" style="" data-v-7a8c307b="">Details</div><div class="v-list v-theme--light bg-transparent v-list--density-compact v-list--one-line px-1" style="" tabindex="0" role="list" data-v-7a8c307b=""><!--[--><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">42 downloads</div><div class="v-list-item-subtitle" style="">0 this week</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M5.5,10.25L7,14H4L5.5,10.25M18.5,10.25L20,14H17L18.5,10.25Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">GPL-3.0-or-later</div><div class="v-list-item-subtitle" style="">Licence</div><!----></div><!----></div><div class="v-list-item v-theme--light v-list-item--density-compact v-list-item--one-line rounded-0 v-list-item--variant-text" style="" role="listitem" data-v-7a8c307b=""><!--[--><!----><span class="v-list-item__underlay"></span><!--]--><div class="v-list-item__prepend"><!--[--><!----><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true" density="compact"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z"></path></svg></i><!--]--><div class="v-list-item__spacer"></div></div><div class="v-list-item__content" data-no-activator=""><div class="v-list-item-title" style="">2026-12-01</div><div class="v-list-item-subtitle" style="">Listed since</div><!----></div><!----></div><!--]--></div><div class="v-card-text pt-2" style="" data-v-7a8c307b=""><!--[--><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->fff<!--]--></div><!----><!----></span><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->3d-printing<!--]--></div><!----><!----></span><span class="v-chip v-theme--light v-chip--density-default v-chip--size-small v-chip--variant-tonal mr-1 mb-1" style="" draggable="false" data-v-7a8c307b=""><!--[--><!----><span class="v-chip__underlay"></span><!--]--><!----><!----><div class="v-chip__content" data-no-activator=""><!--[-->pellet<!--]--></div><!----><!----></span><!--]--></div><hr class="v-divider v-theme--light" style="border-style:solid;" aria-orientation="horizontal" data-v-7a8c307b=""><div class="v-card-text d-flex flex-column ga-2" style="" data-v-7a8c307b=""><a href="https://github.com/jhonf441/WorkshopPrinting" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Source code<!--]--><!--]--></span><!----><!----></a><a href="https://github.com/jhonf441/WorkshopPrinting" class="v-btn v-btn--block v-theme--light v-btn--density-default v-btn--size-default v-btn--variant-tonal" style="" target="_blank" rel="nofollow" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Homepage<!--]--><!--]--></span><!----><!----></a><!----><a href="https://github.com/Duet3D/PluginRepository/issues/new?assignees=chrishamm&amp;labels=abuse-report&amp;template=PluginReport.yml&amp;title=%5BPluginReport%5D%3A+WorkshopPrinting&amp;PluginID=WorkshopPrinting" class="v-btn v-btn--block v-theme--light text-error v-btn--density-default v-btn--size-default v-btn--variant-outlined" style="" target="_blank" data-v-7a8c307b=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><span class="v-btn__prepend"><i class="v-icon notranslate v-theme--light v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M13 13H11V7H13M11 15H13V17H11M15.73 3H8.27L3 8.27V15.73L8.27 21H15.73L21 15.73V8.27L15.73 3Z"></path></svg></i></span><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->Report this plugin<!--]--><!--]--></span><!----><!----></a></div><!--]--><!----><!--[--><!----><span class="v-card__underlay"></span><!--]--></div></div></div></div><!--]--></main><footer class="v-footer v-theme--light justify-center text-caption text-medium-emphasis" style="height:auto;" data-v-9fd9280d=""> Listed plugins are made and maintained by third parties. <a href="https://github.com/Duet3D/PluginRepository" target="_blank" class="ml-1" data-v-9fd9280d="">Duet3D Plugin Repository</a><span class="ml-1" data-v-9fd9280d="">(34 plugins, updated 2026-12-01, site v1.0.0)</span></footer><!--]--></div></div></div>
+	
+
+</body></html>
