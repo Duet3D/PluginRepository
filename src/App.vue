@@ -17,7 +17,7 @@
 	<v-app>
 		<v-app-bar color="primary" density="comfortable">
 			<template #prepend>
-				<v-btn to="/" :icon="mdiPuzzle" aria-label="All plugins" />
+				<v-icon :icon="mdiPuzzle" class="ml-2" />
 			</template>
 			<v-app-bar-title>
 				<router-link to="/" class="title-link">
