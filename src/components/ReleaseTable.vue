@@ -18,7 +18,10 @@
 					</td>
 					<td><a :href="asset.url" rel="nofollow">{{ asset.name }}</a></td>
 					<td>
-						<span v-for="(version, platform) in asset.platforms" :key="platform" class="mr-2">{{ platformNames[platform] }} {{ version }}</span>
+						<span v-for="(version, platform) in asset.platforms" :key="platform" class="mr-2 text-no-wrap">
+							{{ platformNames[platform] }} {{ version }}
+							<v-icon v-if="isExactVersion(version)" :icon="mdiAlertCircleOutline" color="warning" size="small" :title="`Installs only on ${platformNames[platform]} ${version} exactly`" />
+						</span>
 						<span v-if="asset.platforms.dsf && !asset.sbcRequired" class="text-medium-emphasis">(SBC optional)</span>
 					</td>
 					<td>{{ formatSize(asset.size) }}</td>
@@ -30,8 +33,11 @@
 </template>
 
 <script setup lang="ts">
+import { mdiAlertCircleOutline } from "@mdi/js";
+
 import { formatDate, formatSize } from "../catalog.ts";
 import type { LineRelease } from "../catalog.ts";
+import { isExactVersion } from "../../generator/schema.ts";
 import type { Platform } from "../../generator/schema.ts";
 
 defineProps<{ releases: LineRelease[] }>();

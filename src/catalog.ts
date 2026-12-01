@@ -1,6 +1,7 @@
 import { ref } from "vue";
 
 import catalogJson from "../generated/catalog.json";
+import { lineMatches } from "../generator/schema.ts";
 import type { Catalog, CatalogAsset, CatalogPlugin, CatalogRelease } from "../generator/schema.ts";
 
 export const catalog = catalogJson as Catalog;
@@ -11,7 +12,7 @@ export interface LineRelease extends CatalogRelease {
 }
 
 /** Newest firmware line that has at least one stable release */
-export const defaultLine = catalog.lines.find(line => catalog.plugins.some(plugin => plugin.releases.some(release => !release.prerelease && release.assets.some(asset => asset.line === line)))) ?? catalog.lines[0] ?? "";
+export const defaultLine = catalog.lines.find(line => catalog.plugins.some(plugin => plugin.releases.some(release => !release.prerelease && release.assets.some(asset => lineMatches(asset.line, line))))) ?? catalog.lines[0] ?? "";
 
 /** Selected firmware line, shared by all pages */
 export const selectedLine = ref(defaultLine);
@@ -31,7 +32,7 @@ export function findPlugin(id: string): CatalogPlugin | undefined {
 
 export function releasesForLine(plugin: CatalogPlugin, line: string | null): LineRelease[] {
 	return plugin.releases
-		.map(release => ({ ...release, assets: release.assets.filter(asset => asset.line === line && !(standaloneOnly.value && asset.sbcRequired)) }))
+		.map(release => ({ ...release, assets: release.assets.filter(asset => ((line === null) ? asset.line === null : lineMatches(asset.line, line)) && !(standaloneOnly.value && asset.sbcRequired)) }))
 		.filter(release => release.assets.length > 0);
 }
 

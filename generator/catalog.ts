@@ -6,7 +6,7 @@ import { downloadAsset, fetchRepoFile, listReleases } from "./lib/github.ts";
 import { readManifestFromZip, toCatalogManifest } from "./lib/manifest.ts";
 import { renderReadme } from "./lib/readme.ts";
 import { pluginAssets } from "./lib/release.ts";
-import { assetLine, compareLines, SCHEMA_VERSION } from "./schema.ts";
+import { assetLine, compareLines, isMinorLine, SCHEMA_VERSION } from "./schema.ts";
 import type { Catalog, CatalogAsset, CatalogManifest, CatalogPlugin, CatalogRelease, RegistryEntry } from "./schema.ts";
 import type { GitHubAsset } from "./lib/github.ts";
 
@@ -51,7 +51,7 @@ async function loadPreviousCatalog(): Promise<Catalog | null> {
 
 async function buildAsset(plugin: RegistryEntry, asset: GitHubAsset, cached: CatalogAsset | undefined): Promise<{ asset: CatalogAsset, manifest: CatalogManifest | null }> {
 	if (cached && cached.updatedAt === asset.updated_at && cached.size === asset.size) {
-		return { asset: { ...cached, url: asset.browser_download_url, downloads: asset.download_count }, manifest: null };
+		return { asset: { ...cached, url: asset.browser_download_url, downloads: asset.download_count, line: assetLine(cached.platforms) }, manifest: null };
 	}
 
 	const zip = await downloadAsset(asset.browser_download_url);
@@ -173,7 +173,7 @@ async function main(): Promise<void> {
 		await writeReadme(entry);
 	}
 
-	const lines = [...new Set(plugins.flatMap(plugin => plugin.releases.flatMap(release => release.assets.map(asset => asset.line))).filter(line => line !== null))].sort(compareLines);
+	const lines = [...new Set(plugins.flatMap(plugin => plugin.releases.flatMap(release => release.assets.map(asset => asset.line))).filter(isMinorLine))].sort(compareLines);
 	const catalog: Catalog = { schemaVersion: SCHEMA_VERSION, generatedAt: new Date().toISOString(), lines, plugins };
 	await writeFile(path.join(outDir, "catalog.json"), JSON.stringify(catalog));
 	console.log(`Wrote ${plugins.length} plugins, lines ${lines.join(", ")}`);

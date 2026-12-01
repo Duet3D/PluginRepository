@@ -53,5 +53,5 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
+          # Without keep_files only the destination directory is cleaned, the production site stays
           destination_dir: next
-          keep_files: true

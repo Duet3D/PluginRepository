@@ -14,9 +14,11 @@ const routes: RouteRecordRaw[] = [
 	{ path: "/", component: () => import("./pages/HomePage.vue") },
 	{ path: "/plugins/:id", component: () => import("./pages/PluginPage.vue"), props: true },
 	{ path: "/authors/:author", component: () => import("./pages/AuthorPage.vue"), props: true },
-	{ path: "/guide/submit", component: () => import("./pages/guide/SubmitGuide.vue") },
+	{ path: "/guide/submission", component: () => import("./pages/guide/SubmitGuide.vue") },
 	{ path: "/guide/update", component: () => import("./pages/guide/UpdateGuide.vue") },
-	{ path: "/guide/remove", component: () => import("./pages/guide/RemoveGuide.vue") },
+	{ path: "/guide/removal", component: () => import("./pages/guide/RemoveGuide.vue") },
+	// The VuePress site served pages as .html and both wikis still link to /guide/submission.html
+	{ path: "/:path(.*)\\.html", redirect: to => ({ path: to.path.replace(/\.html$/, ""), query: to.query }) },
 	{ path: "/:path(.*)*", component: () => import("./pages/NotFoundPage.vue") }
 ];
 

@@ -103,6 +103,7 @@ import { useRouter } from "vue-router";
 import DisclaimerAlert from "./DisclaimerAlert.vue";
 import ReleaseTable from "./ReleaseTable.vue";
 import { formatDate, newestRelease, pluginTitle, releasesForLine, reportUrl, selectedLine, standaloneOnly, weeklyDownloads } from "../catalog.ts";
+import { isMinorLine } from "../../generator/schema.ts";
 import type { CatalogManifest, CatalogPlugin } from "../../generator/schema.ts";
 
 const props = defineProps<{
@@ -119,7 +120,7 @@ const manifest = computed<CatalogManifest>(() => props.plugin.manifest ?? { name
 const lineReleases = computed(() => releasesForLine(props.plugin, selectedLine.value));
 const unknownReleases = computed(() => releasesForLine(props.plugin, null));
 const downloadCount = computed(() => [...lineReleases.value, ...unknownReleases.value].reduce((sum, release) => sum + release.assets.length, 0));
-const otherLines = computed(() => [...new Set(props.plugin.releases.flatMap(release => release.assets.map(asset => asset.line)).filter(line => line !== null && line !== selectedLine.value))]);
+const otherLines = computed(() => [...new Set(props.plugin.releases.flatMap(release => release.assets.map(asset => asset.line)).filter(isMinorLine).filter(line => line !== selectedLine.value))]);
 
 const latestRelease = computed(() => newestRelease(props.plugin, selectedLine.value));
 // A release with several zips for the same line has no single obvious download

@@ -41,9 +41,9 @@
 					</v-btn>
 				</template>
 				<v-list density="compact">
-					<v-list-item to="/guide/submit" :prepend-icon="mdiPlusBox" title="Submit a plugin" />
+					<v-list-item to="/guide/submission" :prepend-icon="mdiPlusBox" title="Submit a plugin" />
 					<v-list-item to="/guide/update" :prepend-icon="mdiPencil" title="Update a listing" />
-					<v-list-item to="/guide/remove" :prepend-icon="mdiDelete" title="Remove a plugin" />
+					<v-list-item to="/guide/removal" :prepend-icon="mdiDelete" title="Remove a plugin" />
 					<v-divider />
 					<v-list-item href="https://github.com/Duet3D/DuetWebControl/wiki/Third-Party-Plugins" target="_blank" :prepend-icon="mdiOpenInNew" title="Developing DWC plugins" />
 					<v-list-item href="https://github.com/Duet3D/DuetSoftwareFramework/wiki/Third-Party-Plugins" target="_blank" :prepend-icon="mdiOpenInNew" title="Developing DSF plugins" />

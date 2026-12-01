@@ -1,10 +1,10 @@
 <template>
 	<div class="d-flex flex-wrap ga-1">
-		<v-chip v-if="hasPlatform('dwc')" :prepend-icon="mdiWeb" color="blue" variant="tonal" size="x-small" label>DWC</v-chip>
-		<v-chip v-if="hasPlatform('dsf')" :prepend-icon="mdiServer" :color="sbcRequired ? 'deep-purple' : 'teal'" variant="tonal" size="x-small" label :title="sbcRequired ? 'Needs an SBC' : 'SBC component is optional'">
+		<v-chip v-if="hasPlatform('dwc')" :prepend-icon="mdiWeb" color="blue" variant="tonal" size="x-small" label title="DuetWebControl">DWC</v-chip>
+		<v-chip v-if="hasPlatform('dsf')" :prepend-icon="mdiServer" :color="sbcRequired ? 'deep-purple' : 'teal'" variant="tonal" size="x-small" label :title="sbcRequired ? 'Single-Board Computer (DSF) required' : 'Single-Board Computer (DSF) component is optional'">
 			{{ sbcRequired ? "SBC" : "SBC optional" }}
 		</v-chip>
-		<v-chip v-if="hasPlatform('rrf')" :prepend-icon="mdiChip" color="green" variant="tonal" size="x-small" label>RRF</v-chip>
+		<v-chip v-if="hasPlatform('rrf')" :prepend-icon="mdiChip" color="green" variant="tonal" size="x-small" label title="RepRapFirmware">RRF</v-chip>
 	</div>
 </template>
 

@@ -8,7 +8,7 @@
 			</v-col>
 			<v-col cols="7" md="4">
 				<v-chip-group v-model="platforms" multiple>
-					<v-chip v-for="filter in platformFilters" :key="filter.value" :value="filter.value" :color="filter.color" :prepend-icon="filter.icon" :variant="platforms.includes(filter.value) ? 'flat' : 'outlined'">
+					<v-chip v-for="filter in platformFilters" :key="filter.value" :value="filter.value" :color="filter.color" :prepend-icon="filter.icon" :title="filter.description" :variant="platforms.includes(filter.value) ? 'flat' : 'outlined'">
 						{{ filter.title }}
 					</v-chip>
 				</v-chip-group>
@@ -46,10 +46,10 @@ interface PluginEntry {
 
 const search = ref<string | null>(""), platforms = ref<Platform[]>([]), sortBy = ref("updated");
 
-const platformFilters: { value: Platform, title: string, color: string, icon: string }[] = [
-	{ value: "dwc", title: "DWC", color: "blue", icon: mdiWeb },
-	{ value: "dsf", title: "SBC", color: "deep-purple", icon: mdiServer },
-	{ value: "rrf", title: "RRF", color: "green", icon: mdiChip }
+const platformFilters: { value: Platform, title: string, description: string, color: string, icon: string }[] = [
+	{ value: "dwc", title: "DWC", description: "DuetWebControl", color: "blue", icon: mdiWeb },
+	{ value: "dsf", title: "SBC", description: "Single-Board Computer (DSF)", color: "deep-purple", icon: mdiServer },
+	{ value: "rrf", title: "RRF", description: "RepRapFirmware", color: "green", icon: mdiChip }
 ];
 
 const sortItems = [

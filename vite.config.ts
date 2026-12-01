@@ -22,7 +22,8 @@ export default defineConfig({
 		noExternal: ["vuetify"]
 	},
 	ssgOptions: {
-		dirStyle: "nested",
+		// GitHub Pages serves foo.html for /foo too, so flat files keep the old VuePress .html URLs working
+		dirStyle: "flat",
 		formatting: "none",
 		includedRoutes(paths: string[]): string[] {
 			const catalog = JSON.parse(readFileSync(new URL("./generated/catalog.json", import.meta.url), "utf8")) as Catalog;
