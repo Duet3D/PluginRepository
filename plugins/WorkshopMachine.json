@@ -1,0 +1,11 @@
+{
+	"id": "WorkshopMachine",
+	"author": "jhonf441",
+	"repo": "WorkshopMachine",
+	"branch": "main",
+	"abstract": "Machine calibration: probe, bed mesh, levelling, offsets, limits",
+	"forumThread": null,
+	"submittedBy": "jhonf441",
+	"submittedOn": "2026-12-01T12:57:08.327Z",
+	"updatedOn": "2026-12-01T12:57:08.327Z"
+}
