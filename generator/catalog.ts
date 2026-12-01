@@ -12,7 +12,7 @@ import type { GitHubAsset } from "./lib/github.ts";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const outDir = path.resolve(repoRoot, process.env.OUT_DIR ?? "generated");
-const previousCatalogUrl = process.env.PREVIOUS_CATALOG_URL ?? "https://plugins.duet3d.com/next/catalog.json";
+const previousCatalogUrl = process.env.PREVIOUS_CATALOG_URL ?? "https://plugins.duet3d.com/catalog.json";
 const fullRebuild = process.env.FULL_REBUILD === "true";
 
 interface ReportedPlugin {

@@ -1,6 +1,6 @@
 {
 	"name": "plugin-repository",
-	"version": "0.0.149",
+	"version": "1.0.0",
 	"private": true,
 	"type": "module",
 	"description": "Listing of third-party plugins for Duet3D RepRapFirmware, DuetSoftwareFramework and DuetWebControl",

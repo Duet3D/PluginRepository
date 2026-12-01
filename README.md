@@ -1,5 +1,5 @@
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-magenta.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![build-site](https://github.com/Duet3D/PluginRepository/actions/workflows/build_site.yml/badge.svg?branch=next)](https://github.com/Duet3D/PluginRepository/actions/workflows/build_site.yml)
+[![build-site](https://github.com/Duet3D/PluginRepository/actions/workflows/build_site.yml/badge.svg?branch=master)](https://github.com/Duet3D/PluginRepository/actions/workflows/build_site.yml)
 
 # Duet3D Plugin Repository
 
@@ -44,19 +44,12 @@ The generator reuses the previous catalog as its cache: a zip is downloaded agai
 
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
-| `build_site.yml` | push to `next`, dispatch | Type-check and test the generator, build the catalog and the site, deploy to `/next` |
-| `nightly_next.yml` (on master) | daily at 01:17 UTC | Dispatches `build_site.yml` on `next`, because scheduled workflows only run from the default branch |
-| `submit_new_plugin.yml` | Plugin Submission issue | Prechecks, then a pull request labelled `ready-to-list` |
-| `update_plugin.yml` | Plugin Update issue | Prechecks, then an automatically merged pull request |
-| `remove_plugin.yml` | Plugin Removal issue | Pull request removing the plugin |
-| `report_plugin.yml` | Plugin Report issue | Appends the report to `plugin_reported.json` |
-| `merge_pr_on_issue.yml` | `list` label on an issue | Merges the pull request created for that issue |
+| `build_site.yml` | push to master, daily at 01:17 UTC, dispatch | Type-check and test the generator, build the catalog and the site, deploy to GitHub Pages |
+| `cla.yml` | pull requests | Contributor licence agreement |
 
-A new plugin is listed once a Duet3D team member adds the `list` label to its submission issue. Releases and README changes of listed plugins are picked up automatically by the next build.
+Releases and README changes of listed plugins are picked up automatically by the next build.
 
-Issue-triggered workflows only run from master, so the listing workflows above are still the ones that write the VuePress pages (`src/plugins/*.md`) through `nodescriptsTS/`. Moving them to the registry is part of the cutover.
-
-The `/next` deployment replaces only its own directory on `gh-pages`. The production deployments on master keep existing files so that they do not remove `/next`.
+The issue forms for submissions, updates and removals are collected but not processed yet: the workflows that turned them into pull requests belonged to the VuePress site and were removed with it. Until their replacement on the registry exists, a plugin is listed, changed or removed by editing `plugins/<id>.json` in a pull request. Abuse reports stay issues and are triaged by hand. The VuePress site and its workflows are kept on the `legacy` branch.
 
 ## Development
 
@@ -76,13 +69,11 @@ The generator writes to `generated/` by default (`OUT_DIR` overrides it). Withou
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `GITHUB_TOKEN` | none | GitHub API token |
-| `PREVIOUS_CATALOG_URL` | `https://plugins.duet3d.com/next/catalog.json` | Catalog to reuse hashes and weekly counts from |
+| `PREVIOUS_CATALOG_URL` | `https://plugins.duet3d.com/catalog.json` | Catalog to reuse hashes and weekly counts from |
 | `FULL_REBUILD` | `false` | `true` ignores the previous catalog and downloads every zip again |
 | `OUT_DIR` | `generated` | Output directory for `catalog.json` and `readme/` |
-| `SITE_BASE` | `/next/` | Base path of the site build |
+| `SITE_BASE` | `/` | Base path of the site build |
 
 ## Recovery
 
 - **A wrong hash or manifest in the catalog**: run `build_site.yml` manually with *full rebuild* checked.
-- **A submission that created no pull request**: close and reopen the issue, which runs the checks again. If an earlier pull request for it exists, close it and delete its branch first, because the branch name only contains the date.
-- **Merging failed or the `list` label was added too early**: remove the label and add it again, adding a label that is already present sends no event. Approve one submission at a time, each merge moves master and invalidates the base of the other open submission pull requests.

@@ -2,7 +2,9 @@ name: build-site
 on:
   push:
     branches:
-      - next
+      - master
+  schedule:
+    - cron: '17 1 * * *'
   workflow_dispatch:
     inputs:
       full_rebuild:
@@ -12,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: build-site-next
+  group: build-site
   cancel-in-progress: false
 jobs:
   build:
@@ -35,23 +37,19 @@ jobs:
         working-directory: generator
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PREVIOUS_CATALOG_URL: https://plugins.duet3d.com/next/catalog.json
           FULL_REBUILD: ${{ inputs.full_rebuild || false }}
         run: npm run catalog
 
       - name: Build the site
-        env:
-          SITE_BASE: /next/
         run: |
           npm ci
           npm run build
           cp generated/catalog.json dist/
           cp -r generated/readme dist/
 
-      - name: Deploy to /next
+      - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-          # Without keep_files only the destination directory is cleaned, the production site stays
-          destination_dir: next
+          cname: plugins.duet3d.com
