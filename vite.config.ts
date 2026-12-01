@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 
@@ -7,8 +8,20 @@ import Vuetify from "vite-plugin-vuetify";
 
 import type { Catalog } from "./generator/schema.ts";
 
+// Registry commits do not bump the version, so the commit identifies a build exactly
+function buildCommit(): string {
+	try {
+		return process.env.GITHUB_SHA?.substring(0, 7) || execSync("git rev-parse --short=7 HEAD", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+	} catch {
+		return "dev";
+	}
+}
+
 export default defineConfig({
 	base: process.env.SITE_BASE ?? "/",
+	define: {
+		__BUILD_COMMIT__: JSON.stringify(buildCommit())
+	},
 	plugins: [
 		Vue(),
 		Vuetify({ autoImport: true })

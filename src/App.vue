@@ -80,7 +80,7 @@ import { catalog, defaultLine, disclaimerDismissed, formatDate, isKnownLine, sel
 const route = useRoute(), router = useRouter();
 
 const lineItems = computed(() => catalog.lines.map(line => ({ title: `v${line}`, value: line })));
-const catalogSummary = computed(() => `(${catalog.plugins.length} plugins, updated ${formatDate(catalog.generatedAt)}, site v${version})`);
+const catalogSummary = computed(() => `(${catalog.plugins.length} plugins, updated ${formatDate(catalog.generatedAt)}, site v${version}, ${__BUILD_COMMIT__})`);
 
 const lineKey = "pluginRepository.line", standaloneKey = "pluginRepository.standalone", disclaimerKey = "pluginRepository.disclaimerDismissed";
 
