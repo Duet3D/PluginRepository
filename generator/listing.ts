@@ -423,7 +423,7 @@ async function finish(issue: Issue, change: Change): Promise<void> {
 	await dispatchWorkflow("build_site.yml", "master");
 	switch (change.kind) {
 		case "submission":
-			await comment(issue.number, `Listed ${quote(change.target!)} as ${quote(change.id)}. The plugin appears at ${siteUrl}/plugins/${change.id} after the site build, usually within ten minutes.`);
+			await comment(issue.number, `Listed ${quote(`${change.entry!.author}/${change.entry!.repo}`)}, branch ${quote(change.entry!.branch)}, as ${quote(change.id)}. The plugin appears at ${siteUrl}/plugins/${change.id} after the site build, usually within ten minutes.`);
 			await removeLabel(issue.number, "ready-to-list");
 			await removeLabel(issue.number, "not-listed");
 			break;
