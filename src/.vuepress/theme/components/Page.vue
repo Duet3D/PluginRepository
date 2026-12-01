@@ -7,7 +7,7 @@
     </div>
 
     <div class="theme-default-content" v-if="this.$page.frontmatter.plugin">
-      <p class="disclaimer">This plugin is made and maintained by a third party. It got an automated check for malicious code and spam when it was submitted, later releases are not checked. Duet3D does not test, endorse or support it. Install it at your own risk.</p>
+      <p class="disclaimer">This plugin is made and maintained by a third party. Duet3D does not test, endorse or support it. Install it at your own risk.</p>
     </div>
 
     <Content class="theme-default-content" />
