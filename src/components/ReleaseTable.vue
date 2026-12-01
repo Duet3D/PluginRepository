@@ -1,9 +1,3 @@
-<style scoped>
-.sha {
-	font-family: monospace;
-}
-</style>
-
 <template>
 	<v-table density="compact">
 		<thead>
@@ -13,7 +7,6 @@
 				<th>Platforms</th>
 				<th>Size</th>
 				<th>Published</th>
-				<th>SHA-256</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -30,7 +23,6 @@
 					</td>
 					<td>{{ formatSize(asset.size) }}</td>
 					<td>{{ formatDate(release.publishedAt) }}</td>
-					<td class="sha" :title="asset.sha256">{{ asset.sha256.substring(0, 12) }}</td>
 				</tr>
 			</template>
 		</tbody>
