@@ -1,0 +1,16 @@
+name: nightly-next
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  dispatch:
+    runs-on: ubuntu-24.04
+    steps:
+      # Scheduled workflows only run from the default branch, so the preview build on next is dispatched from here
+      - name: Dispatch build-site on next
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run build_site.yml --repo "$GITHUB_REPOSITORY" --ref next

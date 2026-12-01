@@ -1,6 +1,6 @@
 # Plugin Update
 
-Plugins are made and maintained by third parties. Duet3D lists them but does not review, test, endorse or support them. You remain responsible for your plugin and every release of it.
+Plugins are made and maintained by third parties. New submissions get an automated check for malicious code and spam, later releases are not checked. Duet3D does not test, endorse or support listed plugins. You remain responsible for your plugin and every release of it.
 
 With Plugin Update, you can change: 
 - plugin description
