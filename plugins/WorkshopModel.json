@@ -1,0 +1,11 @@
+{
+	"id": "WorkshopModel",
+	"author": "jhonf441",
+	"repo": "WorkshopModel",
+	"branch": "main",
+	"abstract": "Object model browser and global variables editor for DWC: live model in several views, typed global edits, watch list, snapshots, expression tester, usage finder. DWC only, no plugin on the Pi, works on a standalone Duet and in SBC mode.",
+	"forumThread": null,
+	"submittedBy": "jhonf441",
+	"submittedOn": "2026-12-01T12:55:17.066Z",
+	"updatedOn": "2026-12-01T12:55:17.066Z"
+}
