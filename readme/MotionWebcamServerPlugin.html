@@ -10,6 +10,12 @@
 <li>Set <code>Update interval</code> to <code>0</code></li>
 <li>Go to the <code>Job</code> -&gt; <code>Webcam</code> page to see your live stream</li>
 </ul>
+<h2>No picture although the plugin is started</h2>
+<p>The <code>motion</code> package comes with its own <code>motion.service</code>. If that service is running, it holds the camera and port 8081, and the instance started by this plugin gets neither.</p>
+<p>With DSF 3.6.5 / 3.7.1 or newer the service is masked when the plugin installs the <code>motion</code> package. This is not done if the package was installed before the plugin, or if the plugin was installed as a Debian package. In that case run</p>
+<pre><code>sudo systemctl mask --now motion.service
+</code></pre>
+<p>and restart the plugin.</p>
 <h2>Build instructions</h2>
 <p>Create a ZIP file of every file in the <code>src</code> directory and make sure <code>plugin.json</code> is at the root level. Once created, the ZIP can be installed as a third-party plugin.
 If a Debian package is supposed to be generated, check out to the <code>pkg/build.sh</code> script.</p>

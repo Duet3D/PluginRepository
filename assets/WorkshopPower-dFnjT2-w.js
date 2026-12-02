@@ -117,6 +117,12 @@ var e=`<h1>WorkshopPower (Consumption)</h1>
 <h3>Meter</h3>
 <p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPower/main/img/05-meter-settings.png" alt="Meter settings" /></p>
 <p>Picture 5: "Meter settings": the list of meters with "Add meter" and "Edit" (red rectangles), and "Meter health" below. ID, address, version and key are blurred.</p>
+<h4>Tuya accounts (optional)</h4>
+<ul>
+<li>What: with the Access ID and Access Secret of a Tuya cloud project (platform.tuya.com) the search lists your devices by name and the service takes each local key, so you do not type it. Several accounts can be saved and removed one by one.</li>
+<li>How: 1. Pair the meter with the Smart Life or Tuya Smart app. 2. Create a cloud project in your region and link that app account to it. 3. Add the account in the card "Tuya accounts". 4. Add the meter and search.</li>
+<li>Watch out: a meter is not added to any account from this page; it belongs to the app account you paired it with. This talks to the Tuya cloud (see Safety notes). Needs the "IoT Core" service of the project, whose free trial expires and can be extended on platform.tuya.com.</li>
+</ul>
 <h4>Meter list and state</h4>
 <ul>
 <li>What: each meter with its name, state dot, current power ("Answering"), the roles (here "powers the system" and "cut last") and its ID, IP, version and key (partly hidden).</li>
@@ -128,7 +134,7 @@ var e=`<h1>WorkshopPower (Consumption)</h1>
 <li>What: "Add meter" registers another meter; "Edit" changes the name, the device data and the roles of one.</li>
 <li>Where: red rectangles in picture 5.</li>
 <li>How: 1. Press "Add meter" or "Edit". 2. Fill the data. 3. Save, or cancel.</li>
-<li>Watch out: For a Tuya meter the local key changes every time the device is paired again in the Tuya app: run the <code>tinytuya</code> wizard again if the reading stops. The reading uses <code>updatedps(["6"])</code>, which fails about one time in three on the local network, so the service retries up to 4 times.</li>
+<li>Watch out: For a Tuya meter the local key changes every time the device is paired again in the Tuya app: search again and save it (or type the new key). If the reading stops, check also that the meter kept its IP address: reserve it in your router. The reading uses <code>updatedps(["6"])</code>, which fails about one time in three on the local network, so the service retries up to 4 times.</li>
 </ul>
 <p><img src="https://raw.githubusercontent.com/jhonf441/WorkshopPower/main/img/06-meter-health.png" alt="Meter health" /></p>
 <p>Picture 6: bottom of the Meter entry: "Meter health" (red rectangle).</p>
@@ -194,7 +200,7 @@ var e=`<h1>WorkshopPower (Consumption)</h1>
 <p><strong>Files it writes:</strong></p>
 <ul>
 <li>consumption history in the service database</li>
-<li>the key of the Tuya meter in <code>/opt/dsf/conf/workshop-secrets.json</code> (mode 600)</li>
+<li>the key of each Tuya meter and the Access Secret of each Tuya account in <code>/opt/dsf/conf/workshop-secrets.json</code> (mode 600)</li>
 </ul>
 <p><strong>What it needs outside the zip</strong> (each one is a separate step you do on purpose and can undo):</p>
 <ul>
@@ -203,6 +209,7 @@ var e=`<h1>WorkshopPower (Consumption)</h1>
 <p><strong>Safety notes:</strong></p>
 <ul>
 <li>Reading the meter does not need internet. The tariff and the monthly limit are yours.</li>
+<li>Optional: with the Access ID and Access Secret of your own Tuya cloud project the service asks the Tuya cloud for your meters and their keys, only when you add the account or search. Without an account nothing goes to Tuya.</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
 <h2>8. Limits</h2>

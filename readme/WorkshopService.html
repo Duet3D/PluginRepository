@@ -360,7 +360,7 @@
 <tr>
 <td><code>networkAccess</code></td>
 <td>open network connections (notices, the meter, the camera, the service API)</td>
-<td>listens: the camera relay <code>dsf/camera_relay.py</code> (port 8090, <code>camera_relay.bind</code>) and the optional G-code bridge on port 23 (its own process); connects: the LAN (cameras, the Tuya meter in <code>dsf/tuya_meter.py</code>), DSF on <code>localhost</code>, and <code>ntfy.sh</code> only when you turn the phone notices on (<code>dsf/notifier.py</code>)</td>
+<td>listens: the camera relay <code>dsf/camera_relay.py</code> (port 8090, <code>camera_relay.bind</code>) and the optional G-code bridge on port 23 (its own process); connects: the LAN (cameras, the Tuya meter in <code>dsf/tuya_meter.py</code>), DSF on <code>localhost</code>, <code>ntfy.sh</code> only when you turn the phone notices on (<code>dsf/notifier.py</code>), and the Tuya cloud only when you add a Tuya account or search its devices (<code>dsf/tuya_cloud.py</code>)</td>
 </tr>
 <tr>
 <td><code>registerHttpEndpoints</code></td>
@@ -558,6 +558,7 @@
 <ul>
 <li><strong>No users: the network can only look.</strong> Until the first administrator exists, the camera relay (8090), Vision (8095) and the G-code bridge (23) answer reads and queries from the network but refuse everything that changes something (the camera settings, calibration, G-code orders); only the Pi itself is not limited. Whoever reaches DWC is still an administrator (a DWC password is the protection there), so create the first administrator in the Users section. If you switch the roles off on purpose (with an administrator's PIN), the relay and Vision are open to the network again. A bridge without a password, an allowed list or a trusted address refuses every order: <code>install.sh</code> asks for one.</li>
 <li><strong>Nothing leaves your network by default.</strong> Phone notifications (ntfy) are OFF until you turn them on in the Activity page, which asks you to confirm. Once on, event texts (job end, job pause, errors, Pi health, power) go to a third-party server, <code>https://ntfy.sh</code> unless you set your own, and a camera photo or short video is attached when the camera is configured and the type's attachment is set. Anyone who knows the random topic can read them, so keep it private. While they are on, the Pi also sends a <code>HEAD</code> request to that server to measure latency. Turn them off to stop all of it.</li>
+<li><strong>Tuya cloud, only if you use it.</strong> If you add the access keys of your own Tuya cloud project to find the local key of a meter, the service contacts the Tuya cloud when you add the account or search, and receives the list of your devices with their keys. Without an account it never does.</li>
 <li>The Pi health page pings a public address (<code>1.1.1.1</code>) for its "internet" latency only if you set <code>health.internet_check</code> to <code>true</code> in the service settings; it is off by default.</li>
 </ul>
 <p>Uninstalling removes the plugin folder; your data in <code>0:/sys/workshop/</code> and <code>/opt/dsf/conf/workshop-*.json</code> stays.</p>
