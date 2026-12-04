@@ -1,0 +1,11 @@
+{
+	"id": "MillDeck",
+	"author": "snowtomcat",
+	"repo": "MillDeck",
+	"branch": "main",
+	"abstract": "CNC controls, coordinates and G-code preview for Duet Web Control 3.7 and above.",
+	"forumThread": null,
+	"submittedBy": "snowtomcat",
+	"submittedOn": "2026-12-04T08:12:26.358Z",
+	"updatedOn": "2026-12-04T08:12:26.358Z"
+}
